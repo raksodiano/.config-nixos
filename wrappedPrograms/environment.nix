@@ -1,0 +1,79 @@
+{
+  lib,
+  inputs,
+  self,
+  ...
+}: {
+  perSystem = {
+    pkgs,
+    self',
+    ...
+  }: {
+    # Terminal used by Niri and by the rest of the desktop.
+    packages.terminal = self'.packages.alacritty;
+
+    # Primary login shell. Everything listed in runtimeInputs is available
+    # inside the shell without polluting the system profile.
+    packages.environment = inputs.wrappers.lib.wrapPackage {
+      inherit pkgs;
+      package = self'.packages.brush;
+      runtimeInputs = [
+        # nix
+        pkgs.nil
+        pkgs.nixd
+        pkgs.statix
+        pkgs.alejandra
+        pkgs.manix
+        pkgs.nix-inspect
+        pkgs.nh
+
+        # core cli
+        pkgs.file
+        pkgs.zip
+        pkgs.p7zip
+        pkgs.wget
+        pkgs.curl
+        pkgs.psmisc
+        pkgs.less
+        pkgs.rsync
+        pkgs.openssh
+        pkgs.jq
+        pkgs.yq-go
+        pkgs.tree
+
+        # search / navigation
+        pkgs.fzf
+        pkgs.zoxide
+        pkgs.bash-completion
+        pkgs.starship
+        pkgs.dust
+        pkgs.eza
+        pkgs.bat
+        pkgs.zathura
+        pkgs.fastfetch
+
+        # system
+        pkgs.htop
+        pkgs.btop
+        pkgs.imagemagick
+        pkgs.imv
+        pkgs.ffmpeg
+
+        # git / media
+        pkgs.lazygit
+        pkgs.mpc
+        pkgs.rmpc
+
+        # wrapped
+        self'.packages.lf
+        self'.packages.git
+      ];
+      env = {
+        EDITOR = "emacs";
+        VISUAL = "emacs";
+        PAGER = "less -R";
+        NH_FLAKE = "/home/raksodiano/.config-nixos";
+      };
+    };
+  };
+}

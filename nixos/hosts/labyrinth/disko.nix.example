@@ -1,0 +1,89 @@
+# Reference layout for a future btrfs + impermanence reinstall.
+#
+# This file is NOT imported. The recursive import in flake.nix only picks up
+# files ending in `.nix`, so `disko.nix.example` is ignored until renamed.
+#
+# To use it:
+#   1. Rename to `disko.nix`.
+#   2. Set `device` to the correct `/dev/disk/by-id/...` path.
+#   3. Import `inputs.disko.nixosModules.disko` and
+#      `self.diskoConfigurations.hostLabyrinth` from configuration.nix.
+#   4. Import `self.nixosModules.extra_impermanence` and set
+#      `persistance.enable = true;`.
+{
+  flake.diskoConfigurations.hostLabyrinth = {
+    disko.devices = {
+      disk.main = {
+        device = "/dev/disk/by-id/nvme-REPLACE_ME";
+        type = "disk";
+        content = {
+          type = "gpt";
+          partitions = {
+            esp = {
+              name = "ESP";
+              size = "1G";
+              type = "EF00";
+              content = {
+                type = "filesystem";
+                format = "vfat";
+                mountpoint = "/boot";
+                mountOptions = ["umask=0077"];
+              };
+            };
+            luks = {
+              name = "luks";
+              size = "100%";
+              content = {
+                type = "luks";
+                name = "cryptroot";
+                settings.allowDiscards = true;
+                content = {
+                  type = "lvm_pv";
+                  vg = "btrfs_vg";
+                };
+              };
+            };
+          };
+        };
+      };
+
+      nodev."/" = {
+        fsType = "tmpfs";
+        mountOptions = ["size=25%" "mode=755"];
+      };
+
+      lvm_vg.btrfs_vg = {
+        type = "lvm_vg";
+        lvs.root = {
+          size = "100%FREE";
+          content = {
+            type = "btrfs";
+            extraArgs = ["-f"];
+
+            subvolumes = {
+              "/root" = {
+                mountpoint = "/";
+                mountOptions = ["compress=zstd" "noatime"];
+              };
+
+              "/persist" = {
+                mountpoint = "/persist";
+                mountOptions = ["compress=zstd" "noatime"];
+              };
+
+              "/nix" = {
+                mountpoint = "/nix";
+                mountOptions = ["compress=zstd" "noatime"];
+              };
+
+              "/swap" = {
+                mountpoint = "/.swapvol";
+                swap.swapfile.size = "16G";
+              };
+            };
+          };
+        };
+      };
+    };
+  };
+}
