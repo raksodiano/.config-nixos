@@ -1,0 +1,16 @@
+#+TITLE: Sound credits
+#+LANGUAGE: en
+
+Sounds from the freedesktop.org sound theme specification.
+License: CC0 1.0 (public domain).
+Source: https://freedesktop.org/wiki/Specifications/sound-theme-spec
+
+Files:
+- =alarm-clock-elapsed.wav=
+- =bell.wav=
+- =complete.wav=
+- =dialog-error.wav=
+- =dialog-information.wav=
+- =dialog-warning.wav=
+- =message-new-instant.wav=
+- =window-attention.wav=

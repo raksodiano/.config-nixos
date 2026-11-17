@@ -73,6 +73,7 @@
         VISUAL = "emacs";
         PAGER = "less -R";
         NH_FLAKE = "/home/raksodiano/.config-nixos";
+        BAT_THEME = "gruvbox-dark";
       };
     };
   };

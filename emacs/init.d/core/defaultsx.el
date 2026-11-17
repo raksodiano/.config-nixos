@@ -1,0 +1,61 @@
+;;; defaults.el -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; Safe editor defaults.
+
+;;; Code:
+
+(global-hl-line-mode 1)
+(global-auto-revert-mode 1)
+(column-number-mode 1)
+(electric-pair-mode 1)
+(global-display-line-numbers-mode 1)
+(setq display-line-numbers-type 'relative)
+
+;; gcmh resets GC after startup for smoother idle performance.
+(use-package gcmh
+  :ensure t
+  :hook (emacs-startup . gcmh-mode))
+
+(recentf-mode 1)
+(savehist-mode 1)
+(require 'saveplace)
+(save-place-mode 1)
+
+;; Bigger reads from subprocesses: eglot, vterm, consult-ripgrep.
+(setq read-process-output-max (* 1024 1024)
+      process-adaptive-read-buffering nil)
+
+(setq select-enable-clipboard t
+      ring-bell-function 'ignore
+      inhibit-startup-screen t
+      use-short-answers t
+      make-backup-files nil)
+
+(setq-default tab-width 2
+              indent-tabs-mode nil
+              fill-column 100)
+
+;;; ### Remote files
+
+;; TRAMP handlers stay off at startup; enable them for the session.
+(defun my/tramp-enable ()
+  "Enable TRAMP remote file handlers."
+  (interactive)
+  (require 'tramp)
+  (tramp-register-file-name-handlers)
+  (tramp-register-archive-autoload-file-name-handler))
+
+(defun my/tramp-maybe-enable-a (orig filename &rest args)
+  "Enable TRAMP before opening a remote-looking FILENAME."
+  (when (and (stringp filename)
+             (string-match-p "\\`/\\(?:-\\|[^/:|]\\{2,\\}\\):" filename))
+    (my/tramp-enable))
+  (apply orig filename args))
+
+;; Checked only when opening files, not on every file operation.
+(dolist (fn '(find-file-noselect dired))
+  (advice-add fn :around #'my/tramp-maybe-enable-a))
+
+(provide 'my-defaults)
+;;; defaults.el ends here

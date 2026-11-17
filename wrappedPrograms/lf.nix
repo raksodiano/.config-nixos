@@ -7,6 +7,38 @@
   perSystem = {pkgs, ...}: let
     t = self.themeNoHash;
 
+    # Preview script used by lf. Text files are rendered by bat with the
+    # Gruvbox Dark theme; common archive formats are listed with their tools.
+    previewer = pkgs.writeShellApplication {
+      name = "lf-preview";
+      runtimeInputs = with pkgs; [
+        bat
+        gnutar
+        unzip
+      ];
+      text = ''
+        file="$1"
+        width="''${2:-80}"
+
+        case "$file" in
+          *.tar|*.tar.gz|*.tgz|*.tar.xz)
+            tar -tf "$file"
+            ;;
+          *.zip)
+            unzip -l "$file"
+            ;;
+          *)
+            bat --color=always \
+                --paging=never \
+                --style=numbers,changes \
+                --theme=gruvbox-dark \
+                --terminal-width "$width" \
+                "$file" || true
+            ;;
+        esac
+      '';
+    };
+
     # "rrggbb" -> "r;g;b" (decimal, for 24-bit SGR sequences)
     rgb = hex: let
       r = lib.fromHexString (lib.substring 0 2 hex);
@@ -63,6 +95,7 @@
       ''
         set reverse true
         set preview true
+        set previewer ${lib.getExe previewer}
         set hidden true
         set drawbox true
         set icons true
@@ -105,7 +138,7 @@
 
         map ee $ ${lib.getExe pkgs.direnv} exec . $EDITOR "$f"
         map e. $ ${lib.getExe pkgs.direnv} exec . $EDITOR .
-        map V $ ${lib.getExe pkgs.bat} --paging=always --theme=gruvbox "$f"
+        map V $ ${lib.getExe pkgs.bat} --paging=always --theme=gruvbox-dark --color=always --style=numbers,changes "$f"
 
         map <C-d> 5j
         map <C-u> 5k

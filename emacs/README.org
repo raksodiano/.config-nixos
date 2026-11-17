@@ -1,0 +1,104 @@
+#+TITLE: Emacs configuration
+#+LANGUAGE: en
+#+OPTIONS: toc:2 num:nil
+#+STARTUP: overview
+
+* Overview
+Modular vanilla Emacs config, derived from the [[https://github.com/raksodiano/.dotfiles/tree/niri][raksodiano/.dotfiles]] config
+(branch =niri=, migrated from Doom Emacs). Nix only provides the package set and
+a symlink: =~/.config/emacs= is a hjem link to this directory, so edits need no
+system rebuild.
+
+Emacs runs as a =systemd --user= daemon (=emacs.service=). Niri's =Mod+E= opens
+=emacsclient -c -a ''=.
+
+* Layout
+#+begin_example
+early-init.el          UI cleanup, package archives, GC tuning, auth-sources
+init.el                entry point; loads init.d/ modules in order
+init.d/
+  sharedx.el           paths, directory creation, leader map, load-path
+  core/
+    defaultsx.el       editor defaults and session persistence
+    uix.el             gruvbox theme, modeline, tabs, fonts
+    completionx.el     Vertico, Orderless, Consult, Corfu, Embark
+    editingx.el        snippets, tree-sitter, formatting, spellcheck
+    keysx.el           Meow modal editing, leader keys, which-key
+  modules/
+    workspacex.el      persp-mode workspaces and sessions
+    diredx.el          dired + dirvish
+    langsx.el          eglot language servers
+    aicode.el          gptel (NVIDIA NIM / OpenRouter)
+    dashboardx.el      dashboard banner, sections, jumps
+    feeds/elfeedx.el   RSS/Atom reader
+    git/magitx.el      Magit
+    media/             pdf-tools, nov, calibredb
+    org/               org, capture, journal, latex, hugo, roam,
+                       writer, slides, super-agenda, alerts, pomodoro
+    term/vtermx.el     vterm toggle
+    tools/             detached, docker, keycast, pass, secrets
+    writing/writingx.el writeroom, olivetti, powerthesaurus
+  vendor/              vendored packages (vertico-posframe, vlf)
+assets/                sounds, LaTeX classes, images, elfeed feeds
+#+end_example
+
+=modules/org/vendor/= holds =org-alert= and =org-pomodoro=.
+
+Startup order is the list in =init.el=; =sharedx.el= adds =core/=, =modules/=,
+=vendor/=, and =modules/org/vendor/= to =load-path=.
+
+* Packages
+Packages come from GNU ELPA, NonGNU ELPA, and MELPA via =package.el= and
+=use-package= with =:ensure t=. They install on first launch into
+=~/.local/share/emacs= (outside the store and this repo).
+
+Nix supplies the native dependencies: =vterm=, =pdf-tools=, and tree-sitter
+grammars are prebuilt in =nixos/features/emacs.nix=. After the first start, run
+=M-x all-the-icons-install-fonts= once for the icon fonts used by dired,
+dirvish, tabs, and the modeline.
+
+* State and secrets
+- ELPA packages, native-comp cache, and other runtime state live under
+  =~/.local/share/emacs= and =~/.cache/emacs=.
+- =emacs/auto-save-list/= is gitignored.
+- Credentials live in =~/.secrets/= (one file per service). =early-init.el=
+  registers the directory as =auth-sources=, and it is used by gptel, ERC, XMPP,
+  agent-shell, and other auth-source clients.
+
+* Key bindings
+Leader keys: =SPC= in Meow normal/motion state, or =C-c m= globally. =M-SPC=
+opens the Meow keypad. =which-key= lists the available prefixes.
+
+| Key          | Command                    |
+|---+---|
+| =SPC SPC=    | =consult-buffer=           |
+| =SPC s s=    | =consult-ripgrep=          |
+| =SPC g g=    | =magit-status=             |
+| =SPC o e=    | =elfeed=                   |
+| =SPC o t=    | toggle vterm               |
+| =SPC x w=    | =writeroom-mode=           |
+| =SPC TAB n=  | new workspace              |
+| =SPC TAB .=  | switch workspace           |
+| =SPC q s=    | save session               |
+| =C-c g=      | =magit-status=             |
+| =C-c p p=    | =project-switch-project=   |
+| =C-t=        | new workspace              |
+
+* Org
+Directories are created on demand: =~/Org= (agenda, notes, journal),
+=~/Workspace= (work, blog, books, scripts), and =~/Library= (calibre). Capture,
+journal, roam, LaTeX export, Hugo export, slides, and a grouped agenda are split
+by module. TODO keywords: =TODO=, =NEXT=, =PROJ=, =WAIT=, =IDEA=, =EVENT=,
+=DONE=, =CANCELLED=.
+
+* Editing and maintenance
+#+begin_src sh
+$EDITOR emacs/init.el
+# reload in the running session, or restart the daemon:
+systemctl --user restart emacs
+#+end_src
+
+- The first start needs network access to install packages.
+- The config expects the system tools declared in =nixos/features/emacs.nix=
+  (ripgrep, fd, LSP servers, hunspell, pandoc, and so on).
+- Sound credits: [[file:assets/sounds/credits.org][assets/sounds/credits.org]].
