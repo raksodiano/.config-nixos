@@ -12,6 +12,10 @@
         eval "$(${lib.getExe pkgs.starship} init bash)"
         eval "$(${lib.getExe pkgs.zoxide} init bash)"
 
+        # Flush new history lines after every command so that closing the
+        # terminal window (instead of typing `exit`) does not lose them.
+        PROMPT_COMMAND="history -a''${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+
         source ${pkgs.fzf}/share/fzf/completion.bash
         source ${pkgs.fzf}/share/fzf/key-bindings.bash
 
