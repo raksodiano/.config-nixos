@@ -17,34 +17,34 @@ Emacs runs as a =systemd --user= daemon (=emacs.service=). Niri's =Mod+E= opens
 early-init.el          UI cleanup, package archives, GC tuning, auth-sources
 init.el                entry point; loads init.d/ modules in order
 init.d/
-  sharedx.el           paths, directory creation, leader map, load-path
+  shared.el           paths, directory creation, leader map, load-path
   core/
-    defaultsx.el       editor defaults and session persistence
-    uix.el             gruvbox theme, modeline, tabs, fonts
-    completionx.el     Vertico, Orderless, Consult, Corfu, Embark
-    editingx.el        snippets, tree-sitter, formatting, spellcheck
-    keysx.el           Meow modal editing, leader keys, which-key
+    my-defaults.el       editor defaults and session persistence
+    my-ui.el             gruvbox theme, modeline, tabs, fonts
+    my-completion.el     Vertico, Orderless, Consult, Corfu, Embark
+    my-editing.el        snippets, tree-sitter, formatting, spellcheck
+    my-keys.el           Meow modal editing, leader keys, which-key
   modules/
-    workspacex.el      persp-mode workspaces and sessions
-    diredx.el          dired + dirvish
-    langsx.el          eglot language servers
+    my-workspaces.el      persp-mode workspaces and sessions
+    my-dired.el          dired + dirvish
+    my-langs.el          eglot language servers
     aicode.el          gptel (NVIDIA NIM / OpenRouter)
-    dashboardx.el      dashboard banner, sections, jumps
-    feeds/elfeedx.el   RSS/Atom reader
-    git/magitx.el      Magit
+    my-dashboard.el      dashboard banner, sections, jumps
+    feeds/my-elfeed.el   RSS/Atom reader
+    git/my-magit.el      Magit
     media/             pdf-tools, nov, calibredb
     org/               org, capture, journal, latex, hugo, roam,
                        writer, slides, super-agenda, alerts, pomodoro
-    term/vtermx.el     vterm toggle
+    term/my-vterm.el     vterm toggle
     tools/             detached, docker, keycast, pass, secrets
-    writing/writingx.el writeroom, olivetti, powerthesaurus
+    writing/my-writing.el writeroom, olivetti, powerthesaurus
   vendor/              vendored packages (vertico-posframe, vlf)
 assets/                sounds, LaTeX classes, images, elfeed feeds
 #+end_example
 
 =modules/org/vendor/= holds =org-alert= and =org-pomodoro=.
 
-Startup order is the list in =init.el=; =sharedx.el= adds =core/=, =modules/=,
+Startup order is the list in =init.el=; =shared.el= adds =core/=, =modules/=,
 =vendor/=, and =modules/org/vendor/= to =load-path=.
 
 * Packages

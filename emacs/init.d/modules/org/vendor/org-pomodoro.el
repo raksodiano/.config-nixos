@@ -1,4 +1,4 @@
-;;; org-pomodoro.el --- Pomodoro implementation for org-mode.
+;;; org-my-pomodoro.el --- Pomodoro implementation for org-mode.
 
 ;; Author: Arthur Leonard Andersen <leoc.git@gmail.com>, Marcin Koziej <marcin at lolownia dot org>
 ;; URL: https://github.com/lolownia/org-pomodoro
@@ -684,4 +684,4 @@ kill the current timer, this may be a break or a running pomodoro."
 
 (provide 'org-pomodoro)
 
-;;; org-pomodoro.el ends here
+;;; org-my-pomodoro.el ends here
