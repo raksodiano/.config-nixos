@@ -18,6 +18,7 @@
                   "core/uix"
                   "core/completionx"
                   "core/editingx"
+                  "core/doomx"
                   "core/keysx"
                   "modules/workspacex"
                   "modules/diredx"
