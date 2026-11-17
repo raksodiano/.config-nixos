@@ -48,7 +48,7 @@
         (message "Copied %s to clipboard" link)))))
 
 ;; Drop stored entries outside the window, so the database stays small.
-(defun my/elfeed-prune-old ()
+(defun my/elfeed-prune-old (&rest _args)
   "Delete elfeed entries older than `my/elfeed-days'."
   (require 'elfeed-db)
   (let ((cutoff (- (float-time) (* my/elfeed-days 24 60 60)))

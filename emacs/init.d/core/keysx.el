@@ -39,8 +39,6 @@
     ("]" . end-of-defun)
     ("%" . my/doom-match-paren)
     ("/" . isearch-forward)
-    ("n" . isearch-repeat-forward)
-    ("N" . isearch-repeat-backward)
     ("*" . my/doom-search-symbol-forward)
     ("#" . my/doom-search-symbol-backward)
     ("C-v" . rectangle-mark-mode)))
