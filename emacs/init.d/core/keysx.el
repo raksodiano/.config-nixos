@@ -91,6 +91,7 @@
           (term-mode . insert)
           (eshell-mode . insert)
           (comint-mode . insert)
+          (eca-chat-mode . insert)
           (special-mode . motion)
           (magit-mode . motion)
           (dired-mode . motion)

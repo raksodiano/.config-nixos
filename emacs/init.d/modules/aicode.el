@@ -1,5 +1,5 @@
 ;;; aicode.el -*- lexical-binding: t; -*-
-;;; aicode.el --- AI: gptel (NVIDIA NIM / OpenRouter backends)
+;;; aicode.el --- AI: gptel chat/agent and ECA panel
 
 ;;; Code:
 
@@ -37,42 +37,63 @@
             (kill-buffer buf))))
     (error nil)))
 
+(defun my/gptel-backend (name)
+  "Return the registered gptel backend NAME, or nil."
+  (and (boundp 'gptel--known-backends)
+       (alist-get name gptel--known-backends nil nil #'equal)))
+
 (use-package gptel
   :ensure t
   :defer t
   :custom
   (gptel-default-mode 'org-mode)
   :config
-  ;; NVIDIA NIM backend. Key from ~/.secrets (host integrate.api.nvidia.com).
-  (gptel-make-openai "NVIDIA"
-    :host "integrate.api.nvidia.com"
-    :endpoint "/v1/chat/completions"
+  ;; Backends: selectable in `gptel-menu' (SPC y m).
+  (gptel-make-deepseek "DeepSeek" :key 'gptel-api-key :stream t)
+  (gptel-make-openai "OpenRouter"
+    :host "openrouter.ai"
+    :endpoint "/api/v1/chat/completions"
     :key 'gptel-api-key
     :stream t
-    :models (or (my/gptel-fetch-models "https://integrate.api.nvidia.com/v1/models")
-                '("openai/gpt-oss-20b" "deepseek-ai/deepseek-v4.1-flash")))
-  ;; OpenRouter (one key, many providers).
-  (when (my/gptel-secret "openrouter.ai")
-    (gptel-make-openai "OpenRouter"
-      :host "openrouter.ai"
-      :endpoint "/api/v1/chat/completions"
-      :key 'gptel-api-key
-      :stream t
-      :models (or (my/gptel-fetch-models "https://openrouter.ai/api/v1/models")
-                  '("openai/gpt-oss-120b" "google/gemini-2.5-flash"))))
-  (setq gptel-backend (gptel-get-backend "NVIDIA")
-        gptel-model 'openai/gpt-oss-20b)
+    :models '("openai/gpt-oss-120b" "google/gemini-2.5-flash"))
+  ;; Default backend; model follows the backend's default when unset.
+  (when-let* ((backend (or (my/gptel-backend "DeepSeek")
+                           (my/gptel-backend "OpenRouter"))))
+    (setq gptel-backend backend)
+    (when (equal (gptel-backend-name backend) "DeepSeek")
+      (setq gptel-model 'deepseek-flash)))
   (setq gptel-display-buffer-action
         '((display-buffer-in-side-window) . ((side . right) (slot . 0) (window-width . 0.4)))))
 (my-leader
  '(("y y" . gptel)
    ("y A" . my/gptel-agent)
+   ("y e" . eca)
+   ("y E" . eca-switch-to-chat)
    ("y m" . gptel-menu)
    ("y u" . gptel-send)
    ("y R" . gptel-rewrite)
    ("y s" . gptel-send)
    ("y w" . gptel-write-file)
    ("y d" . gptel-define-word)))
+
+;;; ### ECA (external agent server, Kilo-Code-like workflow)
+
+(use-package eca
+  :ensure t
+  :defer t
+  :commands (eca eca-switch-to-chat eca-switch-to-project-chat)
+  :init
+  ;; Chat panel on the right; file edits reviewed as smerge diffs.
+  (setq eca-chat-use-side-window t
+        eca-chat-window-side 'right
+        eca-chat-window-width 0.42
+        eca-chat-diff-tool 'smerge)
+  :config
+  ;; Chat buffers belong to the current workspace.
+  (add-hook 'eca-chat-mode-hook
+            (lambda ()
+              (when (fboundp 'add-buffer-to-workspace)
+                (add-buffer-to-workspace (current-buffer))))))
 
 ;; File-editing agent for SPC y A: same gptel chat, with tools.
 (with-eval-after-load 'gptel
@@ -162,24 +183,40 @@
       :confirm nil))
     "gptel tools used by the in-Emacs file-editing agent."))
 
-(defcustom my/gptel-agent-backend-name "NVIDIA"
-  "Name of the gptel backend used by `my/gptel-agent'."
-  :type 'string
+(defcustom my/gptel-agent-backend-name nil
+  "Preferred gptel backend for `my/gptel-agent'.
+When nil, use the current gptel backend."
+  :type '(choice (const :tag "Auto (current)" nil) string)
   :group 'gptel)
 
-(defcustom my/gptel-agent-model 'openai/gpt-oss-20b
-  "Model symbol used by `my/gptel-agent'."
-  :type 'symbol
+(defcustom my/gptel-agent-model nil
+  "Model symbol for `my/gptel-agent'.
+When nil, follow the selected backend."
+  :type '(choice (const :tag "Auto" nil) symbol)
   :group 'gptel)
+
+(defun my/gptel-agent--backend ()
+  "Return the (BACKEND . MODEL) pair used by `my/gptel-agent'."
+  (let ((backend (or (and my/gptel-agent-backend-name
+                          (my/gptel-backend my/gptel-agent-backend-name))
+                     gptel-backend
+                     (my/gptel-backend "DeepSeek")
+                     (my/gptel-backend "OpenRouter"))))
+    (cons backend
+          (or my/gptel-agent-model
+              (if (and backend
+                       (equal (gptel-backend-name backend) "DeepSeek"))
+                  'deepseek-flash
+                gptel-model)))))
 
 (defun my/gptel-agent (prompt)
   "Start a gptel chat with file-editing tools for PROMPT.
 Writes and edits ask for confirmation; sensitive paths are refused."
   (interactive "sAsk gptel agent: ")
   (require 'gptel)
-  (let* ((preferred (gptel-get-backend my/gptel-agent-backend-name))
-         (backend (or preferred gptel-backend))
-         (model (if preferred my/gptel-agent-model gptel-model))
+  (let* ((target (my/gptel-agent--backend))
+         (backend (car target))
+         (model (cdr target))
          (buf (gptel "*gptel-agent*")))
     (with-current-buffer buf
       (setq-local gptel-backend backend)

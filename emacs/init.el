@@ -22,6 +22,7 @@
                   "modules/workspacex"
                   "modules/diredx"
                   "modules/term/vtermx"
+                  "modules/tools/agentsx"
                   "modules/git/magitx"
                   "modules/feeds/elfeedx"
                   "modules/langsx"
