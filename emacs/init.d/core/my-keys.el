@@ -53,6 +53,8 @@
   (define-key my/doom-g-map "U" #'my/doom-operator-upcase)
   (define-key my/doom-g-map "~" #'my/doom-operator-toggle-case)
   (define-key my/doom-g-map "?" #'apropos-command)
+  (define-key my/doom-g-map "t" #'centaur-tabs-forward-tab)
+  (define-key my/doom-g-map "T" #'centaur-tabs-backward-tab)
 
   (defvar my/doom-z-map (make-sparse-keymap)
     "Keymap for the Doom-style z prefix.")

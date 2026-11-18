@@ -11,4 +11,5 @@ history
 places
 recentf
 packages/
+elpa/
 custom.el

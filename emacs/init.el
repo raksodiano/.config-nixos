@@ -5,6 +5,16 @@
 
 ;;; Code:
 
+;; Safety net: if early-init.el did not run (batch, -q, broken early-init),
+;; state would default into this directory. Pin it to XDG again; idempotent.
+(load (expand-file-name "init.d/core/my-paths.el"
+                        (file-name-directory (or load-file-name buffer-file-name)))
+      nil t)
+;; Without early-init no one activates the installed packages; without this,
+;; use-package would think everything is missing and try to reinstall it.
+(require 'package)
+(package-initialize)
+
 (defvar my/config-directory
   (file-name-directory (or load-file-name buffer-file-name))
   "Directory holding this configuration.")
@@ -51,7 +61,8 @@
   (load (expand-file-name module my/init-directory) nil t))
 
 ;; Handlers were disabled in early-init; re-enable them for the session.
-(my/restore-file-name-handlers)
+(when (fboundp 'my/restore-file-name-handlers)
+  (my/restore-file-name-handlers))
 
 (provide 'init)
 ;;; init.el ends here
