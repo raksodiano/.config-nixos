@@ -11,6 +11,18 @@
               (when (file-directory-p my/org-notes-dir)
                 (directory-files-recursively my/org-notes-dir "\.org$"))))
 
+;; Extra text-search scope: journal (stays out of agenda views).
+(setq org-agenda-text-search-extra-files
+      (when (file-directory-p my/org-journal-dir)
+        (directory-files-recursively my/org-journal-dir "\\.org$")))
+
+;; Lazy boolean matching in org-search-view.
+(setq org-agenda-search-view-always-boolean t)
+
+;; Inline results; restore layout on quit.
+(setq org-agenda-window-setup 'current-window
+      org-agenda-restore-windows-after-quit t)
+
 (use-package org
   :ensure nil
   :custom
@@ -104,6 +116,14 @@
 ;; C-c m n d opens the notes search.
 (my-leader
  '(("n d" . deft)))
+
+;; Full-text search across all Org files, visual results.
+(my-leader
+ '(("s o" . org-search-view)
+   ("s /" . (lambda ()
+               (interactive)
+               (require 'org-agenda)
+               (call-interactively #'org-occur-in-agenda-files)))))
 
 (add-hook 'org-mode-hook #'visual-line-mode)
 

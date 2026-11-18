@@ -312,6 +312,8 @@
     "SPC s l" "line"
     "SPC s b" "line, current buffer"
     "SPC s m" "mark"
+    "SPC s o" "org search"
+    "SPC s /" "org lines"
     "SPC s r" "register"
     "SPC w h" "left"
     "SPC w j" "down"
