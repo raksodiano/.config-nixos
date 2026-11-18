@@ -39,6 +39,8 @@
 
         export EDITOR=emacs
         export VISUAL=emacs
+
+        export PATH="$PATH:$HOME/bin"
       '';
   in {
     packages.brush = inputs.wrappers.lib.wrapPackage {
