@@ -31,6 +31,7 @@
       self.nixosModules.syncthing
       self.nixosModules.remote
       self.nixosModules.media
+      self.nixosModules.pentest
       self.nixosModules.gaming
       self.nixosModules.obs
 
