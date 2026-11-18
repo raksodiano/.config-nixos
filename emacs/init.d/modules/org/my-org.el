@@ -23,6 +23,11 @@
   (define-key org-mode-map (kbd "<M-left>") #'org-do-promote)
   (define-key org-mode-map (kbd "<M-right>") #'org-do-demote))
 
+;; Open file links in the same window; centaur-tabs shows them as a new tab.
+(setq org-link-frame-setup
+      (cons (cons 'file 'find-file)
+            (assq-delete-all 'file org-link-frame-setup)))
+
 ;; Agenda custom commands based on work directory.
 (setq org-agenda-files-work
       (directory-files-recursively my/org-work-dir "\\.org$"))
