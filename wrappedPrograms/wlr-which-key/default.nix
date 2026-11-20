@@ -16,7 +16,7 @@
         border = self.theme.base09;
         separator = " ➜ ";
         border_width = 2;
-        corner_r = 15;
+        corner_r = 0;
         padding = 15;
         rows_per_column = 5;
         column_padding = 25;

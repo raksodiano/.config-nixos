@@ -170,7 +170,7 @@ local function ratesLabel()
 end
 
 local function statTile(value, label)
-  return ui.column({ gap = 2, padding = 8, fill = "surface_container/0.5", radius = 8, align = "center", flexGrow = 1 }, {
+  return ui.column({ gap = 2, padding = 8, fill = "surface_container/0.5", radius = 0, align = "center", flexGrow = 1 }, {
     ui.label({ text = value, fontSize = 15, fontWeight = "bold" }),
     ui.label({ text = label, fontSize = 11, color = "on_surface/0.6" }),
   })
@@ -241,9 +241,9 @@ local function folderRow(folder)
     padding = 8,
     align = "center",
     fill = "surface_container/0.5",
-    radius = 8,
+    radius = 0,
   }, {
-    ui.box({ width = 8, height = 8, radius = 4, fill = color }),
+    ui.box({ width = 8, height = 8, radius = 0, fill = color }),
     ui.column({ gap = 2, flexGrow = 1 }, {
       ui.label({ text = folder.label, fontWeight = "bold", fontSize = 13, maxLines = 1 }),
       ui.label({ text = folderStateText(folder), fontSize = 11, color = "on_surface/0.65", maxLines = 1 }),
@@ -295,10 +295,10 @@ local function deviceRow(device)
     padding = 8,
     align = "center",
     fill = "surface_container/0.5",
-    radius = 8,
+    radius = 0,
     opacity = device.connected and 1 or 0.7,
   }, {
-    ui.box({ width = 8, height = 8, radius = 4, fill = color }),
+    ui.box({ width = 8, height = 8, radius = 0, fill = color }),
     ui.column({ gap = 1, flexGrow = 1 }, {
       ui.label({ text = device.name, fontWeight = "bold", fontSize = 13, maxLines = 1 }),
       ui.label({ text = subtitle, fontSize = 11, color = "on_surface/0.65", maxLines = 1 }),

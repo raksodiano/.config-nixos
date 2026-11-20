@@ -44,7 +44,7 @@ local function statusDot(active, busy)
   return ui.box({
     width = 8,
     height = 8,
-    radius = 4,
+    radius = 0,
     fill = if busy then "on_surface_variant" elseif active then "primary" else "outline_variant",
   })
 end
@@ -197,7 +197,7 @@ local function connectionRow(row)
     paddingV = 6,
     paddingH = 8,
     fill = "surface_container/0.35",
-    radius = 8,
+    radius = 0,
   }, children)
 end
 
@@ -252,7 +252,7 @@ local function addSection()
 
   local banner = {}
   if lastImport.ok == false and lastImport.reason ~= "" then
-    table.insert(banner, ui.column({ gap = 2, padding = 6, fill = "error/0.15", radius = 6 }, {
+    table.insert(banner, ui.column({ gap = 2, padding = 6, fill = "error/0.15", radius = 0 }, {
       ui.row({ gap = 6, align = "center" }, {
         ui.glyph({ name = "alert-triangle", size = 14, color = "error" }),
         ui.label({
@@ -366,7 +366,7 @@ local function addSection()
     table.insert(banner, node)
   end
 
-  return ui.column({ gap = 8, padding = 8, fill = "surface_container/0.25", radius = 8 }, banner)
+  return ui.column({ gap = 8, padding = 8, fill = "surface_container/0.25", radius = 0 }, banner)
 end
 
 local function trustSection()
@@ -405,7 +405,7 @@ local function trustSection()
         paddingV = 3,
         paddingH = 6,
         fill = "surface_container/0.25",
-        radius = 6,
+        radius = 0,
       }, {
         ui.glyph({ name = "wifi", size = 12, color = "on_surface_variant" }),
         ui.label({ text = name, fontSize = 12, flexGrow = 1 }),

@@ -47,6 +47,8 @@
           polkit_agent = true;
           telemetry_enabled = false;
           offline_mode = true;
+          corner_radius_scale = 0.0;
+          circular_avatar = false;
 
           launcher = {
             layout = "simple";
@@ -83,6 +85,7 @@
           padding = 12;
           widget_spacing = 6;
           radius = 0;
+          capsule_radius = 0.0;
 
           start = [
             "control-center"
@@ -116,6 +119,7 @@
               ];
               opacity = 1.0;
               padding = 6.0;
+              radius = 0.0;
             }
           ];
         };
