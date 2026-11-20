@@ -18,6 +18,16 @@
         '';
       };
 
+      xdg.config.files."opencode/cli.json" = {
+        text = builtins.toJSON {
+          "$schema" = "https://opencode.ai/v2/cli.json";
+          theme = {
+            name = "gruvbox";
+            mode = "system";
+          };
+        };
+      };
+
       # SSH client configuration. The private key is intentionally not
       # managed here; generate it yourself with `ssh-keygen -t ed25519`.
       # AddKeysToAgent loads the key into the ssh-agent (programs.ssh.startAgent)
