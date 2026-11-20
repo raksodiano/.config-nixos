@@ -39,6 +39,11 @@
       self.nixosModules.podman
       self.nixosModules.zerotier
       self.nixosModules.llama-cpp
+
+      self.nixosModules.localsend
+      self.nixosModules.appimage
+      self.nixosModules.android
+      self.nixosModules.office
     ];
 
     boot = {

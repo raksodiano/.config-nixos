@@ -30,7 +30,44 @@
 
     nix.optimise.automatic = true;
 
-    programs.nix-ld.enable = true;
+    # Run unpatched dynamic binaries (e.g. npm global/native addons).
+    programs.nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        stdenv.cc.cc.lib
+        zlib
+        fuse3
+        icu
+        nss
+        nspr
+        openssl
+        curl
+        expat
+        glib
+        util-linux
+        libuuid
+        libxml2
+        libxslt
+        libGL
+        libdrm
+        mesa
+        fontconfig
+        freetype
+        dbus
+        alsa-lib
+        at-spi2-core
+        cups
+        libxkbcommon
+        libxcb
+        libx11
+        libxcursor
+        libxext
+        libxi
+        libxrandr
+        libxrender
+        libxtst
+      ];
+    };
 
     nixpkgs.config.allowUnfree = true;
 
