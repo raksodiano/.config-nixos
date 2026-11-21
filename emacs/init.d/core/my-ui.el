@@ -70,6 +70,14 @@
   (setq centaur-tabs-hide-predicate
         (lambda ()
           (string-match-p "\\*dashboard\\*" (buffer-name))))
+  ;; Match the empty area of the tab bar to the theme background so it
+  ;; does not show up as a white/grey strip where there are no tabs.
+  ;; (Use the gruvbox-dark-hard background explicitly: face-background is
+  ;;  unreliable in daemon/terminal frames and can resolve to unspecified.)
+  (setq centaur-tabs-background-color "#1d2021")
+  (set-face-attribute 'centaur-tabs-default nil :background "#1d2021")
+  (set-face-attribute 'tab-line nil :background "#1d2021")
+  (set-face-attribute 'header-line nil :background "#1d2021")
   (define-key global-map (kbd "C-c t") #'centaur-tabs-forward-tab)
   (define-key global-map (kbd "C-c T") #'centaur-tabs-backward-tab))
 
