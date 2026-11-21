@@ -5,7 +5,9 @@
 
 ;;; ### use-package defaults
 
-(setq use-package-always-ensure t
+;; Under the Nix-managed daemon, deps come from the store; disable runtime
+;; :ensure installs. Plain Emacs (MY_NIX_EMACS unset) keeps auto-install.
+(setq use-package-always-ensure (null (getenv "MY_NIX_EMACS"))
       use-package-always-update-on-changelog nil
       use-package-always-pin nil)
 

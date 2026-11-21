@@ -2,25 +2,53 @@
 # Elisp config lives in ./emacs (out-of-store hjem link): edit it freely.
 { inputs, ... }:
 let
+  grammars = [
+    "bash" "c" "cpp" "css" "dockerfile" "go" "html" "javascript"
+    "json" "kdl" "markdown" "markdown-inline" "nix" "python"
+    "rust" "toml" "tsx" "typescript" "vue" "yaml"
+  ];
+
+  # emacs-overlay supplies a daily MELPA/ELPA snapshot and newer Emacs builds.
+  # Applied over the pinned nixpkgs so the rest of the system stays on 26.05.
+  # The overlay's input is followed to nixpkgs (stable) for consistency; drop
+  # `inputs.nixpkgs.follows = "nixpkgs"` in flake.nix to get cache hits from
+  # nix-community.cachix.org (at the cost of an unstable base).
+  mkPkgs = system:
+    import inputs.nixpkgs {
+      inherit system;
+      config.allowUnfree = true;
+      overlays = [ inputs.emacs-overlay.overlays.default ];
+    };
+
+  # Aggregate every init.d module into one file so
+  # emacsWithPackagesFromUsePackage can resolve the :ensure declarations.
+  mkEmacsConfig = pkgs:
+    pkgs.runCommand "emacs-config-aggregate.el" {} ''
+      ${pkgs.findutils}/bin/find ${../../emacs/init.d} -type f -name '*.el' -print0 \
+        | ${pkgs.coreutils}/bin/sort -z \
+        | ${pkgs.findutils}/bin/xargs -0 ${pkgs.coreutils}/bin/cat \
+        | ${pkgs.coreutils}/bin/tr -d '\f\r' > $out
+    '';
+
   mkEmacs = system:
     let
-      pkgs = inputs.nixpkgs.legacyPackages.${system};
-      # Tree-sitter grammars from Nix: no runtime cloning or C builds.
-      grammars = [
-        "bash" "c" "cpp" "css" "dockerfile" "go" "html" "javascript"
-        "json" "kdl" "markdown" "markdown-inline" "nix" "python"
-        "rust" "toml" "tsx" "typescript" "vue" "yaml"
+      pkgs = mkPkgs system;
+      emacsConfig = mkEmacsConfig pkgs;
+    in pkgs.emacsWithPackagesFromUsePackage {
+      config = emacsConfig;
+      alwaysEnsure = true;
+      # 30.2 stable by default; switch to pkgs.emacs-unstable-pgtk for 31.1.90.
+      package = pkgs.emacs-pgtk;
+      extraEmacsPackages = epkgs: [
+        epkgs.vterm
+        epkgs.pdf-tools
+        (epkgs.treesit-grammars.with-grammars
+          (t: map (n: t."tree-sitter-${n}") grammars))
       ];
-      # 30.2 is the latest Emacs in cache.nixos.org (26.05).
-    in pkgs.emacs30-pgtk.pkgs.emacsWithPackages (ps: [
-      ps.vterm
-      ps.pdf-tools
-      (ps.treesit-grammars.with-grammars
-        (t: map (n: t."tree-sitter-${n}") grammars))
-    ]);
+    };
 in {
-  perSystem = { pkgs, ... }: {
-    packages.emacs = mkEmacs pkgs.stdenv.hostPlatform.system;
+  perSystem = { system, ... }: {
+    packages.emacs = mkEmacs system;
   };
 
   flake.nixosModules.emacs = {
@@ -32,6 +60,8 @@ in {
     user = config.preferences.user.name;
     emacs = mkEmacs pkgs.stdenv.hostPlatform.system;
   in {
+    nixpkgs.overlays = [ inputs.emacs-overlay.overlays.default ];
+
     # Emacs 30.2 (cached) + every app the config calls.
     environment.systemPackages = [
       emacs
@@ -92,6 +122,8 @@ in {
           WAYLAND_DISPLAY = "wayland-1";
           XDG_CURRENT_DESKTOP = "niri";
           XDG_SESSION_TYPE = "wayland";
+          # Disable runtime :ensure installs; deps come from the Nix closure.
+          MY_NIX_EMACS = "1";
         };
         serviceConfig = {
           Type = "simple";

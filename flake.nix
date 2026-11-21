@@ -27,6 +27,13 @@
     wrappers.url = "github:Lassulus/wrappers";
     wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
 
+    # Daily MELPA/ELPA snapshot + newer Emacs builds, applied as an overlay
+    # over the pinned nixpkgs (see nixos/features/emacs.nix).
+    emacs-overlay = {
+      url = "github:nix-community/emacs-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     hjem = {
       url = "github:feel-co/hjem";
       inputs.nixpkgs.follows = "nixpkgs";
