@@ -117,6 +117,8 @@
         map y copy
         map ` mark-load
         map \' mark-load
+        cmd open &${pkgs.emacs-pgtk}/bin/emacsclient -r -n "$f" 2>/dev/null || ${pkgs.emacs-pgtk}/bin/emacsclient -c -n -a "" "$f"
+
         map <enter> open
         map a rename
         map r reload
