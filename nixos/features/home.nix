@@ -28,6 +28,14 @@
         };
       };
 
+      xdg.config.files."rmpc/config.ron" = {
+        source = ./rmpc/config.ron;
+      };
+
+      xdg.config.files."rmpc/themes/gruvbox.ron" = {
+        source = ./rmpc/themes/gruvbox.ron;
+      };
+
       # SSH client configuration. The private key is intentionally not
       # managed here; generate it yourself with `ssh-keygen -t ed25519`.
       # AddKeysToAgent loads the key into the ssh-agent (programs.ssh.startAgent)
