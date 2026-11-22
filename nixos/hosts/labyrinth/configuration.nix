@@ -38,6 +38,7 @@
       self.nixosModules.flatpak
       self.nixosModules.podman
       self.nixosModules.zerotier
+      self.nixosModules.tailscale
       self.nixosModules.llama-cpp
 
       self.nixosModules.localsend

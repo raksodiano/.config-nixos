@@ -6,7 +6,9 @@
   perSystem = {pkgs, ...}: let
     inherit (pkgs) lib;
 
-    # Vendor plugin text files recursively; skip .webp thumbnails.
+    # Vendor plugin files recursively; skip .webp thumbnails. Binary assets
+    # are copied from the source path because constructFiles content must be UTF-8.
+    isBinary = name: builtins.match ".*\\.(png|jpg|jpeg|gif|ico|woff2?|ttf|otf)" name != null;
     pluginEntries = dir: prefix:
       lib.concatLists (lib.mapAttrsToList (name: type:
         if type == "directory"
@@ -18,8 +20,17 @@
           value = {
             output = "out";
             relPath = "noctalia/plugins/${prefix}/${name}";
-            content = builtins.readFile (dir + "/${name}");
-          };
+          } // (
+            if isBinary name
+            then {
+              content = "";
+              passAsContent = true;
+              builder = "cp ${dir + "/${name}"} \"$2\"";
+            }
+            else {
+              content = builtins.readFile (dir + "/${name}");
+            }
+          );
         }]
       ) (builtins.readDir dir));
 
@@ -27,6 +38,7 @@
       pluginEntries ./plugins/nightwatch75/dns-switcher "nightwatch75/dns-switcher"
       ++ pluginEntries ./plugins/rylos/syncthing "rylos/syncthing"
       ++ pluginEntries ./plugins/andrewdems/vpn-manager "andrewdems/vpn-manager"
+      ++ pluginEntries ./plugins/davemhammer/tailscale "davemhammer/tailscale"
     );
   in {
     # Named `noctalia-shell` for compatibility with Niri's spawn-at-startup.
@@ -104,6 +116,7 @@
             "rylos/syncthing:bar"
             "nightwatch75/dns-switcher:dns-switcher"
             "andrewdems/vpn-manager:bar"
+            "davemhammer/tailscale:status"
             "network"
             "battery"
           ];
@@ -213,6 +226,12 @@
           };
 
           "andrewdems/vpn-manager:bar" = {};
+
+          "davemhammer/tailscale:status" = {
+            show_counts = true;
+            hide_when_healthy = false;
+            flag_problem = true;
+          };
         };
 
         # The wallpaper is set by swaybg from the Niri wrapper; Noctalia
@@ -226,6 +245,7 @@
             "nightwatch75/dns-switcher"
             "rylos/syncthing"
             "andrewdems/vpn-manager"
+            "davemhammer/tailscale"
           ];
           auto_update = "none";
         };
