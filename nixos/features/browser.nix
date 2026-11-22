@@ -107,5 +107,22 @@
       mullvadBrowser
       (inputs.nixpkgs-unstable.legacyPackages.${stdenv.hostPlatform.system}.brave)
     ];
+
+    # Brave managed policies for work use.
+    # Check brave://policy after applying to confirm names are valid.
+    environment.etc."brave/policies/managed/privacy.json".text = builtins.toJSON {
+      # Disable features not needed for work.
+      BraveRewardsDisabled = true;
+      BraveWalletDisabled = true;
+      BraveVPNDisabled = 1;
+      BraveAIChatEnabled = false;
+      TorDisabled = true;
+
+      # Reduce telemetry.
+      MetricsReportingEnabled = false;
+
+      # Enable standard safe browsing.
+      SafeBrowsingProtectionLevel = 1;
+    };
   };
 }
