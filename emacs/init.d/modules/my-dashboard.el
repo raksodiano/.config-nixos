@@ -9,7 +9,7 @@
   (dashboard-center-content t)
   (dashboard-show-shortcuts t)
   ;; All sections show five entries, agenda included.
-  (dashboard-items '((projects . 5) (bookmarks . 5) (agenda . 5) (undated . 5)))
+  (dashboard-items '((projects . 5) (bookmarks . 5) (agenda . 5)))
   (dashboard-items-default-length 8)
   (dashboard-banner-logo-title
    (format "Welcome Home, %s." (or (getenv "USER") (user-login-name))))
@@ -38,40 +38,6 @@
      ("Bookmarks:" . "Bookmarks: (m)")))
   :config
   (dashboard-setup-startup-hook)
-
-  ;;; ### Undated TODOs
-
-  ;; Open tasks with no SCHEDULED or DEADLINE; complements the agenda.
-  (defun my/dashboard-undated-todos ()
-    "Return open headings without SCHEDULED or DEADLINE."
-    (let (items)
-      (org-map-entries
-       (lambda ()
-         (unless (or (org-entry-get nil "SCHEDULED")
-                     (org-entry-get nil "DEADLINE"))
-           (push (propertize (org-get-heading t t t t)
-                             'dashboard-path (buffer-file-name)
-                             'dashboard-loc (point))
-                 items)))
-       "/!" 'agenda)
-      (nreverse items)))
-
-  (defun my/dashboard-insert-undated-todos (list-size)
-    "Insert up to LIST-SIZE undated TODOs."
-    (dashboard-insert-section
-     "Undated TODOs:"
-     (my/dashboard-undated-todos)
-     list-size
-     'undated nil
-     (lambda (&rest _)
-       (find-file (get-text-property 0 'dashboard-path el))
-       (goto-char (get-text-property 0 'dashboard-loc el))
-       (org-show-context))
-     el))
-
-  (setq dashboard-item-generators
-        (cons '(undated . my/dashboard-insert-undated-todos)
-              dashboard-item-generators))
 
   ;;; ### Navigator buttons
 
@@ -152,22 +118,24 @@
       inhibit-splash-screen t
       initial-buffer-choice nil)
 
-(defun my/show-dashboard-on-frame ()
+(defun my/show-dashboard-on-frame (&rest _)
   "Show the dashboard in the selected new frame."
   (when-let ((buf (get-buffer dashboard-buffer-name)))
-    (switch-to-buffer buf)))
+    (switch-to-buffer buf)
+    (run-with-idle-timer 0.8 nil #'dashboard-refresh-buffer)))
 
 (add-hook 'server-after-make-frame-hook #'my/show-dashboard-on-frame)
 
 (add-hook 'emacs-startup-hook
           (lambda ()
-            (run-with-timer 0.3 nil
-                            (lambda ()
-                              (dashboard-initialize)
-                              (let ((buf (get-buffer dashboard-buffer-name)))
-                                (when (buffer-live-p buf)
-                                  (with-current-buffer buf
-                                    (my/dashboard-jump-to-projects)))))))
+            (run-with-idle-timer 1 nil
+                                (lambda ()
+                                  (when (get-buffer dashboard-buffer-name)
+                                    (dashboard-refresh-buffer))
+                                  (let ((buf (get-buffer dashboard-buffer-name)))
+                                    (when (buffer-live-p buf)
+                                      (with-current-buffer buf
+                                        (my/dashboard-jump-to-projects)))))))
           t)
 
 (provide 'my-dashboard)
