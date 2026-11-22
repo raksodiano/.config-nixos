@@ -58,7 +58,7 @@ end = [ "media", "group:g1", "group:netp", "tray", "group:status", "control-cent
     border = ""
     fill = "#3a3f44"
     id = "netp"
-    members = [ "dns-switcher", "tailscale", "syncthing" ]
+    members = [ "dns-switcher", "tailscale" ]
     opacity = 1.0
     padding = 6.0
 
@@ -159,11 +159,6 @@ hide_when_healthy = false
 refresh_interval = 30
 show_label = false
 
-[widget.syncthing]
-type = "rylos/syncthing:bar"
-poll_interval = 30
-
-
 [wallpaper]
 enabled = true
 directory = "~/Pictures/Wallpapers"
@@ -177,7 +172,7 @@ recursive = false
 pause_on_fullscreen = true
 
 [plugins]
-enabled = [ "teagar/niri-workspace-preview", "nightwatch75/dns-switcher", "davemhammer/tailscale", "rylos/syncthing", "congluantran/calibre", "radimous/prismlauncher-instances" ]
+enabled = [ "teagar/niri-workspace-preview", "nightwatch75/dns-switcher", "davemhammer/tailscale", "congluantran/calibre", "radimous/prismlauncher-instances" ]
 auto_update = "none"
 
 [shell.launcher]

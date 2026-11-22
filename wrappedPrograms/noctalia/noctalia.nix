@@ -36,7 +36,6 @@
 
     pluginFiles = lib.listToAttrs (
       pluginEntries ./plugins/nightwatch75/dns-switcher "nightwatch75/dns-switcher"
-      ++ pluginEntries ./plugins/rylos/syncthing "rylos/syncthing"
       ++ pluginEntries ./plugins/andrewdems/vpn-manager "andrewdems/vpn-manager"
       ++ pluginEntries ./plugins/davemhammer/tailscale "davemhammer/tailscale"
     );
@@ -113,7 +112,6 @@
             "group:sysmon"
             "tray"
             "volume"
-            "rylos/syncthing:bar"
             "nightwatch75/dns-switcher:dns-switcher"
             "andrewdems/vpn-manager:bar"
             "davemhammer/tailscale:status"
@@ -221,10 +219,6 @@
             show_label = true;
           };
 
-          "rylos/syncthing:bar" = {
-            show_pending = true;
-          };
-
           "andrewdems/vpn-manager:bar" = {};
 
           "davemhammer/tailscale:status" = {
@@ -243,7 +237,6 @@
         plugins = {
           enabled = [
             "nightwatch75/dns-switcher"
-            "rylos/syncthing"
             "andrewdems/vpn-manager"
             "davemhammer/tailscale"
           ];

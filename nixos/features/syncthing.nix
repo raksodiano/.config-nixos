@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.syncthing = {
+  flake.nixosModules.syncthing = {pkgs, ...}: {
     services.syncthing = {
       enable = true;
       user = "raksodiano";
@@ -16,11 +16,28 @@
       # Disable usage reporting.
       settings.options.urAccepted = -1;
 
-      # Manage only declared folders.
-      overrideFolders = true;
+      # Keep GUI/manual device and folder changes across rebuilds.
+      overrideFolders = false;
+      overrideDevices = false;
       settings.folders."Org" = {
         # Share only this directory.
         path = "/home/raksodiano/Org";
+      };
+    };
+
+    environment.systemPackages = [pkgs.syncthingtray];
+
+    # Tray icon for the running Syncthing instance. Noctalia's tray widget
+    # displays it in the bar.
+    systemd.user.services.syncthingtray = {
+      description = "Syncthing Tray";
+      wantedBy = ["graphical-session.target"];
+      partOf = ["graphical-session.target"];
+      after = ["graphical-session.target"];
+      serviceConfig = {
+        ExecStart = "${pkgs.syncthingtray}/bin/syncthingtray --wait";
+        Restart = "on-failure";
+        RestartSec = 5;
       };
     };
   };
