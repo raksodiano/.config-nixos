@@ -42,16 +42,21 @@
   ;;; ### Navigator buttons
 
   (setq dashboard-navigator-buttons
-        `((("" "New note" "Create or open a note"
-             ,(lambda (&rest _) (call-interactively #'org-roam-node-find)))
-           ("" "Capture" "Quick capture"
-             ,(lambda (&rest _) (call-interactively #'org-capture)))
-           ("" "Journal" "Today's journal entry"
-             ,(lambda (&rest _) (call-interactively #'org-journal-new-entry)))
-           ("" "Search" "Search all notes"
-             ,(lambda (&rest _) (call-interactively #'deft)))
-           ("" "Feeds" "Read RSS feeds"
-             ,(lambda (&rest _) (call-interactively #'elfeed))))))
+        `(((,(nerd-icons-mdicon "nf-md-note_plus_outline" :height 1.1 :v-adjust 0.0)
+            "New note (n)" "Create or open a note"
+            ,(lambda (&rest _) (call-interactively #'org-roam-node-find)))
+           (,(nerd-icons-mdicon "nf-md-inbox_arrow_down" :height 1.1 :v-adjust 0.0)
+            "Capture (c)" "Quick capture"
+            ,(lambda (&rest _) (call-interactively #'org-capture)))
+           (,(nerd-icons-mdicon "nf-md-notebook_edit_outline" :height 1.1 :v-adjust 0.0)
+            "Journal (d)" "Today's journal entry"
+            ,(lambda (&rest _) (call-interactively #'org-journal-new-entry)))
+           (,(nerd-icons-mdicon "nf-md-magnify" :height 1.1 :v-adjust 0.0)
+            "Search (s)" "Search all notes"
+            ,(lambda (&rest _) (call-interactively #'deft)))
+           (,(nerd-icons-mdicon "nf-md-rss" :height 1.1 :v-adjust 0.0)
+            "Feeds (r)" "Read RSS feeds"
+            ,(lambda (&rest _) (call-interactively #'elfeed))))))
 
   ;;; ### Workspace membership
 
@@ -96,6 +101,11 @@
   (define-key dashboard-mode-map (kbd "p") #'my/dashboard-jump-to-projects)
   (define-key dashboard-mode-map (kbd "a") #'my/dashboard-jump-to-agenda)
   (define-key dashboard-mode-map (kbd "m") #'my/dashboard-jump-to-bookmarks)
+  (define-key dashboard-mode-map (kbd "n") (lambda () (interactive) (call-interactively #'org-roam-node-find)))
+  (define-key dashboard-mode-map (kbd "c") (lambda () (interactive) (call-interactively #'org-capture)))
+  (define-key dashboard-mode-map (kbd "d") (lambda () (interactive) (call-interactively #'org-journal-new-entry)))
+  (define-key dashboard-mode-map (kbd "s") (lambda () (interactive) (call-interactively #'deft)))
+  (define-key dashboard-mode-map (kbd "r") (lambda () (interactive) (call-interactively #'elfeed)))
   (define-key dashboard-mode-map (kbd "h") #'widget-backward)
   (define-key dashboard-mode-map (kbd "l") #'widget-forward)
   (define-key dashboard-mode-map (kbd "j") #'widget-forward)
