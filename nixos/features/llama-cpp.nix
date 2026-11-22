@@ -39,11 +39,34 @@
         '';
         Restart = "on-failure";
         RestartSec = 5;
+
+        # Basic hardening.
         NoNewPrivileges = true;
         PrivateTmp = true;
         ProtectSystem = "strict";
         ProtectHome = true;
         ReadWritePaths = [dataDir];
+
+        # Extra kernel and namespace hardening.
+        ProtectKernelTunables = true;
+        ProtectKernelModules = true;
+        ProtectControlGroups = true;
+        RestrictSUIDSGID = true;
+        RestrictNamespaces = true;
+        LockPersonality = true;
+        SystemCallArchitectures = "native";
+        CapabilityBoundingSet = "";
+        AmbientCapabilities = "";
+
+        # May break JIT or some backends.
+        MemoryDenyWriteExecute = true;
+
+        # Disable if GPU access is needed.
+        PrivateDevices = true;
+
+        # Allow only local loopback traffic.
+        IPAddressDeny = "any";
+        IPAddressAllow = ["127.0.0.1" "::1"];
       };
     };
 
