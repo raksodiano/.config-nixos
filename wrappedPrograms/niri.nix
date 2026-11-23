@@ -207,8 +207,6 @@
 
         spawn-at-startup = [
           noctaliaExe
-          (lib.getExe (pkgs.writeShellScriptBin "wallpaper"
-            "${lib.getExe pkgs.swaybg} -i ${self.wallpaper} -m fill"))
         ];
       };
     };

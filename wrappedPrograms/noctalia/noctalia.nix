@@ -228,10 +228,18 @@
           };
         };
 
-        # The wallpaper is set by swaybg from the Niri wrapper; Noctalia
-        # does not paint one, and does not fetch a location for weather.
+        # Noctalia manages wallpapers dynamically.
         wallpaper = {
-          enabled = false;
+          enabled = true;
+          directory = "~/Pictures/Wallpapers";
+          fill_mode = "crop";
+          automation = {
+            enabled = true;
+            interval_seconds = 1800;
+            order = "random";
+            recursive = false;
+            pause_on_fullscreen = true;
+          };
         };
 
         plugins = {
