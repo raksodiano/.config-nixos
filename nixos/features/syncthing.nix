@@ -19,10 +19,6 @@
       # Keep GUI/manual device and folder changes across rebuilds.
       overrideFolders = false;
       overrideDevices = false;
-      settings.folders."Org" = {
-        # Share only this directory.
-        path = "/home/raksodiano/Org";
-      };
     };
 
     environment.systemPackages = [pkgs.syncthingtray];
