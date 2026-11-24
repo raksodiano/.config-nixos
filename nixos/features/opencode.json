@@ -1,0 +1,59 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    "opencode-plugin-litellm@latest",
+    "@realseek/opencode-models-discovery@latest"
+  ],
+  "providers": {
+    "nvidia": {
+      "settings": {
+        "apiKey": "{file:~/.secrets/opencode-nvidia.key}"
+      }
+    },
+    "openrouter": {
+      "settings": {
+        "apiKey": "{file:~/.secrets/opencode-openrouter.key}"
+      }
+    },
+    "groq": {
+      "settings": {
+        "apiKey": "{file:~/.secrets/opencode-groq.key}"
+      }
+    },
+    "google": {
+      "settings": {
+        "apiKey": "{file:~/.secrets/opencode-gemini.key}"
+      }
+    },
+    "huggingface": {
+      "settings": {
+        "apiKey": "{file:~/.secrets/opencode-huggingface.key}"
+      }
+    },
+    "cohere": {
+      "settings": {
+        "apiKey": "{file:~/.secrets/opencode-cohere.key}"
+      }
+    },
+    "litellm": {
+      "name": "LiteLLM",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "{file:~/.secrets/opencode-litellm.baseurl}",
+        "apiKey": "{file:~/.secrets/opencode-litellm.key}"
+      },
+      "models": {}
+    },
+    "llama-cpp": {
+      "name": "llama.cpp local",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "modelsDiscovery": {
+          "enabled": true
+        }
+      },
+      "models": {}
+    }
+  }
+}

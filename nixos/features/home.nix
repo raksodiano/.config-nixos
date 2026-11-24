@@ -28,6 +28,12 @@
         };
       };
 
+      # Provider definitions only. API keys are referenced with OpenCode's
+      # {file:...} substitution and live outside the repo, in ~/.secrets/.
+      xdg.config.files."opencode/opencode.jsonc" = {
+        source = ./opencode.json;
+      };
+
       xdg.config.files."rmpc/config.ron" = {
         source = ./rmpc/config.ron;
       };

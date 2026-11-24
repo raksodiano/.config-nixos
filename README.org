@@ -138,6 +138,12 @@ first boot with =systemd-cryptenroll=; keep the existing passphrase as a fallbac
   =nixos/features/home.nix= and deployed to =~/.tmux/plugins/tpm=, so no manual
   plugin checkout is needed.
 - The session locks after 15 minutes of inactivity through =swayidle=.
+- Screenshots use =screenshot= (wrapped in =wrappedPrograms/screenshot.nix=) and
+  are stored in =~/Pictures/Screenshots=. =Print= selects a region and opens it
+  in Satty: annotate it and press Enter to copy and save, =Ctrl+S= to save only,
+  or =Escape= to discard. =Ctrl+Print= does the same for the whole screen,
+  =Alt+Print= copies a region straight to the clipboard, and =Mod+Print= opens a
+  menu to choose between new captures and actions on the last screenshot.
 - The firewall is enabled, Wi-Fi and Ethernet use randomized MAC addresses, and
   =systemd-resolved= uses DNSSEC with opportunistic DNS-over-TLS.
 - Extra feature modules include Firefox/LibreWolf/Mullvad Browser, Steam and

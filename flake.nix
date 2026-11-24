@@ -7,6 +7,8 @@
     # Brave from nixos-unstable, independent of the pinned branch.
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
+
     # Framework used to structure the flake. Every .nix file is imported
     # automatically by the custom function at the bottom of this file.
     flake-parts.url = "github:hercules-ci/flake-parts";

@@ -16,6 +16,8 @@
     ...
   }: {
     imports = [
+      inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t480
+
       self.nixosModules.base
       self.nixosModules.general
       self.nixosModules.desktop
@@ -134,6 +136,9 @@
 
     # tpm2-tools / tpm2-tss for enrolling the LUKS key after the rebuild.
     security.tpm2.enable = true;
+
+    # Noctalia uses power-profiles-daemon; keep TLP off explicitly.
+    services.tlp.enable = false;
 
     zramSwap.enable = true;
 

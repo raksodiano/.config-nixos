@@ -34,6 +34,7 @@
       selfpkgs.noctalia-shell
       selfpkgs.lf
       selfpkgs.git
+      selfpkgs.screenshot
 
       pkgs.pcmanfm
       pkgs.capitaine-cursors
@@ -47,6 +48,9 @@
       pkgs.slurp
       pkgs.wl-clipboard
       pkgs.swappy
+      pkgs.satty
+      pkgs.fuzzel
+      pkgs.libnotify
       pkgs.swaybg
       pkgs.xwayland-satellite
       pkgs.usbutils

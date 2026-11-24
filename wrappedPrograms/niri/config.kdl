@@ -175,15 +175,14 @@ binds {
     Mod+W { toggle-column-tabbed-display; }
     Mod+M { maximize-window-to-edges; }
 
-    Print { spawn-sh r#"[ -d ~/Pictures/Screenshots ] || mkdir -p ~/Pictures/Screenshots; grim -g "$(slurp)" - | satty -f - --fullscreen --copy-command wl-copy -o ~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"#; }
-    Mod+Print { spawn-sh "grim -g \"$(slurp)\" - | wl-copy"; }
+    Print hotkey-overlay-title="Screenshot: select a region" { spawn-sh "screenshot region"; }
+    CTRL+Print hotkey-overlay-title="Screenshot: full screen" { spawn-sh "screenshot screen"; }
+    ALT+Print hotkey-overlay-title="Screenshot: copy a region" { spawn-sh "screenshot copy-region"; }
+    Mod+Print hotkey-overlay-title="Screenshot: menu" { spawn-sh "screenshot menu"; }
 
-    CTRL+Print { screenshot-screen; }
-    ALT+Print { screenshot-window; }
-
-    CTRL+Shift+1 { screenshot; }
-    CTRL+Shift+2 { screenshot-screen; }
-    CTRL+Shift+3 { screenshot-window; }
+    CTRL+Shift+1 { spawn-sh "screenshot region"; }
+    CTRL+Shift+2 { spawn-sh "screenshot screen"; }
+    CTRL+Shift+3 { spawn-sh "screenshot menu"; }
 
     Mod+ESCAPE allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
@@ -250,6 +249,13 @@ window-rule {
     background-effect {
         blur true
     }
+}
+
+window-rule {
+    match app-id=r#"^com\.gabm\.satty$"#
+    open-floating true
+    default-column-width { proportion 0.8; }
+    default-window-height { proportion 0.8; }
 }
 
 window-rule {
