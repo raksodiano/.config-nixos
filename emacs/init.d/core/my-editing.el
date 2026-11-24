@@ -66,45 +66,45 @@
   :config
   (undo-fu-session-global-mode +1))
 
-(defvar my/format-on-save-modes
-  '(python-mode js-mode typescript-mode c-mode c++-mode
-    sh-mode json-mode yaml-mode)
-  "Modes whose buffers are formatted before saving.")
-
 (defcustom my/black-args '("-q")
   "Args passed to black."
   :type '(repeat string))
 
 (defun my-buffer-formatter ()
-  "Return (CMD . ARGS) for the current buffer, or nil."
+  "Return (CMD . ARGS) for the current buffer, or nil.
+ARGS should format the file in place when FILE is appended."
   (cond
    ((derived-mode-p 'python-mode)
     (when (executable-find "black") (cons "black" my/black-args)))
    ((derived-mode-p '(js-mode typescript-mode))
     (when (executable-find "prettier") (list "prettier" "--write")))
-   ((derived-mode-p 'json-mode)
-    (when (executable-find "python") (list "python" "-m" "json.tool")))
    ((derived-mode-p 'sh-mode)
-    (when (executable-find "shfmt") (list "shfmt" "-i=2" "-w")))
+    (when (executable-find "shfmt") (list "shfmt" "-w")))
    (t nil)))
 
-(defun my-format-on-save ()
-  "Run the buffer formatter, then reload the file it changed."
+(defvar-local my--format-on-save-running nil
+  "Non-nil while `my/format-on-save' is formatting the current buffer.")
+
+(defun my/format-on-save ()
+  "Run the buffer formatter after save, then reload the formatted file."
   (let ((command (my-buffer-formatter))
         (file (buffer-file-name)))
-    (when (and command file (not (buffer-modified-p)))
-      (apply #'call-process command nil nil nil file)
-      (revert-buffer t t t)
-      (set-buffer-modified-p nil))))
+    (when (and my/format-on-save-mode
+               command file
+               (not my--format-on-save-running)
+               (not buffer-read-only))
+      (let ((my--format-on-save-running t))
+        (apply #'call-process (car command) nil nil nil
+               (append (cdr command) (list file)))
+        (revert-buffer t t t)))))
 
 ;; Opt-in per buffer: `M-x my/format-on-save-mode'.
-;; Never run `save-buffer' from `before-save-hook' (recursion).
 (define-minor-mode my/format-on-save-mode
-  "Format the current buffer with its external formatter before saving."
+  "Format the current buffer with its external formatter after saving."
   :lighter " Fmt"
   (if my/format-on-save-mode
-      (add-hook 'before-save-hook #'my-format-on-save nil t)
-    (remove-hook 'before-save-hook #'my-format-on-save t)))
+      (add-hook 'after-save-hook #'my/format-on-save nil t)
+    (remove-hook 'after-save-hook #'my/format-on-save t)))
 
 ;;; ### Tree-sitter
 

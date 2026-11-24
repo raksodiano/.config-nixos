@@ -3,6 +3,10 @@
 
 ;;; Code:
 
+(use-package envrc
+  :ensure t
+  :hook (after-init . envrc-global-mode))
+
 (use-package eglot
   :ensure nil ;; built-in
   :hook ((python-mode . eglot-ensure)
@@ -26,7 +30,9 @@
          (json-mode . eglot-ensure)
          (json-ts-mode . eglot-ensure)
          (html-ts-mode . eglot-ensure)
-         (css-ts-mode . eglot-ensure))
+         (css-ts-mode . eglot-ensure)
+         (nix-mode . eglot-ensure)
+         (nix-ts-mode . eglot-ensure))
   :init
   (setq eglot-confirm-server-edits '((eglot-rename . nil)
                                      (eglot-code-actions . t)))

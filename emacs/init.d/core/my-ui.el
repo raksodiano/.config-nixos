@@ -26,16 +26,24 @@
   :ensure t
   :commands solaire-global-mode)
 
-;; Pick an installed Nerd Font for the monospace; fall back to JetBrains.
+;; Pick an installed Nerd Font for monospace; apply on every graphical frame.
+;; In daemon mode `display-graphic-p' is nil during startup, so defer to frames.
+(defun my/ui-apply-font (&optional frame)
+  "Apply UI fonts on graphical FRAME (or selected frame)."
+  (with-selected-frame (or frame (selected-frame))
+    (when (display-graphic-p)
+      (let ((font (cond
+                   ((find-font (font-spec :family "CaskaydiaCove NF")) "CaskaydiaCove NF")
+                   ((find-font (font-spec :family "JetBrainsMono Nerd Font")) "JetBrainsMono Nerd Font")
+                   (t "Monospace"))))
+        (set-face-attribute 'default nil :family font :inherit nil)
+        (set-face-attribute 'fixed-pitch nil :family font :inherit nil)
+        (set-face-attribute 'mode-line nil :height 130 :inherit 'variable-pitch)
+        (set-face-attribute 'mode-line-inactive nil :height 120 :inherit 'variable-pitch)))))
+
+(add-hook 'after-make-frame-functions #'my/ui-apply-font)
 (when (display-graphic-p)
-  (let ((font (cond
-               ((find-font (font-spec :family "CaskaydiaCove NF")) "CaskaydiaCove NF")
-               ((find-font (font-spec :family "JetBrainsMono Nerd Font")) "JetBrainsMono Nerd Font")
-               (t "Monospace"))))
-    (set-face-attribute 'default nil :font font)
-    (set-face-attribute 'fixed-pitch nil :font font)
-    (set-face-attribute 'mode-line nil :height 130 :inherit 'variable-pitch)
-    (set-face-attribute 'mode-line-inactive nil :height 120 :inherit 'variable-pitch)))
+  (my/ui-apply-font))
 
 (use-package doom-modeline
   :ensure t

@@ -166,7 +166,6 @@
           (term-mode . insert)
           (eshell-mode . insert)
           (comint-mode . insert)
-          (eca-chat-mode . insert)
           (special-mode . motion)
           (magit-mode . motion)
           (dired-mode . motion)
@@ -278,7 +277,7 @@
     "SPC x"   "writing"
     "SPC l"   "languages"
     "SPC m"   "markdown"
-    "SPC y"   "ai"
+    "SPC y"   "agents"
     "SPC TAB" "workspaces")
   (which-key-add-key-based-replacements
     "SPC SPC" "buffer"
@@ -334,11 +333,7 @@
     "SPC m p" "preview"
     "SPC m v" "view"
     "SPC m e" "export"
-    "SPC y y" "chat"
-    "SPC y A" "agent"
-    "SPC y m" "menu"
-    "SPC y u" "send"
-    "SPC y R" "rewrite"))
+    "SPC y t" "terminal agent"))
 
 (provide 'my-keys)
 ;;; my-keys.el ends here

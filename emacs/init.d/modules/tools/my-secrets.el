@@ -3,7 +3,7 @@
 
 ;;; Commentary:
 ;; Management shortcuts for the central credential directory. Every
-;; credential used inside Emacs (gptel, agent-shell, ERC, jabber, ...)
+;; credential used inside Emacs (ERC, XMPP, etc.)
 ;; is looked up in ~/.secrets/ through auth-source, which early-init.el
 ;; registers as `auth-sources'. This module only adds shortcuts to
 ;; browse the directory and append entries to it.

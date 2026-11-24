@@ -37,7 +37,6 @@
                   "modules/git/my-magit"
                   "modules/feeds/my-elfeed"
                   "modules/my-langs"
-                  "modules/aicode"
                   "modules/media/my-books"
                   "modules/media/my-pdf"
                   "modules/tools/my-detached"

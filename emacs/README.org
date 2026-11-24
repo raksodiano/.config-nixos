@@ -28,7 +28,6 @@ init.d/
     my-workspaces.el      persp-mode workspaces and sessions
     my-dired.el          dired + dirvish
     my-langs.el          eglot language servers
-    aicode.el          gptel (NVIDIA NIM / OpenRouter)
     my-dashboard.el      dashboard banner, sections, jumps
     feeds/my-elfeed.el   RSS/Atom reader
     git/my-magit.el      Magit
@@ -36,7 +35,7 @@ init.d/
     org/               org, capture, journal, latex, hugo, roam,
                        writer, slides, super-agenda, alerts, pomodoro
     term/my-vterm.el     vterm toggle
-    tools/             detached, docker, keycast, pass, secrets
+    tools/             my-agents, detached, docker, keycast, pass, secrets
     writing/my-writing.el writeroom, olivetti, powerthesaurus
   vendor/              vendored packages (vertico-posframe, vlf)
 assets/                sounds, LaTeX classes, images, elfeed feeds
@@ -62,8 +61,7 @@ dirvish, tabs, and the modeline.
   =~/.local/share/emacs= and =~/.cache/emacs=.
 - =emacs/auto-save-list/= is gitignored.
 - Credentials live in =~/.secrets/= (one file per service). =early-init.el=
-  registers the directory as =auth-sources=, and it is used by gptel, ERC, XMPP,
-  agent-shell, and other auth-source clients.
+  registers the directory as =auth-sources= for Emacs auth-source clients.
 
 * Key bindings
 Leader keys: =SPC= in Meow normal/motion state, or =C-c m= globally. =M-SPC=

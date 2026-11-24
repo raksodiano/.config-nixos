@@ -100,6 +100,9 @@ in {
       pkgs.marksman
       pkgs.yaml-language-server
       pkgs.vscode-langservers-extracted
+      pkgs.nil
+      pkgs.nixd
+      pkgs.direnv
     ];
 
     # gpg-agent for pass and the .gpg files of ~/.secrets (EPA).
@@ -114,10 +117,22 @@ in {
         description = "Emacs daemon";
         wantedBy = [ "default.target" ];
         environment = {
-          # Same PATH as the system profile.
+          # Absolute PATH: systemd Environment= does not expand $HOME/$USER.
+          # Include common user bins so CLI agents are discoverable by Emacs.
           PATH = lib.mkForce (lib.concatStringsSep ":" (
             map (profile: "${profile}/bin") config.environment.profiles
-            ++ [ "/run/wrappers/bin" ]
+            ++ [
+              "/run/wrappers/bin"
+              "/home/${user}/.nix-profile/bin"
+              "/home/${user}/.local/state/nix/profile/bin"
+              "/home/${user}/.local/bin"
+              "/home/${user}/.cargo/bin"
+              "/home/${user}/.npm-global/bin"
+              "/home/${user}/.bun/bin"
+              "/home/${user}/.local/share/pnpm"
+              "/home/${user}/.opencode/bin"
+              "/home/${user}/go/bin"
+            ]
           ));
           WAYLAND_DISPLAY = "wayland-1";
           XDG_CURRENT_DESKTOP = "niri";
