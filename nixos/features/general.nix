@@ -48,7 +48,9 @@
 
     systemd.user.services.bifrost = {
       description = "Bifrost local LLM gateway";
-      wantedBy = [ "default.target" ];
+      # Disabled by default; start manually with:
+      #   systemctl --user start bifrost
+      wantedBy = [ ];
       serviceConfig = {
         ExecStart = "/home/raksodiano/.local/bin/bifrost-start";
         Restart = "on-failure";
