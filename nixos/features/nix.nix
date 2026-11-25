@@ -28,7 +28,10 @@
       options = "--delete-older-than 14d";
     };
 
-    nix.optimise.automatic = true;
+    nix.optimise = {
+      automatic = false;
+      dates = [ "03:00" ];
+    };
 
     # Run unpatched dynamic binaries (e.g. npm global/native addons).
     programs.nix-ld = {

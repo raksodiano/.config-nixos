@@ -39,7 +39,6 @@
 
       self.nixosModules.flatpak
       self.nixosModules.podman
-      self.nixosModules.zerotier
       self.nixosModules.tailscale
       self.nixosModules.llama-cpp
 
@@ -140,7 +139,11 @@
     # Noctalia uses power-profiles-daemon; keep TLP off explicitly.
     services.tlp.enable = false;
 
-    zramSwap.enable = true;
+    zramSwap = {
+      enable = true;
+      algorithm = "zstd";
+      memoryPercent = 25;
+    };
 
     system.stateVersion = "26.05";
   };

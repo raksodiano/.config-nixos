@@ -47,7 +47,7 @@
 
       # BPF hardening
       "kernel.unprivileged_bpf_disabled" = 1;
-      "net.core.bpf_jit_harden" = 2;
+      "net.core.bpf_jit_harden" = 1;
 
       # Network hardening (IPv4)
       "net.ipv4.conf.all.accept_redirects" = 0;
