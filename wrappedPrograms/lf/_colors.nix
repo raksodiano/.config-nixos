@@ -13,7 +13,7 @@ let
   bold = hex: "01;38;2;${rgb hex}";
 
   byExt = style: map (e: "*.${e}=${style}");
-promptFmt = "\033[1;${fg t.base0B}m%u@%h\033[0m:\033[1;${fg t.base0D}m%d\033[0m\033[1;${fg t.base07}m%f\033[0m";
+promptFmt = "\\033[1;${fg t.base0B}m%u@%h\\033[0m:\\033[1;${fg t.base0D}m%d\\033[0m\\033[1;${fg t.base07}m%f\\033[0m";
 
   lfColors = builtins.concatStringsSep ":" (
     [

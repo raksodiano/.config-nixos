@@ -16,8 +16,13 @@
         # terminal window (instead of typing `exit`) does not lose them.
         PROMPT_COMMAND="history -a''${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
 
-        source ${pkgs.fzf}/share/fzf/completion.bash
-        source ${pkgs.fzf}/share/fzf/key-bindings.bash
+        # fzf's bash/readline integration scripts are not compatible with brush's
+        # reedline backend (bind -x and readline hooks do not control reedline).
+        # Skip them in brush to avoid broken completion/keybinding behavior.
+        if [ -z "''${BRUSH_VERSION:-}" ]; then
+          source ${pkgs.fzf}/share/fzf/completion.bash
+          source ${pkgs.fzf}/share/fzf/key-bindings.bash
+        fi
 
         if [ -f ${pkgs.bash-completion}/share/bash-completion/bash_completion ]; then
             source ${pkgs.bash-completion}/share/bash-completion/bash_completion
