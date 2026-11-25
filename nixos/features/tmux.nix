@@ -81,9 +81,7 @@ set -ag terminal-overrides ",xterm-256color:RGB"
 #List of plugins------------------------#
 set -g @plugin 'tmux-plugins/tpm'
 set -g @plugin 'tmux-plugins/tmux-sensible'
-set -g @plugin 'tmux-plugins/tmux-resurrect'
-set -g @plugin 'tmux-plugins/tmux-continuum'
-set -g @continuum-restore 'on'
+# resurrect/continuum disabled: no auto save/restore layouts
 set -g @plugin 'omerxx/tmux-sessionx'
 set -g @plugin 'jimeh/tmuxifier'
 ## Manual gruvbox status (no powerline separators)
