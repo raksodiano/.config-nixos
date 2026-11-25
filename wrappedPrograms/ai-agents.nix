@@ -4,6 +4,12 @@
   ...
 }: {
   perSystem = {pkgs, ...}: let
+    # Use nixpkgs-unstable for latest agent versions.
+    pkgsUnstable = import inputs.nixpkgs-unstable {
+      system = pkgs.stdenv.hostPlatform.system;
+      config.allowUnfree = true;
+    };
+
     litellmBaseUrlFile = "$HOME/.secrets/opencode-litellm.baseurl";
     litellmKeyFile = "$HOME/.secrets/opencode-litellm.key";
 
@@ -47,21 +53,22 @@
 
     crushWrapped = mkAgent {
       name = "crush";
-      package = pkgs.crush;
+      package = pkgsUnstable.crush;
     };
 
     aiderWrapped = mkAgent {
       name = "aider";
-      package = pkgs.aider-chat;
+      package = pkgsUnstable.aider-chat;
       mainProgram = "aider";
     };
 
     # Generate Goose custom provider at runtime so baseURL/key stay out of repo.
     gooseWrapped = mkAgent {
       name = "goose";
-      package = pkgs.goose-cli;
+      package = pkgsUnstable.goose-cli;
       extraRun = ''
         mkdir -p "$HOME/.config/goose/custom_providers"
+        _litellm_base="''${LITELLM_BASE_URL%/}"
         cat > "$HOME/.config/goose/custom_providers/litellm.json" <<JSON
         {
           "name": "litellm",
@@ -69,7 +76,7 @@
           "display_name": "LiteLLM (local secrets)",
           "description": "LiteLLM via ~/.secrets/opencode-litellm.*",
           "api_key_env": "LITELLM_API_KEY",
-          "base_url": "''${LITELLM_BASE_URL%/}/v1/chat/completions",
+          "base_url": "''${_litellm_base}/chat/completions",
           "models": [
             { "name": "deepseek/deepseek-coder", "context_limit": 128000 }
           ],
@@ -82,7 +89,7 @@
     # Generate Pi models.json at runtime so baseURL/key stay out of repo.
     piWrapped = mkAgent {
       name = "pi";
-      package = pkgs.pi-coding-agent;
+      package = pkgsUnstable.pi-coding-agent;
       mainProgram = "pi";
       extraRun = ''
         mkdir -p "$HOME/.pi/agent"
@@ -110,10 +117,16 @@
         JSON
       '';
     };
+
+    opencodeWrapped = mkAgent {
+      name = "opencode";
+      package = pkgsUnstable.opencode;
+    };
   in {
     packages.crush = crushWrapped;
     packages.aider-chat = aiderWrapped;
     packages.goose-cli = gooseWrapped;
     packages.pi-coding-agent = piWrapped;
+    packages.opencode = opencodeWrapped;
   };
 }

@@ -18,6 +18,7 @@
     ("crush" . "crush")
     ("goose" . "goose")
     ("aider" . "aider")
+    ("pi" . "pi")
     ("cursor-agent" . "cursor-agent"))
   "Known CLI agents as (NAME . EXECUTABLE).")
 
