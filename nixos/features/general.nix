@@ -52,6 +52,7 @@
       serviceConfig = {
         ExecStart = "/home/raksodiano/.local/bin/bifrost-start";
         Restart = "on-failure";
+        Environment = "PATH=/run/current-system/sw/bin:/usr/bin:/bin";
       };
     };
 
