@@ -115,7 +115,7 @@
           };
 
           mouse.hide_when_typing = true;
-          scrolling.history = 10000;
+          scrolling.history = 1000;
 
           selection.save_to_clipboard = true;
 

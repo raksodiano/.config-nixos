@@ -1,8 +1,8 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "opencode-plugin-litellm@latest",
-    "@realseek/opencode-models-discovery@latest"
+    "@realseek/opencode-models-discovery@latest",
+    "opencode-caveman@latest"
   ],
   "providers": {
     "nvidia": {
@@ -40,7 +40,10 @@
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "{file:~/.secrets/opencode-litellm.baseurl}",
-        "apiKey": "{file:~/.secrets/opencode-litellm.key}"
+        "apiKey": "{file:~/.secrets/opencode-litellm.key}",
+        "modelsDiscovery": {
+          "enabled": true
+        }
       },
       "models": {}
     },

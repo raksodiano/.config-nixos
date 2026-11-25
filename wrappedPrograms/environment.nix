@@ -64,6 +64,12 @@
         pkgs.mpc
         pkgs.rmpc
 
+        # ai coding agents (wrapped to read credentials from ~/.secrets at runtime)
+        self'.packages.crush
+        self'.packages.aider-chat
+        self'.packages.goose-cli
+        self'.packages.pi-coding-agent
+
         # wrapped
         self'.packages.lf
         self'.packages.git

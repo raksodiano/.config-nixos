@@ -88,7 +88,7 @@
           position = "top";
           thickness = 36;
           background_opacity = 0.85;
-          compositor_blur = true;
+          compositor_blur = false;
           shadow = false;
           margin_edge = 0;
           margin_ends = 0;

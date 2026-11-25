@@ -21,20 +21,5 @@
       overrideDevices = false;
     };
 
-    environment.systemPackages = [pkgs.syncthingtray];
-
-    # Tray icon for the running Syncthing instance. Noctalia's tray widget
-    # displays it in the bar.
-    systemd.user.services.syncthingtray = {
-      description = "Syncthing Tray";
-      wantedBy = ["graphical-session.target"];
-      partOf = ["graphical-session.target"];
-      after = ["graphical-session.target"];
-      serviceConfig = {
-        ExecStart = "${pkgs.syncthingtray}/bin/syncthingtray --wait";
-        Restart = "on-failure";
-        RestartSec = 5;
-      };
-    };
   };
 }

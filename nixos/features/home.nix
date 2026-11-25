@@ -34,6 +34,22 @@
         source = ./opencode.json;
       };
 
+      # Crush config: reads credentials from ~/.secrets at runtime.
+      xdg.config.files."crush/crushrc" = {
+        text = ''
+          provider add litellm \
+            --name "LiteLLM (local secrets)" \
+            --type completions \
+            --base-url "$(cat "$HOME/.secrets/opencode-litellm.baseurl" 2>/dev/null)/" \
+            --api-key "$(cat "$HOME/.secrets/opencode-litellm.key" 2>/dev/null)"
+
+          model add litellm/deepseek/deepseek-coder \
+            --name "DeepSeek Coder (LiteLLM)" \
+            --context-window 128000 \
+            --default-max-tokens 8192
+        '';
+      };
+
       xdg.config.files."rmpc/config.ron" = {
         source = ./rmpc/config.ron;
       };

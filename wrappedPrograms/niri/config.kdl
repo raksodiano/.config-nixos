@@ -1,35 +1,4 @@
-animations {
-    workspace-switch {
-        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
-    }
-    window-open {
-        duration-ms 200
-        curve "ease-out-quad"
-    }
-    window-close {
-        duration-ms 200
-        curve "ease-out-cubic"
-    }
-    horizontal-view-movement {
-        spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
-    }
-    window-movement {
-        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
-    }
-    window-resize {
-        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
-    }
-    config-notification-open-close {
-        spring damping-ratio=0.6 stiffness=1200 epsilon=0.001
-    }
-    screenshot-ui-open {
-        duration-ms 300
-        curve "ease-out-quad"
-    }
-    overview-open-close {
-        spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
-    }
-}
+animations { off; }
 
 spawn-at-startup "noctalia"
 
@@ -245,13 +214,6 @@ window-rule {
 }
 
 window-rule {
-    match app-id="^Alacritty$"
-    background-effect {
-        blur true
-    }
-}
-
-window-rule {
     match app-id=r#"^com\.gabm\.satty$"#
     open-floating true
     default-column-width { proportion 0.8; }
@@ -284,8 +246,6 @@ layer-rule {
 
 layer-rule {
     match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
-    background-effect {
-    }
 }
 
 prefer-no-csd
@@ -304,13 +264,6 @@ environment {
 cursor {
     xcursor-theme "capitaine-cursors"
     xcursor-size 24
-}
-
-blur {
-    passes 2
-    offset 3.0
-    noise 0.03
-    saturation 1.0
 }
 
 hotkey-overlay {

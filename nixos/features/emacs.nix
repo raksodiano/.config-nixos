@@ -143,6 +143,8 @@ in {
         serviceConfig = {
           Type = "simple";
           ExecStart = "${emacs}/bin/emacs --fg-daemon";
+          ExecStop = "-${emacs}/bin/emacsclient --eval '(kill-emacs)'";
+          TimeoutStopSec = 10;
           Restart = "on-failure";
           RestartSec = 2;
         };
