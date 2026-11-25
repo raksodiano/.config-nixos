@@ -23,6 +23,8 @@
       self.nixosModules.desktop
       self.nixosModules.emacs
 
+      self.nixosModules.dwl
+
       self.nixosModules.power
       self.nixosModules.fingerprint
       self.nixosModules.security
