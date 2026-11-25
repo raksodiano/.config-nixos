@@ -66,6 +66,8 @@ static const enum libinput_config_tap_button_map button_map = LIBINPUT_CONFIG_TA
 
 static const char *termcmd[] = { "alacritty", NULL };
 static const char *menucmd[] = { "wofi", "--show", "drun", NULL };
+static const char *emacscmd[] = { "emacsclient", "-c", "-a", "", NULL };
+static const char *emacsstart[] = { "emacs", NULL };
 
 static const Key keys[] = {
 	{ MODKEY, XKB_KEY_p, spawn, {.v = menucmd} },
@@ -84,7 +86,9 @@ static const Key keys[] = {
 	{ MODKEY, XKB_KEY_m, setlayout, {.v = &layouts[2]} },
 	{ MODKEY, XKB_KEY_space, setlayout, {0} },
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_space, togglefloating, {0} },
-	{ MODKEY, XKB_KEY_e, togglefullscreen, {0} },
+	{ MODKEY, XKB_KEY_e, spawn, {.v = emacscmd} },
+	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_E, spawn, {.v = emacsstart} },
+	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_f, togglefullscreen, {0} },
 	{ MODKEY, XKB_KEY_0, view, {.ui = ~0} },
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_parenright, tag, {.ui = ~0} },
 	{ MODKEY, XKB_KEY_comma, focusmon, {.i = WLR_DIRECTION_LEFT} },
