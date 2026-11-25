@@ -93,11 +93,44 @@ fprintd-verify
 
 =fprintd= is enabled for =sudo=, =login=, and =greetd=.
 
-** ZeroTier
+** Database clients (lazysql, harlequin)
 #+begin_src sh
-sudo zerotier-cli join <network-id>
-sudo zerotier-cli listnetworks
+# lazysql (TUI ligera, estilo lazygit)
+lazysql "postgres://user:pass@localhost:5432/dbname?sslmode=disable"
+lazysql "mysql://user:pass@localhost:3306/dbname"
+
+# harlequin (IDE SQL en terminal)
+harlequin "postgres://user:pass@localhost:5432/dbname"
+harlequin -a sqlite /ruta/a/base.db
 #+end_src
+
+- =lazysql=: navega esquemas/tablas, inspecciona filas y ejecuta consultas SQL. Permite guardar conexiones.
+- =harlequin=: IDE SQL en terminal con editor, ejecución de consultas y visor de resultados. En este nixpkgs incluye adaptador PostgreSQL por defecto; para otros motores revisa los adaptadores disponibles en la versión empaquetada.
+
+** Podman TUI (lazydocker)
+#+begin_src sh
+lazydocker
+#+end_src
+
+=lazydocker= provides a TUI for containers, images, volumes, and logs. With
+Podman's Docker-compatible socket it works out of the box on this host.
+
+** SSH and security TUIs (lazyssh, lazytrivy, gpg-tui)
+#+begin_src sh
+# SSH dashboard (lee ~/.ssh/config)
+lazyssh
+
+# TUI para navegar hallazgos de Trivy
+lazytrivy
+
+# TUI para gestionar llaves GPG
+gpg-tui
+#+end_src
+
+=lazyssh= facilita gestionar y abrir conexiones SSH. =lazytrivy= ofrece una
+interfaz estilo lazygit para revisar resultados de =trivy= (ya incluido en el
+módulo =pentest=). =gpg-tui= permite gestionar llaves GPG y complementa el
+flujo de =pass=.
 
 ** Flatpak
 #+begin_src sh
@@ -148,7 +181,7 @@ first boot with =systemd-cryptenroll=; keep the existing passphrase as a fallbac
   =systemd-resolved= uses DNSSEC with opportunistic DNS-over-TLS.
 - Extra feature modules include Firefox/LibreWolf/Mullvad Browser, Steam and
   gamemode, OBS, Podman (Docker-compatible), Proton VPN, Syncthing, Telegram,
-  Slack, Thunderbird, Profanity, RustDesk, ZeroTier, Flatpak, and =pass=.
+  Slack, Thunderbird, Profanity, RustDesk, Flatpak, and =pass=.
 
 * Emacs
 See [[file:emacs/README.org][emacs/README.org]] for layout, modules, and keybindings.

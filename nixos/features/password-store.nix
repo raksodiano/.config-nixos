@@ -5,6 +5,7 @@
       (pkgs.pass.withExtensions (exts: [exts.pass-otp]))
       pkgs.qtpass
       pkgs.passff-host
+      pkgs.gpg-tui
     ];
   };
 }

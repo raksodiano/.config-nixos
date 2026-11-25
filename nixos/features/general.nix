@@ -60,6 +60,8 @@
 
     environment.systemPackages = with pkgs; [
       git
+      lazysql
+      harlequin
       self.packages.${pkgs.stdenv.hostPlatform.system}.opencode
       self.packages.${pkgs.stdenv.hostPlatform.system}.freebuff
       self.packages.${pkgs.stdenv.hostPlatform.system}.bifrost
