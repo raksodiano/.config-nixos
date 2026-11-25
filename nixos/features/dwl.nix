@@ -1,25 +1,32 @@
 {self, ...}: {
-  flake.nixosModules.dwl = {pkgs, inputs, ...}: let
+  flake.nixosModules.dwl = {pkgs, config, inputs, ...}: let
     unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   in {
     # Base dwl session.
     programs.dwl = {
       enable = true;
-      package = pkgs.dwl.override {
+      package = (pkgs.dwl.override {
         configH = ./dwl-config.h;
-      };
+      }).overrideAttrs (old: {
+        patches = old.patches or [] ++ [ ./dwl-ipc.patch ];
+      });
       extraSessionCommands = ''
         export XDG_CURRENT_DESKTOP=dwl
       '';
     };
 
-    # Companion packages.
+    # Waybar configuration (Gruvbox).
+    hjem.users.${config.preferences.user.name} = {
+      xdg.config.files."waybar/config.jsonc".source = ./waybar-config.jsonc;
+      xdg.config.files."waybar/style.css".source = ./waybar-style.css;
+    };
     environment.systemPackages = with pkgs; [
       (unstable.dwlb.override {
         configH = ./dwlb-config.h;
       })
 
-      alacritty
+      self.packages.${pkgs.stdenv.hostPlatform.system}.alacritty
+      waybar
       wofi
       bemenu
       mako
@@ -65,7 +72,7 @@
         export XDG_CURRENT_DESKTOP=dwl
         systemctl --user import-environment DISPLAY WAYLAND_DISPLAY
         systemctl --user start dwl-session.target
-        exec ${pkgs.dwl}/bin/dwl -s 'dwlb'
+        exec ${pkgs.dwl}/bin/dwl -s 'waybar'
       '';
       mode = "0755";
     };
