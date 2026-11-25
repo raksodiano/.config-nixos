@@ -5,7 +5,7 @@
   ...
 }: {
   perSystem = {pkgs, ...}: let
-    colors = import ./lf/colors.nix {inherit lib; themeNoHash = self.themeNoHash;};
+    colors = import ./lf/_colors.nix {inherit lib; themeNoHash = self.themeNoHash;};
 
     previewer = pkgs.writeShellApplication {
       name = "lf-preview";
