@@ -1,26 +1,14 @@
 {self, ...}: {
   flake.nixosModules.dwl = {pkgs, config, inputs, ...}: let
     unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+    dwlPkg = (pkgs.dwl.override {
+      configH = ./dwl-config.h;
+    }).overrideAttrs (old: {
+      patches = old.patches or [] ++ [ ./dwl-ipc.patch ];
+    });
   in {
-    # Base dwl session.
-    programs.dwl = {
-      enable = true;
-      package = (pkgs.dwl.override {
-        configH = ./dwl-config.h;
-      }).overrideAttrs (old: {
-        patches = old.patches or [] ++ [ ./dwl-ipc.patch ];
-      });
-      extraSessionCommands = ''
-        export XDG_CURRENT_DESKTOP=dwl
-      '';
-    };
-
-    # Waybar configuration (Gruvbox).
-    hjem.users.${config.preferences.user.name} = {
-      xdg.config.files."waybar/config.jsonc".source = ./waybar-config.jsonc;
-      xdg.config.files."waybar/style.css".source = ./waybar-style.css;
-    };
     environment.systemPackages = with pkgs; [
+      dwlPkg
       (unstable.dwlb.override {
         configH = ./dwlb-config.h;
       })
@@ -43,41 +31,55 @@
       xdg-desktop-portal-gtk
     ];
 
-    # Extra session with dwlb bar.
-    services.displayManager.sessionPackages =
-      let
-        dwlBarDesktop = pkgs.writeTextFile {
-          name = "dwl-bar-desktop-entry";
-          destination = "/share/wayland-sessions/dwl-bar.desktop";
-          text = ''
-            [Desktop Entry]
-            Name=dwl (with dwlb)
-            Comment=Dynamic window manager for Wayland with the dwlb bar
-            Exec=/etc/xdg/dwl-bar-session
-            Type=Application
-          '';
-        };
+    hjem.users.${config.preferences.user.name} = {
+      xdg.config.files."waybar/config.jsonc".source = ./waybar-config.jsonc;
+      xdg.config.files."waybar/style.css".source = ./waybar-style.css;
+    };
 
-        dwlBarSession = pkgs.symlinkJoin {
-          name = "dwl-bar-session";
-          paths = [ dwlBarDesktop ];
-          passthru.providedSessions = [ "dwl-bar" ];
-        };
-      in
-      [ dwlBarSession ];
+    systemd.user.targets.dwl-session = {
+      description = "dwl compositor session";
+      documentation = [ "man:systemd.special(7)" ];
+      bindsTo = [ "graphical-session.target" ];
+      wants = [ "graphical-session-pre.target" ];
+      after = [ "graphical-session-pre.target" ];
+    };
 
-    environment.etc."xdg/dwl-bar-session" = {
+    environment.etc."xdg/dwl-session" = {
       text = ''
         #!${pkgs.runtimeShell}
         export XDG_CURRENT_DESKTOP=dwl
         systemctl --user import-environment DISPLAY WAYLAND_DISPLAY
         systemctl --user start dwl-session.target
-        exec ${pkgs.dwl}/bin/dwl -s 'waybar'
+        exec ${dwlPkg}/bin/dwl -s 'waybar <&-'
       '';
       mode = "0755";
     };
 
-    # Rotate wallpapers every 30 minutes from ~/Pictures/Wallpapers.
+    services.displayManager.sessionPackages = let
+      dwlDesktop = pkgs.writeTextFile {
+        name = "dwl-desktop-entry";
+        destination = "/share/wayland-sessions/dwl.desktop";
+        text = ''
+          [Desktop Entry]
+          Name=dwl
+          Comment=Dynamic window manager for Wayland
+          Exec=/etc/xdg/dwl-session
+          Type=Application
+        '';
+      };
+      dwlSession = pkgs.symlinkJoin {
+        name = "dwl-session";
+        paths = [ dwlDesktop ];
+        passthru.providedSessions = [ "dwl" ];
+      };
+    in
+      [ dwlSession ];
+
+    xdg.portal.config.dwl.default = pkgs.lib.mkDefault [
+      "wlr"
+      "gtk"
+    ];
+
     systemd.user.services.dwl-wallpaper = {
       description = "Rotate wallpaper for dwl";
       wantedBy = [ "dwl-session.target" ];
