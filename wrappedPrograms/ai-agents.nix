@@ -122,11 +122,27 @@
       name = "opencode";
       package = pkgsUnstable.opencode;
     };
+
+    # Qwen Code is not in nixpkgs; run latest via npx at runtime.
+    qwenCodeWrapped = pkgs.symlinkJoin {
+      name = "qwen-code";
+      paths = [];
+      nativeBuildInputs = [pkgs.makeWrapper];
+      postBuild = ''
+        mkdir -p $out/bin
+        makeWrapper ${pkgs.nodejs_22}/bin/npx $out/bin/qwen \
+          --prefix PATH : ${lib.makeBinPath [pkgs.nodejs_22 pkgs.git pkgs.openssh]} \
+          --run ${lib.escapeShellArg runtimeEnv} \
+          --add-flags "--yes @qwen-code/qwen-code@latest"
+      '';
+      meta.mainProgram = "qwen";
+    };
   in {
     packages.crush = crushWrapped;
     packages.aider-chat = aiderWrapped;
     packages.goose-cli = gooseWrapped;
     packages.pi-coding-agent = piWrapped;
     packages.opencode = opencodeWrapped;
+    packages.qwen-code = qwenCodeWrapped;
   };
 }

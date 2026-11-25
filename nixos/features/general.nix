@@ -49,6 +49,7 @@
     environment.systemPackages = with pkgs; [
       git
       self.packages.${pkgs.stdenv.hostPlatform.system}.opencode
+      self.packages.${pkgs.stdenv.hostPlatform.system}.qwen-code
       self.packages.${pkgs.stdenv.hostPlatform.system}.crush
       self.packages.${pkgs.stdenv.hostPlatform.system}.aider-chat
       self.packages.${pkgs.stdenv.hostPlatform.system}.goose-cli
