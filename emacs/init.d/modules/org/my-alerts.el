@@ -25,15 +25,9 @@
   (let ((sev-str (org-entry-get (point) "NOTIFY_SEVERITY" t)))
     (when sev-str (intern sev-str))))
 
-(defun my/play-sound-by-severity (severity)
-  "Play notification sound for SEVERITY using `my/sound-files'."
-  (let* ((file (or (alist-get severity my/sound-files)
-                   (alist-get 'normal my/sound-files)))
-         (player (seq-find #'executable-find '("pw-play" "paplay" "aplay" "mpv"))))
-    (when (and file (file-exists-p file) player)
-      (if (string= player "mpv")
-          (start-process "org-alert-sound" nil player "--no-video" "--really-quiet" file)
-        (start-process "org-alert-sound" nil player file)))))
+(defun my/play-sound-by-severity (_severity)
+  "Sonidos deshabilitados por ahora."
+  nil)
 
 (defun my/play-notification-sound (severity)
   "Play notification sound with SEVERITY."
@@ -60,26 +54,46 @@
 
 (run-with-idle-timer 120 nil (lambda () (require 'org-alert)))
 
-(defvar my/org-alert-notification-count 0)
-(defvar my/alert-called nil)
+(defvar my/org-alert-notified (make-hash-table :test 'equal)
+  "Alerta ya notificada en esta sesión, indexada por día/hora/título.")
 
-(advice-add 'alert :around
+(defvar my/org-alert-sounds-enabled nil
+  "Si non-nil, reproduce sonido en la notificación inicial de org-alert.")
+
+(defun my/org-alert-notification-key (head time)
+  "Clave de deduplicación para una alerta de org-alert."
+  (concat (format-time-string "%Y-%m-%d") "|" time "|" head))
+
+(advice-add 'org-alert--dispatch :around
             (lambda (orig-fun &rest args)
-              (setq my/alert-called t)
-              (apply orig-fun args)))
-
-(advice-add 'org-alert--dispatch :after
-            (lambda (&rest _)
-              (when my/alert-called
-                (setq my/org-alert-notification-count
-                      (1+ my/org-alert-notification-count)
-                      my/alert-called nil))))
-
-(advice-add 'org-alert-check :after
-            (lambda (&rest _)
-              (when (> my/org-alert-notification-count 0)
-                (my/play-sound-by-severity 'high)
-                (setq my/org-alert-notification-count 0))))
+              (let ((entry (ignore-errors (org-alert--parse-entry))))
+                (if (not entry)
+                    (apply orig-fun args)
+                  (let ((head (nth 0 entry))
+                        (time (nth 1 entry))
+                        (cutoff (nth 2 entry)))
+                    (if time
+                        (if (and (org-alert--check-time time cutoff)
+                                 (not (gethash (my/org-alert-notification-key head time)
+                                               my/org-alert-notified)))
+                            (progn
+                              (puthash (my/org-alert-notification-key head time) t
+                                       my/org-alert-notified)
+                              (apply orig-fun args)
+                              (when my/org-alert-sounds-enabled
+                                (my/play-sound-by-severity 'high)))
+                          (unless (gethash (my/org-alert-notification-key head time)
+                                           my/org-alert-notified)
+                            ;; Fuera de ventana o aún no notificado: dejar pasar sin sonido extra.
+                            (apply orig-fun args)))
+                      ;; Entrada sin hora: notificar solo una vez.
+                      (let ((key (my/org-alert-notification-key head "no-time")))
+                        (if (gethash key my/org-alert-notified)
+                            nil
+                          (puthash key t my/org-alert-notified)
+                          (apply orig-fun args)
+                          (when my/org-alert-sounds-enabled
+                            (my/play-sound-by-severity 'high))))))))))
 
 ;; Notify on org-to-PDF export.
 (defun my/org-export-pdf-alert (&rest _)

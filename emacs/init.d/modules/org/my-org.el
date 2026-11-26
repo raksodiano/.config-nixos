@@ -29,7 +29,7 @@
   (org-startup-indented t)
   (org-modules '(org-habit))
   (org-directory my/org-base-dir)
-  (org-clock-sound (expand-file-name "sounds/bell.wav" my/assets-dir))
+  (org-clock-sound nil)
   (org-edit-src-content-indentation 2)
   :config
   (define-key org-mode-map (kbd "<M-left>") #'org-do-promote)

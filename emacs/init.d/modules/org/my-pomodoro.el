@@ -17,6 +17,7 @@
   (org-pomodoro-length 25)
   (org-pomodoro-long-break-frequency 4)
   (org-pomodoro-ask-upon-killing t)
+  (org-pomodoro-play-sounds nil)
   :config
   (my-leader
    '(("n p" . org-pomodoro)
