@@ -336,5 +336,21 @@
 (add-hook 'kill-emacs-hook #'my/save-scratch)
 (add-hook 'emacs-startup-hook #'my/restore-scratch)
 
+(use-package popper
+  :ensure t
+  :bind (("C-`"   . popper-toggle)
+         ("M-`"   . popper-cycle)
+         ("C-M-`" . popper-toggle-type))
+  :custom
+  (popper-reference-buffers
+   '("\\*Messages\\*"
+     "Output\\*$"
+     "\\*Async Shell Command\\*"
+     help-mode
+     compilation-mode))
+  :config
+  (popper-mode +1)
+  (popper-echo-mode +1))
+
 (provide 'my-completion)
 ;;; my-completion.el ends here

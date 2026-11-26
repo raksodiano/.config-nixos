@@ -59,6 +59,10 @@
      :empty-lines 1 :mkdir t))
   "Org capture templates with dynamic paths.")
 
+(use-package doct
+  :ensure t
+  :commands (doct))
+
 (setq org-capture-templates my/org-capture-paths)
 
 ;; C-c m j c opens capture.

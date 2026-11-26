@@ -89,5 +89,10 @@
     :config
     (setq compile-multi-default-directory #'project-root)))
 
+(use-package deadgrep
+  :ensure t
+  :commands (deadgrep)
+  :bind (("C-c s g" . deadgrep)))
+
 (provide 'my-langs)
 ;;; my-langs.el ends here

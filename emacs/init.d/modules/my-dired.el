@@ -138,5 +138,12 @@ d forgets it, g refreshes the list."
 (define-key my/projects-mode-map (kbd "a") #'project-remember-project)
 (define-key my/projects-mode-map (kbd "g") #'tabulated-list-revert)
 
+;; casual-dired is provided by the "casual" package in nixpkgs/MELPA.
+(use-package casual-dired
+  :ensure casual
+  :after dired
+  :bind (:map dired-mode-map
+              ("C-o" . casual-dired-tmenu)))
+
 (provide 'my-dired)
 ;;; my-dired.el ends here

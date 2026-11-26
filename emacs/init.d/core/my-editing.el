@@ -29,6 +29,18 @@
   :ensure t
   :bind-keymap (("C-c m" . multiple-cursors-map)))
 
+(use-package expand-region
+  :ensure t
+  :bind (("C-c =" . er/expand-region)))
+
+(use-package iedit
+  :ensure t
+  :bind (("C-;" . iedit-mode)))
+
+(use-package avy
+  :ensure t
+  :commands (avy-goto-char-timer avy-goto-line avy-goto-word-1))
+
 ;;; ### Electric pairs and indentation
 
 (use-package smartparens

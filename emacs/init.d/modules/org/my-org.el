@@ -147,6 +147,13 @@
   :ensure t
   :after org)
 
+(use-package org-download
+  :ensure t
+  :after org
+  :custom
+  (org-download-method 'directory)
+  (org-download-image-dir "images"))
+
 ;;; ### Attachments
 
 ;; org-attach is built into Org; shared id-addressed dir keeps git clean.
