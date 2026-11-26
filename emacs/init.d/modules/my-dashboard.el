@@ -151,7 +151,9 @@
                                         (my/dashboard-jump-to-projects))))
                                   (alert "All systems are online. Your domain awaits, master raksodiano."
                                          :title "⚔ Welcome Back"
-                                         :severity 'normal))))
+                                         :severity 'normal)
+                                  (when (fboundp 'my/play-sound-by-severity)
+                                    (my/play-sound-by-severity 'normal)))))
           t)
 
 (provide 'my-dashboard)
