@@ -230,6 +230,7 @@
    ("s b" . consult-line)
    ("s m" . consult-mark)
    ("s r" . consult-register)
+   ("s d" . consult-flymake)
    ("g g" . magit-status)
    ("g d" . magit-dispatch)
    ("f f" . find-file)

@@ -234,14 +234,10 @@ ARGS should format the file in place when FILE is appended."
 (setq ispell-program-name "hunspell"
       ispell-dictionary "en_US")
 
-(use-package flyspell
-  :ensure nil ;; built-in
-  :hook ((text-mode . flyspell-mode)
-         (prog-mode . flyspell-prog-mode)))
+;; Spell checking: jinx is the primary checker (configured in my-writing.el).
 
-;; Dictionaries installed by Nix (hunspellDicts.en_US / .es_ES).
-(defconst my/ispell-dictionaries '("en_US" "es_ES")
-  "Spell-check dictionary names available on this system.")
+(defconst my/spell-languages '("en_US" "es_ES")
+  "Spell-check languages available on this system.")
 
 (defun my/ispell-current-dictionary ()
   "Return the dictionary in effect for this buffer."
@@ -250,15 +246,18 @@ ARGS should format the file in place when FILE is appended."
       "en_US"))
 
 (defun my/ispell-toggle-dictionary ()
-  "Toggle this buffer's dictionary between en_US and es_ES."
+  "Toggle spell language between en_US and es_ES for jinx or ispell."
   (interactive)
-  (require 'ispell)
-  (let ((next (if (equal (my/ispell-current-dictionary) "es_ES")
-                  "en_US" "es_ES")))
-    (ispell-change-dictionary next)
-    (when (and (bound-and-true-p flyspell-mode) (fboundp 'flyspell-buffer))
-      (flyspell-buffer))
-    (message "Dictionary: %s" (my/ispell-current-dictionary))))
+  (if (bound-and-true-p jinx-mode)
+      (let ((next (if (string-match-p "es_ES" (or jinx-languages "en_US"))
+                      "en_US" "es_ES")))
+        (setq-local jinx-languages next)
+        (message "Jinx language: %s" next))
+    (require 'ispell)
+    (let ((next (if (equal (my/ispell-current-dictionary) "es_ES")
+                    "en_US" "es_ES")))
+      (ispell-change-dictionary next)
+      (message "Dictionary: %s" next))))
 
 (my-leader '(("t d" . my/ispell-toggle-dictionary)
              ("l c" . my/ispell-toggle-dictionary)))

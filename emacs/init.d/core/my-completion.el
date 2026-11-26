@@ -25,18 +25,8 @@
 
 (require 'subr-x)
 
-(defun my/embark-preview ()
-  "Preview candidate unless it's a consult command."
-  (interactive)
-  (unless (bound-and-true-p consult--preview-function)
-    (unless (require 'embark nil t)
-      (user-error "Embark not installed, aborting..."))
-    (save-selected-window
-      (let (embark-quit-after-action)
-        (embark-dwim)))))
-
 (defun my/enter-or-preview ()
-  "Enter directory or embark preview on current candidate."
+  "Enter directory or preview on current candidate."
   (interactive)
   (when (> 0 vertico--index)
     (user-error "No vertico session is currently active"))
@@ -47,33 +37,7 @@
            (not (equal vertico--base ""))
            (eq 'file (vertico--metadata-get 'category)))
       (vertico-insert)
-    (condition-case _
-        (my/embark-preview)
-      (user-error (vertico-directory-enter)))))
-
-(defun my/embark-export-write ()
-  "Export current vertico candidates to a writable buffer."
-  (interactive)
-  (require 'embark)
-  (require 'wgrep)
-  (let ((embark-after-export-hook
-         `(,@embark-after-export-hook
-           ,(pcase-let ((`(,type . _)
-                         (run-hook-with-args-until-success 'embark-candidate-collectors)))
-              (pcase type
-                ('consult-grep #'wgrep-change-to-wgrep-mode)
-                ('file #'wdired-change-to-wdired-mode)
-                ('consult-location #'occur-edit-mode)
-                ('consult-xref (if (fboundp 'xref-change-to-xref-edit-mode)
-                                   #'xref-change-to-xref-edit-mode
-                                 (user-error "Writable xref export requires Emacs 31")))
-                (_ (user-error "Embark category %S doesn't support writable export" type)))))))
-    (embark-export)))
-
-(defun my/embark-magit-status (file)
-  "Run `magit-status' on repo containing FILE."
-  (interactive "GFile: ")
-  (magit-status (locate-dominating-file file ".git")))
+    (vertico-directory-enter)))
 
 (defun my/vertico-basic-remote-try-completion (string table pred point)
   (and (vertico--remote-p string)
@@ -137,7 +101,6 @@
                          args)))
 
   (define-key vertico-map (kbd "M-RET") #'vertico-exit-input)
-  (define-key vertico-map (kbd "C-SPC") #'my/embark-preview)
   (define-key vertico-map (kbd "C-j") #'vertico-next)
   (define-key vertico-map (kbd "C-M-j") #'vertico-next-group)
   (define-key vertico-map (kbd "C-k") #'vertico-previous)
@@ -249,27 +212,7 @@
   :init
   (define-key global-map [remap yas-insert-snippet] #'consult-yasnippet))
 
-(use-package embark
-  :ensure t
-  :init
-  (define-key global-map [remap describe-bindings] #'embark-bindings)
-  (define-key global-map (kbd "C-;") #'embark-act)
-  (define-key minibuffer-local-map (kbd "C-;") #'embark-act)
-  (define-key minibuffer-local-map (kbd "C-c C-;") #'embark-export)
-  (define-key minibuffer-local-map (kbd "C-c C-l") #'embark-collect)
-  (define-key minibuffer-local-map (kbd "C-c C-e") #'my/embark-export-write)
-  :config
-  (require 'consult)
-  (add-to-list 'display-buffer-alist
-               '("\\*Embark Export:"
-                 (display-buffer-below-selected)
-                 (window-height . 0.35)))
-  (define-key embark-file-map (kbd "g") #'my/embark-magit-status))
-
-(use-package embark-consult
-  :ensure t
-  :after (embark consult)
-  :hook (embark-collect-mode . consult-preview-at-point-mode))
+;; Embark removed by request.
 
 (use-package marginalia
   :ensure t
@@ -344,9 +287,6 @@
   (add-to-list 'vertico-multiform-commands
                '(execute-extended-command
                  (+vertico-transform-functions . +vertico-highlight-enabled-mode-fn))))
-
-(my-leader
- '(("a" . embark-act)))
 
 ;;; ### Large files
 

@@ -518,5 +518,9 @@
 
 (advice-add 'basic-save-buffer :before #'my-persp-autosave--add-breakline)
 
+(use-package bufler
+  :ensure t
+  :bind (("C-x C-b" . bufler)))
+
 (provide 'my-workspaces)
 ;;; my-workspaces.el ends here

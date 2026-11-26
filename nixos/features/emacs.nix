@@ -68,6 +68,7 @@ in {
       pkgs.ripgrep
       pkgs.fd
       pkgs.delta
+      pkgs.emacs-lsp-booster
       pkgs.tree-sitter
       pkgs.unzip
       pkgs.mpv

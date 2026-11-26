@@ -17,9 +17,13 @@
   :ensure t
   :hook (emacs-startup . gcmh-mode))
 
+(setq recentf-max-saved-items 200
+      recentf-exclude '("/tmp/" "/ssh:" "/sudo:" "recentf" "COMMIT_EDITMSG"
+                        "\\.elc\\'" "/nix/store/" "\\.git/"))
 (recentf-mode 1)
 (savehist-mode 1)
 (require 'saveplace)
+(setq save-place-forget-unreadable-files t)
 (save-place-mode 1)
 
 ;; Bigger reads from subprocesses: eglot, vterm, consult-ripgrep.

@@ -138,6 +138,8 @@
 
           "Mod+S".spawn-sh = "${noctaliaExe} ipc call launcher toggle";
           "Mod+V".spawn-sh = "${config.pkgs.wireplumber}/bin/wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
+          "Mod+Shift+C".spawn-sh = "emacsclient -e '(org-capture)'";
+          "Mod+Alt+E".spawn-sh = "emacsclient --eval '(emacs-everywhere)'";
 
           "XF86AudioRaiseVolume".spawn-sh = "wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+";
           "XF86AudioLowerVolume".spawn-sh = "wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%-";

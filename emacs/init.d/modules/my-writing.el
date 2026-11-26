@@ -53,5 +53,22 @@
    ("x o" . olivetti-mode)
    ("_ t" . powerthesaurus-lookup-dwim)))
 
+;; Translation/dictionary.
+(use-package gt
+  :ensure t
+  :commands (gt-translate gt-translate-prompt)
+  :custom
+  (gt-langs '(en es))
+  :config
+  (setq gt-default-translator
+        (gt-translator
+         :taker (gt-taker :text 'buffer :pick 'paragraph)
+         :engines (list (gt-google-engine :parse (gt-google-parser)))
+         :render (gt-buffer-render))))
+
+(use-package emacs-everywhere
+  :ensure t
+  :commands (emacs-everywhere))
+
 (provide 'my-writing)
 ;;; my-writing.el ends here

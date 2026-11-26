@@ -127,6 +127,26 @@
 
 (add-hook 'org-mode-hook #'visual-line-mode)
 
+;; Cleaner Org visuals and reveal markers at point.
+(use-package org-modern
+  :ensure t
+  :hook (org-mode . org-modern-mode)
+  :custom
+  (org-modern-star 'replace)
+  (org-modern-table nil))
+
+(use-package org-appear
+  :ensure t
+  :hook (org-mode . org-appear-mode)
+  :custom
+  (org-appear-autolinks t)
+  (org-appear-autosubmarkers t)
+  (org-appear-autoentities t))
+
+(use-package org-ql
+  :ensure t
+  :after org)
+
 ;;; ### Attachments
 
 ;; org-attach is built into Org; shared id-addressed dir keeps git clean.

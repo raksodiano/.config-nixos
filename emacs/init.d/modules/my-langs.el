@@ -61,5 +61,33 @@
    ("l i" . eglot-inlay-hints-mode)
    ("l s" . eglot-show-workspace-config)))
 
+;; Offline API docs (M-x devdocs-install to download).
+(use-package devdocs
+  :ensure t
+  :bind (("C-h D" . devdocs-lookup))
+  :config
+  (add-hook 'python-mode-hook (lambda () (setq-local devdocs-current-docs '("python~3.12"))))
+  (add-hook 'js-ts-mode-hook (lambda () (setq-local devdocs-current-docs '("javascript"))))
+  (add-hook 'typescript-ts-mode-hook (lambda () (setq-local devdocs-current-docs '("typescript"))))
+  (add-hook 'go-ts-mode-hook (lambda () (setq-local devdocs-current-docs '("go"))))
+  (add-hook 'rust-ts-mode-hook (lambda () (setq-local devdocs-current-docs '("rust")))))
+
+;; Eglot booster: faster LSP JSON communication (needs emacs-lsp-booster in Nix).
+(when (and (locate-library "eglot-booster")
+           (executable-find "emacs-lsp-booster"))
+  (use-package eglot-booster
+    :ensure nil
+    :after eglot
+    :config
+    (eglot-booster-mode 1)))
+
+;; Per-project compile/test targets.
+(when (locate-library "compile-multi")
+  (use-package compile-multi
+    :ensure nil
+    :after project
+    :config
+    (setq compile-multi-default-directory #'project-root)))
+
 (provide 'my-langs)
 ;;; my-langs.el ends here
