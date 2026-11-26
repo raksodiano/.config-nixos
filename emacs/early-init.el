@@ -27,6 +27,7 @@
 (setq package-archives '(("gnu" . "https://elpa.gnu.org/packages/")
                          ("nongnu" . "https://elpa.nongnu.org/nongnu/")
                          ("melpa" . "https://melpa.org/packages/")))
+(setq package-enable-at-startup nil)
 (package-initialize)
 
 ;; Credentials: register ~/.secrets/ as auth-sources.
@@ -36,8 +37,7 @@
             (directory-files dir t "^[^.]")
           '("~/.authinfo.gpg"))))
 
-(setq gc-cons-threshold (* 100 1024 1024)
-      package-enable-at-startup nil)
+(setq gc-cons-threshold (* 100 1024 1024))
 
 (defun my/restore-file-name-handlers ()
   "Restore filename handlers, leaving TRAMP out (enabled on demand)."

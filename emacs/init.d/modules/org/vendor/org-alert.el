@@ -182,21 +182,36 @@ heading, the scheduled/deadline time, and the cutoff to apply"
                  :category org-alert-notification-category))))))
 
 (defun org-alert--map-entries (func)
-  (org-map-entries func org-alert-match-string 'agenda
-                   '(org-agenda-skip-entry-if 'todo
-                                              org-done-keywords-for-agenda)))
+  (dolist (file (org-agenda-files))
+    (let ((existing (get-file-buffer file)))
+      (unwind-protect
+          (org-map-entries func org-alert-match-string (list file)
+                           '(org-agenda-skip-entry-if 'todo
+                                                      org-done-keywords-for-agenda))
+        (let ((buf (get-file-buffer file)))
+          (when (and buf (not existing) (not (buffer-modified-p buf)))
+            (kill-buffer buf)))))))
 
 (defun org-alert-check ()
   "Check for active, due deadlines and initiate notifications."
   (interactive)
-  (org-alert--map-entries 'org-alert--dispatch)
+  (let ((existing (mapcan (lambda (f)
+                            (let ((b (get-file-buffer f)))
+                              (if b (list b) nil)))
+                          (org-agenda-files))))
+    (unwind-protect
+        (org-alert--map-entries 'org-alert--dispatch)
+      (dolist (f (org-agenda-files))
+        (let ((b (get-file-buffer f)))
+          (when (and b (not (memq b existing)) (not (buffer-modified-p b)))
+            (kill-buffer b))))))
   t)
 
 (defun org-alert-enable ()
   "Enable the notification timer.  Cancels existing timer if running."
   (interactive)
   (org-alert-disable)
-  (run-at-time 0 org-alert-interval 'org-alert-check))
+  (run-at-time org-alert-interval org-alert-interval 'org-alert-check))
 
 (defun org-alert-disable ()
   "Cancel the running notification timer."

@@ -39,6 +39,9 @@
   :config
   (dashboard-setup-startup-hook)
 
+  ;; Release org buffers opened by the agenda widget after rendering.
+  (setq dashboard-agenda-release-buffers t)
+
   ;;; ### Navigator buttons
 
   (setq dashboard-navigator-buttons

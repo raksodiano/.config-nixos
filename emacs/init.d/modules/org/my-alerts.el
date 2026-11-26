@@ -20,12 +20,20 @@
         (cons 'moderate (my-sound-file "message-new-instant.wav")))
   "Sound files mapped by severity level.")
 
-(declare-function my/play-sound-by-severity nil)
-
 (defun my/get-org-item-severity ()
   "Get severity from current org item property."
   (let ((sev-str (org-entry-get (point) "NOTIFY_SEVERITY" t)))
     (when sev-str (intern sev-str))))
+
+(defun my/play-sound-by-severity (severity)
+  "Play notification sound for SEVERITY using `my/sound-files'."
+  (let* ((file (or (alist-get severity my/sound-files)
+                   (alist-get 'normal my/sound-files)))
+         (player (seq-find #'executable-find '("pw-play" "paplay" "aplay" "mpv"))))
+    (when (and file (file-exists-p file) player)
+      (if (string= player "mpv")
+          (start-process "org-alert-sound" nil player "--no-video" "--really-quiet" file)
+        (start-process "org-alert-sound" nil player file)))))
 
 (defun my/play-notification-sound (severity)
   "Play notification sound with SEVERITY."
@@ -37,9 +45,10 @@
   :ensure t)
 
 ;; org-alert is vendored in init.d/org/vendor (not on ELPA/MELPA).
+;; Deferred: enabling on org load scanned all org-agenda-files immediately.
 (use-package org-alert
-  :after org
-  :demand t
+  :ensure nil
+  :defer t
   :custom
   (org-alert-notify-cutoff 1)
   (org-alert-notify-after-event-cutoff 2)
@@ -48,6 +57,8 @@
   (alert-default-style 'libnotify)
   :config
   (org-alert-enable))
+
+(run-with-idle-timer 120 nil (lambda () (require 'org-alert)))
 
 (defvar my/org-alert-notification-count 0)
 (defvar my/alert-called nil)

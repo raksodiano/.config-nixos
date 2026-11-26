@@ -13,7 +13,8 @@
 ;; Without early-init no one activates the installed packages; without this,
 ;; use-package would think everything is missing and try to reinstall it.
 (require 'package)
-(package-initialize)
+(unless (bound-and-true-p package--initialized)
+  (package-initialize))
 
 (defvar my/config-directory
   (file-name-directory (or load-file-name buffer-file-name))
