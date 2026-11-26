@@ -148,7 +148,10 @@
                                   (let ((buf (get-buffer dashboard-buffer-name)))
                                     (when (buffer-live-p buf)
                                       (with-current-buffer buf
-                                        (my/dashboard-jump-to-projects)))))))
+                                        (my/dashboard-jump-to-projects))))
+                                  (alert "All systems are online. Your domain awaits, master raksodiano."
+                                         :title "⚔ Welcome Back"
+                                         :severity 'normal))))
           t)
 
 (provide 'my-dashboard)
