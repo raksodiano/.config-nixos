@@ -58,24 +58,7 @@
         source = ./rmpc/themes/gruvbox.ron;
       };
 
-      # SSH client configuration. The private key is intentionally not
-      # managed here; generate it yourself with `ssh-keygen -t ed25519`.
-      # AddKeysToAgent loads the key into the ssh-agent (programs.ssh.startAgent)
-      # on first use so the passphrase is only typed once per session.
-      files.".ssh/config" = {
-        # `permissions` is only supported for non-symlink file types.
-        type = "copy";
-        text = ''
-          Host *
-              AddKeysToAgent yes
-              IdentityFile ~/.ssh/id_ed25519
-
-          Host github.com
-              HostName github.com
-              User git
-        '';
-        permissions = "600";
-      };
+      # Keep SSH config out of Nix; manage ~/.ssh/config manually.
 
       xdg.config.files."mimeapps.list" = {
         # Firefox keeps its http handlers; images go to imv instead of
