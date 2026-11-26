@@ -75,6 +75,7 @@ in {
       pkgs.hunspell
       pkgs.hunspellDicts.en_US
       pkgs.hunspellDicts.es_ES
+      pkgs.enchant
       pkgs.cmake
       pkgs.gcc
       pkgs.pkg-config

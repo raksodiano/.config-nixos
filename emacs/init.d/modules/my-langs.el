@@ -7,6 +7,12 @@
   :ensure t
   :hook (after-init . envrc-global-mode))
 
+;; Format on save; uses black/prettier/etc. already installed in Nix.
+(use-package apheleia
+  :ensure t
+  :config
+  (apheleia-global-mode +1))
+
 (use-package eglot
   :ensure nil ;; built-in
   :hook ((python-mode . eglot-ensure)

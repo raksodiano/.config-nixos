@@ -37,6 +37,14 @@
   :commands (writegood-mode))
 (add-hook 'text-mode-hook #'writegood-mode)
 
+;; Fast spell-checking via enchant (hunspell dicts already installed).
+(use-package jinx
+  :ensure t
+  :hook ((text-mode . jinx-mode)
+         (prog-mode . jinx-mode))
+  :bind (("M-$" . jinx-correct)
+         ("C-M-$" . jinx-languages)))
+
 (use-package powerthesaurus
   :commands (powerthesaurus-lookup-dwim))
 

@@ -19,5 +19,10 @@
   :config
   (add-hook 'magit-diff-mode-hook #'magit-delta-mode))
 
+;; PRs/issues from Magit (needs forge auth in ~/.authinfo.gpg or gh).
+(use-package forge
+  :ensure t
+  :after magit)
+
 (provide 'my-magit)
 ;;; my-magit.el ends here

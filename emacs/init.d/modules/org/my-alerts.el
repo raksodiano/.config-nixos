@@ -78,7 +78,8 @@
 (advice-add 'org-alert-check :after
             (lambda (&rest _)
               (when (> my/org-alert-notification-count 0)
-                (my/play-sound-by-severity 'high))))
+                (my/play-sound-by-severity 'high)
+                (setq my/org-alert-notification-count 0))))
 
 ;; Notify on org-to-PDF export.
 (defun my/org-export-pdf-alert (&rest _)
