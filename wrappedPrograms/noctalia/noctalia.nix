@@ -37,7 +37,6 @@
     pluginFiles = lib.listToAttrs (
       pluginEntries ./plugins/nightwatch75/dns-switcher "nightwatch75/dns-switcher"
       ++ pluginEntries ./plugins/andrewdems/vpn-manager "andrewdems/vpn-manager"
-      ++ pluginEntries ./plugins/davemhammer/tailscale "davemhammer/tailscale"
     );
   in {
     # Named `noctalia-shell` for compatibility with Niri's spawn-at-startup.
@@ -114,7 +113,6 @@
             "volume"
             "nightwatch75/dns-switcher:dns-switcher"
             "andrewdems/vpn-manager:bar"
-            "davemhammer/tailscale:status"
             "network"
             "battery"
           ];
@@ -220,12 +218,6 @@
           };
 
           "andrewdems/vpn-manager:bar" = {};
-
-          "davemhammer/tailscale:status" = {
-            show_counts = true;
-            hide_when_healthy = false;
-            flag_problem = true;
-          };
         };
 
         # Noctalia manages wallpapers dynamically.
@@ -246,7 +238,6 @@
           enabled = [
             "nightwatch75/dns-switcher"
             "andrewdems/vpn-manager"
-            "davemhammer/tailscale"
           ];
           auto_update = "none";
         };
