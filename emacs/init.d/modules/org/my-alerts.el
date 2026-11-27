@@ -84,9 +84,9 @@
                                 (my/play-sound-by-severity 'high)))
                           (unless (gethash (my/org-alert-notification-key head time)
                                            my/org-alert-notified)
-                            ;; Fuera de ventana o aún no notificado: dejar pasar sin sonido extra.
+                            ;; Outside window: notify without extra sound.
                             (apply orig-fun args)))
-                      ;; Entrada sin hora: notificar solo una vez.
+                      ;; Entry without time: notify once.
                       (let ((key (my/org-alert-notification-key head "no-time")))
                         (if (gethash key my/org-alert-notified)
                             nil

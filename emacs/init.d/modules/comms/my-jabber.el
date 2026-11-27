@@ -8,6 +8,20 @@
 
 ;;; Code:
 
+;; Prefer the manually installed jabber package (which contains the
+;; compiled jabber-omemo-core.so) over the Nix store copy, which ships
+;; without the native OMEMO module.
+(let ((user-jabber-dir (car (file-expand-wildcards
+                             (expand-file-name "elpa/jabber-*" my/emacs-data)))))
+  (when (and user-jabber-dir (file-directory-p user-jabber-dir))
+    (when (featurep 'jabber)
+      (ignore-errors (unload-feature 'jabber t)))
+    (when (featurep 'jabber-omemo)
+      (ignore-errors (unload-feature 'jabber-omemo t)))
+    (add-to-list 'load-path user-jabber-dir)
+    (when (boundp 'jabber-omemo--available)
+      (setq jabber-omemo--available nil))))
+
 (defconst my/jabber-secrets-files
   (list (expand-file-name "xmpp" (expand-file-name ".secrets" "~"))
         (expand-file-name "xmpp.gpg" (expand-file-name ".secrets" "~")))

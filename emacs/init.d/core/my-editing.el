@@ -294,9 +294,22 @@ ARGS should format the file in place when FILE is appended."
 
 (use-package diff-hl
   :ensure t
+  :demand t
   :hook
-  ((prog-mode . diff-hl-margin-mode)
-   (dired-mode . diff-hl-margin-mode)))
+  ((dired-mode . diff-hl-dired-mode)
+   (magit-post-refresh . diff-hl-magit-post-refresh))
+  :config
+  (global-diff-hl-mode 1)
+  ;; Use margin with default symbols instead of fringe lines.
+  (diff-hl-margin-mode 1)
+  (dolist (face '(diff-hl-margin-insert
+                  diff-hl-margin-delete
+                  diff-hl-margin-change
+                  diff-hl-margin-reference-insert
+                  diff-hl-margin-reference-delete
+                  diff-hl-margin-reference-change))
+    (set-face-attribute face nil :background (face-background 'default nil t))))
+
 
 ;;; ### vi-tilde-fringe (vim-style ~ past EOB)
 

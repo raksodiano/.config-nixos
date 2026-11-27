@@ -58,6 +58,14 @@
   :config
   (doom-modeline-mode +1))
 
+(use-package nyan-mode
+  :ensure t
+  :custom
+  (nyan-animate-nyancat t)
+  (nyan-wavy-trail t)
+  :config
+  (nyan-mode 1))
+
 ;;; ### Tabs
 
 (use-package centaur-tabs
