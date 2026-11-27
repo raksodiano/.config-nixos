@@ -154,6 +154,56 @@
   (org-download-method 'directory)
   (org-download-image-dir "images"))
 
+;; Extra Org Babel languages for runbooks and scripting.
+(with-eval-after-load 'org
+  (org-babel-do-load-languages
+   'org-babel-load-languages
+   '((emacs-lisp . t)
+     (shell . t)
+     (python . t)
+     (js . t)
+     (css . t)
+     (sqlite . t)
+     (dot . t)))
+  (when (locate-library "ob-verb")
+    (org-babel-do-load-languages
+     'org-babel-load-languages
+     (append org-babel-load-languages '((verb . t)))))
+  (setq org-confirm-babel-evaluate t))
+
+;; PDF notes linked to Org headings.
+(use-package org-noter
+  :ensure t
+  :after (:any org pdf-view)
+  :custom
+  (org-noter-notes-search-path (list my/org-notes-dir))
+  (org-noter-auto-save-last-location t))
+
+;; Highlight and annotate Org, text, and PDF files.
+(use-package org-remark
+  :ensure t
+  :after org
+  :custom
+  (org-remark-notes-file-name (expand-file-name "org-remark/notes.org" my/emacs-data))
+  :config
+  (make-directory (expand-file-name "org-remark" my/emacs-data) t)
+  (org-remark-global-tracking-mode 1))
+
+;; Capture web pages as Org content.
+(use-package org-web-tools
+  :ensure t
+  :after org
+  :commands (org-web-tools-insert-link-for-url
+             org-web-tools-insert-web-page-as-entry
+             org-web-tools-read-url-as-org))
+
+;; HTTP client in Org buffers.
+(use-package verb
+  :ensure t
+  :after org
+  :bind (:map org-mode-map
+              ("C-c C-r" . verb-command-map)))
+
 ;;; ### Attachments
 
 ;; org-attach is built into Org; shared id-addressed dir keeps git clean.

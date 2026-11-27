@@ -27,6 +27,7 @@
       self.nixosModules.fingerprint
       self.nixosModules.security
       self.nixosModules.passwordStore
+      self.nixosModules.encryption
 
       self.nixosModules.messaging
       self.nixosModules.proton

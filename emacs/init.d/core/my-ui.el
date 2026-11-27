@@ -66,6 +66,21 @@
   :config
   (nyan-mode 1))
 
+;; Brief pulse after jumps and edits.
+(use-package pulsar
+  :ensure t
+  :custom
+  (pulsar-pulse t)
+  (pulsar-delay 0.05)
+  (pulsar-iterations 10)
+  :config
+  (pulsar-global-mode 1))
+
+;; Pac-Man game in Emacs.
+(use-package pacmacs
+  :ensure t
+  :commands (pacmacs-start))
+
 ;;; ### Tabs
 
 (use-package centaur-tabs

@@ -105,6 +105,14 @@ in {
       pkgs.nil
       pkgs.nixd
       pkgs.direnv
+
+      # DAP adapters for dape.
+      pkgs.python3Packages.debugpy
+      pkgs.delve
+      pkgs.lldb
+      pkgs.vscode-js-debug
+      pkgs.vscode-extensions.xdebug.php-debug
+      (pkgs.php.withExtensions (_: [ pkgs.php.extensions.xdebug ]))
     ];
 
     # gpg-agent for pass and the .gpg files of ~/.secrets (EPA).

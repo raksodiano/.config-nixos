@@ -337,7 +337,31 @@
     "SPC m p" "preview"
     "SPC m v" "view"
     "SPC m e" "export"
-    "SPC y t" "terminal agent"))
+    "SPC y t" "terminal agent"
+    "SPC D"   "debug"
+    "SPC D b" "breakpoint"
+    "SPC D d" "start"
+    "SPC D n" "next"
+    "SPC D c" "continue"
+    "SPC D q" "quit"))
+
+;; Better help buffers with source, references, and examples.
+(use-package helpful
+  :ensure t
+  :bind
+  ([remap describe-function] . helpful-callable)
+  ([remap describe-command]  . helpful-command)
+  ([remap describe-variable] . helpful-variable)
+  ([remap describe-key]      . helpful-key)
+  ([remap describe-symbol]   . helpful-symbol)
+  :config
+  (setq helpful-max-buffers 7))
+
+(use-package elisp-demos
+  :ensure t
+  :after helpful
+  :config
+  (advice-add 'helpful-update :after #'elisp-demos-advice-helpful-update))
 
 (provide 'my-keys)
 ;;; my-keys.el ends here

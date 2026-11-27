@@ -46,5 +46,26 @@
   (blamer-datetime-formatter "[%s] ")
   (blamer-commit-formatter "· %s"))
 
+;; Browse file history commit by commit.
+(use-package git-timemachine
+  :ensure t
+  :commands (git-timemachine))
+
+;; Copy remote links for current file/line.
+(use-package git-link
+  :ensure t
+  :commands (git-link git-link-commit git-link-homepage)
+  :custom
+  (git-link-open-in-browser nil)
+  :init
+  (my-leader
+   '(("g l" . git-link)
+     ("g L" . git-link-commit))))
+
+;; Org links to Magit buffers and commits.
+(use-package orgit
+  :ensure t
+  :after (org magit))
+
 (provide 'my-magit)
 ;;; my-magit.el ends here

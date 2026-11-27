@@ -78,6 +78,15 @@
   :config
   (undo-fu-session-global-mode +1))
 
+;; Visual undo tree for undo-fu.
+(use-package vundo
+  :ensure t
+  :commands (vundo)
+  :custom
+  (vundo-glyph-alist vundo-unicode-symbols)
+  :init
+  (my-leader '(("u v" . vundo))))
+
 (defcustom my/black-args '("-q")
   "Args passed to black."
   :type '(repeat string))
@@ -234,11 +243,23 @@ ARGS should format the file in place when FILE is appended."
   :config
   (setq markdown-command "pandoc"))
 
+;; Table of contents for Markdown files.
+(use-package markdown-toc
+  :ensure t
+  :after markdown-mode
+  :commands (markdown-toc-generate-toc markdown-toc-refresh-toc))
+
+;; CSV/TSV viewer and editor.
+(use-package csv-mode
+  :ensure t
+  :mode ("\\.csv\\'" "\\.tsv\\'"))
+
 ;; Preview keys under SPC m (SPC m s stays slides).
 (my-leader
  '(("m p" . markdown-live-preview-mode)
    ("m v" . markdown-view-mode)
-   ("m e" . markdown-export)))
+   ("m e" . markdown-export)
+   ("m t" . markdown-toc-generate-toc)))
 
 ;;; ### Spell checking
 

@@ -2,17 +2,17 @@
 ;;; my-docker.el --- Docker containers, images and volumes from Emacs  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
-;; Transient menus over the docker CLI (Silex/docker). `docker' uses the
-;; `docker' executable; `docker-compose' is optional (the package can
-;; also drive `docker compose' through it when present).
+;; Container management via docker.el. Prefers Podman when available.
 
 ;;; Code:
 
 (use-package docker
+  :ensure t
   :commands (docker)
+  :custom
+  (docker-command (if (executable-find "podman") "podman" "docker"))
+  (docker-compose-command (if (executable-find "podman-compose") "podman-compose" "docker-compose"))
   :init
-  ;; String-keyed leader bindings work before the package loads: they
-  ;; only reference the command symbol.
   (my-leader
    '(("d d" . docker))))
 
