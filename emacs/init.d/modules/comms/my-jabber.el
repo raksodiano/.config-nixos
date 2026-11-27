@@ -42,7 +42,13 @@
         jabber-backlog-number 40
         jabber-backlog-days 30
         jabber-show-offline-contacts nil
-        jabber-chat-default-encryption 'omemo)
+        jabber-chat-default-encryption 'omemo
+        jabber-db-path (expand-file-name "jabber/jabber.db" my/emacs-data)
+        jabber-history-dir (expand-file-name "jabber/history" my/emacs-data)
+        jabber-global-history-filename
+        (expand-file-name "jabber/global-message-log" my/emacs-data)
+        jabber-avatar-cache-directory
+        (expand-file-name "jabber/avatars" my/emacs-cache))
 
   (defun my/jabber-refresh-accounts-a (orig &rest args)
     "Refresh `jabber-account-list' from secrets before connecting."

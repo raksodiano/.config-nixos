@@ -139,22 +139,20 @@
 
 (add-hook 'server-after-make-frame-hook #'my/show-dashboard-on-frame)
 
-(add-hook 'emacs-startup-hook
-          (lambda ()
-            (run-with-idle-timer 1 nil
-                                (lambda ()
-                                  (when (get-buffer dashboard-buffer-name)
-                                    (dashboard-refresh-buffer))
-                                  (let ((buf (get-buffer dashboard-buffer-name)))
-                                    (when (buffer-live-p buf)
-                                      (with-current-buffer buf
-                                        (my/dashboard-jump-to-projects))))
-                                  (alert "All systems are online. Your domain awaits, master raksodiano."
-                                         :title "⚔ Welcome Back"
-                                         :severity 'normal)
-                                  (when (fboundp 'my/play-sound-by-severity)
-                                    (my/play-sound-by-severity 'normal)))))
-          t)
+(defun my/dashboard-welcome ()
+  "Show the startup welcome notification."
+  (require 'alert)
+  (when (get-buffer dashboard-buffer-name)
+    (dashboard-refresh-buffer))
+  (let ((buf (get-buffer dashboard-buffer-name)))
+    (when (buffer-live-p buf)
+      (with-current-buffer buf
+        (my/dashboard-jump-to-projects))))
+  (alert "All systems are online. Your domain awaits, master raksodiano."
+         :title "⚔ Welcome Back"
+         :severity 'normal))
+
+(add-hook 'after-init-hook #'my/dashboard-welcome)
 
 (provide 'my-dashboard)
 ;;; my-dashboard.el ends here
