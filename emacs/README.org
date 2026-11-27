@@ -29,6 +29,7 @@ init.d/
     my-dired.el          dired + dirvish
     my-langs.el          eglot language servers
     my-dashboard.el      dashboard banner, sections, jumps
+    comms/my-jabber.el   XMPP chat
     feeds/my-elfeed.el   RSS/Atom reader
     git/my-magit.el      Magit
     media/             pdf-tools, nov, calibredb
@@ -73,6 +74,7 @@ opens the Meow keypad. =which-key= lists the available prefixes.
 | =SPC s s=    | =consult-ripgrep=          |
 | =SPC g g=    | =magit-status=             |
 | =SPC o e=    | =elfeed=                   |
+| =SPC o j=    | =jabber-connect-all=       |
 | =SPC o t=    | toggle vterm               |
 | =SPC x w=    | =writeroom-mode=           |
 | =SPC TAB n=  | new workspace              |

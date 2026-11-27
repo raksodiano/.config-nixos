@@ -68,6 +68,7 @@
 (add-to-list 'load-path (expand-file-name "modules/org/vendor" my/init-directory))
 (add-to-list 'load-path (expand-file-name "core" my/init-directory))
 (add-to-list 'load-path (expand-file-name "modules" my/init-directory))
+(add-to-list 'load-path (expand-file-name "modules/comms" my/init-directory))
 
 (global-set-key (kbd "C-c m") my-leader-map)
 

@@ -37,6 +37,7 @@
                   "modules/tools/my-agents"
                   "modules/git/my-magit"
                   "modules/feeds/my-elfeed"
+                  "modules/comms/my-jabber"
                   "modules/my-langs"
                   "modules/media/my-books"
                   "modules/media/my-pdf"
