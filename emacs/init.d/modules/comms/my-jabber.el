@@ -41,7 +41,8 @@
         jabber-use-global-history nil
         jabber-backlog-number 40
         jabber-backlog-days 30
-        jabber-show-offline-contacts nil)
+        jabber-show-offline-contacts nil
+        jabber-chat-default-encryption 'omemo)
 
   (defun my/jabber-refresh-accounts-a (orig &rest args)
     "Refresh `jabber-account-list' from secrets before connecting."
@@ -51,7 +52,7 @@
 
   (advice-add 'jabber-connect-all :around #'my/jabber-refresh-accounts-a)
   (setq jabber-account-list (or (my/jabber-accounts-from-secrets)
-                                jabber-account-list))
+                                (and (boundp 'jabber-account-list) jabber-account-list)))
 
   ;; Resolve passwords from auth-source (~/.secrets/), matching by JID.
   (defun my/jabber-read-password-a (orig bare-jid)

@@ -108,7 +108,10 @@ in {
     ];
 
     # gpg-agent for pass and the .gpg files of ~/.secrets (EPA).
-    programs.gnupg.agent.enable = true;
+    programs.gnupg.agent = {
+      enable = true;
+      pinentryPackage = pkgs.pinentry-gnome3;
+    };
 
     hjem.users.${user} = {
       # Out-of-store link to the repo checkout.

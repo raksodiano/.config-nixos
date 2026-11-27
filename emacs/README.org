@@ -91,6 +91,38 @@ journal, roam, LaTeX export, Hugo export, slides, and a grouped agenda are split
 by module. TODO keywords: =TODO=, =NEXT=, =PROJ=, =WAIT=, =IDEA=, =EVENT=,
 =DONE=, =CANCELLED=.
 
+* Jabber
+Accounts and passwords are read from =~/.secrets/xmpp= (or =xmpp.gpg=) in
+auth-source/netrc format:
+
+#+begin_src netrc
+machine example.org login usuario password secreto
+#+end_src
+
+For local-only overrides (for example auto-connect), create
+=~/.local/share/emacs/jabber-local.el= and load it from the configured
+=custom-file= (=~/.cache/emacs/custom.el= in this setup):
+
+#+begin_src emacs-lisp
+;; ~/.local/share/emacs/jabber-local.el
+(add-hook 'emacs-startup-hook #'jabber-connect-all)
+#+end_src
+
+#+begin_src emacs-lisp
+;; ~/.cache/emacs/custom.el
+(load (expand-file-name "jabber-local.el" user-emacs-directory) t)
+#+end_src
+
+To compile the OMEMO native module for the installed =jabber= package, run in
+the package directory (for example =~/.local/share/emacs/elpa/jabber-*/=):
+
+#+begin_src sh
+nix shell nixpkgs#gnumake nixpkgs#mbedtls nixpkgs#pkg-config nixpkgs#gcc nixpkgs#emacs --command env \
+  PKG_CONFIG_PATH="$(nix build --no-link --print-out-paths nixpkgs#mbedtls)/lib/pkgconfig" \
+  C_INCLUDE_PATH="$(nix build --no-link --print-out-paths nixpkgs#emacs)/include" \
+  make module
+#+end_src
+
 * Editing and maintenance
 #+begin_src sh
 $EDITOR emacs/init.el

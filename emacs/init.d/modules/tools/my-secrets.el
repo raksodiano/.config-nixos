@@ -55,5 +55,11 @@ encrypts it via EPA."
  '(("o C" . my/secrets-open)
    ("o A" . my/secrets-add)))
 
+;; Use Emacs as GPG pinentry when gpg-agent allows it.
+(use-package pinentry
+  :ensure t
+  :config
+  (pinentry-start))
+
 (provide 'my-secrets)
 ;;; my-secrets.el ends here
