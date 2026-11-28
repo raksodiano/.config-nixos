@@ -1,6 +1,6 @@
 {inputs, self, ...}: {
   # Hyprland module for an alternative Wayland session.
-  flake.nixosModules.hyprlandTest = {
+  flake.nixosModules.hyprland = {
     pkgs,
     lib,
     config,

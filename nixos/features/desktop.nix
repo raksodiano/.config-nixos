@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.nixosModules.desktop = {pkgs, ...}: let
+  flake.nixosModules.desktop = {pkgs, config, ...}: let
     selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
   in {
     imports = [
@@ -24,7 +24,7 @@
       settings.default_session = {
         # Use the upstream session helper from the wrapper, so systemd user
         # units and the login environment are set up correctly.
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --asterisks --greeting \"labyrinth\" --cmd ${selfpkgs.niri}/bin/niri-session";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --asterisks --greeting \"labyrinth\" --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd ${selfpkgs.niri}/bin/niri-session";
         user = "greeter";
       };
     };

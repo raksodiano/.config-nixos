@@ -21,6 +21,7 @@
       self.nixosModules.base
       self.nixosModules.general
       self.nixosModules.desktop
+      self.nixosModules.hyprland
       self.nixosModules.emacs
 
       self.nixosModules.power
