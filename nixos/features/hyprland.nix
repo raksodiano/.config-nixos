@@ -17,7 +17,8 @@
       then inputs.dms.packages.${system}.dank-material-shell
       else inputs.dms.packages.${system}.default;
 
-    hyprscrolling = pkgsUnstable.hyprlandPlugins.hyprscrolling;
+    hasHyprscrollingPlugin = pkgsUnstable.hyprlandPlugins ? hyprscrolling;
+    hyprscrolling = lib.optionalAttrs hasHyprscrollingPlugin pkgsUnstable.hyprlandPlugins.hyprscrolling;
 
     hyprlandConf = ''
       monitor = eDP-1,1920x1080@60,0x0,1
@@ -68,15 +69,17 @@
         enabled = false
       }
 
-      plugin {
-        hyprscrolling {
-          fullscreen_on_one_column = true
-          column_width = 0.5
-          focus_fit_method = 1
+      ${lib.optionalString hasHyprscrollingPlugin ''
+        plugin {
+          hyprscrolling {
+            fullscreen_on_one_column = true
+            column_width = 0.5
+            focus_fit_method = 1
+          }
         }
-      }
 
-      plugin = ${hyprscrolling}/lib/libhyprscrolling.so
+        plugin = ${pkgsUnstable.hyprlandPlugins.hyprscrolling}/lib/libhyprscrolling.so
+      ''}
 
       $mod = SUPER
 
@@ -164,7 +167,6 @@
     environment.systemPackages = [
       selfpkgs.alacritty
       dmsPkg
-      hyprscrolling
       pkgs.wl-clipboard
       pkgs.grim
       pkgs.slurp
@@ -173,7 +175,7 @@
       pkgs.playerctl
       pkgs.swayidle
       pkgs.libnotify
-    ];
+    ] ++ lib.optionals hasHyprscrollingPlugin [pkgsUnstable.hyprlandPlugins.hyprscrolling];
 
     hjem.users.${user} = {
       xdg.config.files."hypr/hyprland.conf".text = hyprlandConf;
