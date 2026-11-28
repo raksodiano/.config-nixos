@@ -44,7 +44,7 @@
     (nreverse (delete-dups accounts))))
 
 (use-package jabber
-  :ensure t
+  :ensure nil
   :defer t
   :commands (jabber-connect-all jabber-disconnect jabber-chat-with)
   :init

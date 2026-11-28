@@ -100,7 +100,11 @@
   (add-hook 'after-save-hook #'my/centaur-tabs-maybe-enable)
   (setq centaur-tabs-hide-predicate
         (lambda ()
-          (string-match-p "\\*dashboard\\*" (buffer-name))))
+          (let ((name (buffer-name)))
+            (or (string-match-p "\\*dashboard\\*" name)
+                ;; Hide special buffers; keep Jabber chats.
+                (and (string-match-p "^\\*.*\\*$" name)
+                     (not (string-match-p "@" name)))))))
   ;; Match the empty area of the tab bar to the theme background so it
   ;; does not show up as a white/grey strip where there are no tabs.
   ;; (Use the gruvbox-dark-hard background explicitly: face-background is

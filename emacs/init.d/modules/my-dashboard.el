@@ -132,10 +132,12 @@
       initial-buffer-choice nil)
 
 (defun my/show-dashboard-on-frame (&rest _)
-  "Show the dashboard in the selected new frame."
-  (when-let ((buf (get-buffer dashboard-buffer-name)))
-    (switch-to-buffer buf)
-    (run-with-idle-timer 0.8 nil #'dashboard-refresh-buffer)))
+  "Show the dashboard in the selected new frame, unless a chat buffer is current."
+  (let ((current (buffer-name (window-buffer (selected-window)))))
+    (when (and (not (and current (string-match-p "jabber\\|chat" current)))
+               (get-buffer dashboard-buffer-name))
+      (switch-to-buffer (get-buffer dashboard-buffer-name))
+      (run-with-idle-timer 0.8 nil #'dashboard-refresh-buffer))))
 
 (add-hook 'server-after-make-frame-hook #'my/show-dashboard-on-frame)
 

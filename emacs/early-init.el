@@ -3,6 +3,9 @@
 ;;; Commentary:
 ;; Runs before init.el. Clean UI, sane package archives, tuned GC.
 
+;; Suppress defvaralias warnings.
+(add-to-list 'warning-suppress-types '(defvaralias))
+
 ;;; Code:
 
 ;; All runtime state lives outside the repo; also re-applied by init.el
