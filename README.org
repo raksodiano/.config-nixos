@@ -36,31 +36,31 @@ wrappedPrograms/           wrapper-modules definitions (niri, noctalia, alacritt
 - Emacs load order lives in =emacs/init.el=, not in filenames.
 
 * Documentation
-| File                              | Contents                         |
-|---+---|
-| =README.org=                      | This file: repo and host guide   |
-| =emacs/README.org=                | Emacs layout, packages, keys     |
-| =emacs/assets/elfeed/elfeeds.org= | RSS/Atom feed list               |
-| =emacs/assets/sounds/credits.org= | Notification sound credits       |
+| File                       | Contents                       |
+|----------------------------+--------------------------------|
+| [[file:README.org][README.org]]                 | This file: repo and host guide |
+| [[file:wrappedPrograms/README.org][wrappedPrograms/README.org]] | Wrapped programs index         |
+| [[file:nixos/features/README.org][nixos/features/README.org]]  | NixOS features index           |
+| [[file:emacs/README.org][emacs/README.org]]           | Emacs layout, packages, keys   |
 
 All project documentation is in Org mode and English. Third-party files under
 =wrappedPrograms/noctalia/plugins/= keep their upstream READMEs.
 
 * Host facts
-| Item     | Value                                                              |
-|---+---|
-| Hostname | =labyrinth=                                                        |
-| User     | =raksodiano=                                                       |
-| Timezone | =America/Bogota=                                                   |
-| Locale   | =en_US.UTF-8=; =LC_TIME=en_GB.UTF-8= (24 h, Monday first)          |
-| Keyboard | EurKey (=eu=)                                                      |
-| Disk     | existing LUKS2 + ext4 (no repartition)                             |
-| Boot     | systemd-boot, plymouth, systemd in initrd with TPM2 support        |
-| Desktop  | Niri + Noctalia; greetd + tuigreet                                 |
+| Item     | Value                                                            |
+|----------+------------------------------------------------------------------|
+| Hostname | =labyrinth=                                                      |
+| User     | =raksodiano=                                                     |
+| Timezone | =America/Bogota=                                                 |
+| Locale   | =en_US.UTF-8=; =LC_TIME=en_GB.UTF-8= (24 h, Monday first)        |
+| Keyboard | EurKey (=eu=)                                                    |
+| Disk     | existing LUKS2 + ext4 (no repartition)                           |
+| Boot     | systemd-boot, plymouth, systemd in initrd with TPM2 support      |
+| Desktop  | Niri + Noctalia; greetd + tuigreet                               |
 | Shell    | zsh (Nix wrapper) + starship                                     |
-| Terminal | alacritty + tmux                                                   |
-| Editor   | Emacs 30.2 pgtk (vterm, pdf-tools, tree-sitter grammars), daemon   |
-| Printing | CUPS on localhost                                                  |
+| Terminal | alacritty + tmux                                                 |
+| Editor   | Emacs 30.2 pgtk (vterm, pdf-tools, tree-sitter grammars), daemon |
+| Printing | CUPS on localhost                                                |
 
 The existing LUKS passphrase is preserved because =users.mutableUsers = true= and
 the password lives in =/etc/shadow=. No secrets are stored in this repository.
@@ -70,10 +70,12 @@ the password lives in =/etc/shadow=. No secrets are stored in this repository.
 cd ~/.config-nixos
 
 # Evaluate and build without activating:
-nixos-rebuild build --flake .#labyrinth
+nixos-rebuild build --flake .#<host>
 
 # Activate:
-sudo nixos-rebuild switch --flake .#labyrinth
+sudo nixos-rebuild switch --flake .#<host>
+
+# <host> is a directory under nixos/hosts/ (e.g. labyrinth).
 #+end_src
 
 Keep the previous generation in the boot menu until the new one has been verified.
@@ -93,139 +95,33 @@ fprintd-verify
 
 =fprintd= is enabled for =sudo=, =login=, and =greetd=.
 
-** Database clients (lazysql, harlequin)
-#+begin_src sh
-# lazysql (TUI ligera, estilo lazygit)
-lazysql "postgres://user:pass@localhost:5432/dbname?sslmode=disable"
-lazysql "mysql://user:pass@localhost:3306/dbname"
-
-# harlequin (IDE SQL en terminal)
-harlequin "postgres://user:pass@localhost:5432/dbname"
-harlequin -a sqlite /ruta/a/base.db
-#+end_src
-
-- =lazysql=: navega esquemas/tablas, inspecciona filas y ejecuta consultas SQL. Permite guardar conexiones.
-- =harlequin=: IDE SQL en terminal con editor, ejecución de consultas y visor de resultados. En este nixpkgs incluye adaptador PostgreSQL por defecto; para otros motores revisa los adaptadores disponibles en la versión empaquetada.
-
-** Podman TUI (lazydocker)
-#+begin_src sh
-lazydocker
-#+end_src
-
-=lazydocker= provides a TUI for containers, images, volumes, and logs. With
-Podman's Docker-compatible socket it works out of the box on this host.
-
-** SSH and security TUIs (lazyssh, lazytrivy, gpg-tui)
-#+begin_src sh
-# SSH dashboard (lee ~/.ssh/config)
-lazyssh
-
-# TUI para navegar hallazgos de Trivy
-lazytrivy
-
-# TUI para gestionar llaves GPG
-gpg-tui
-#+end_src
-
-=lazyssh= facilita gestionar y abrir conexiones SSH. =lazytrivy= ofrece una
-interfaz estilo lazygit para revisar resultados de =trivy= (ya incluido en el
-módulo =pentest=). =gpg-tui= permite gestionar llaves GPG y complementa el
-flujo de =pass=.
-
 ** Flatpak
 #+begin_src sh
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 #+end_src
 
-** Music
-#+begin_src sh
-mkdir -p ~/Music
-systemctl --user restart mpd-mpris.service
-#+end_src
-
-MPD runs as =raksodiano=, stores its database in =~/.local/share/mpd=, and exposes
-MPRIS through =mpd-mpris=. =rmpc= is the TUI client.
-
 ** TPM2 LUKS unlock (optional)
 The initrd already enables systemd and TPM2. Enroll the token manually after the
 first boot with =systemd-cryptenroll=; keep the existing passphrase as a fallback.
-
-* Desktop notes
-- =Mod+Return= opens alacritty, =Mod+E= opens =emacsclient -c -a ''=,
-  =Mod+Shift+E= starts Emacs, =Mod+B= opens Firefox,
-  and =Mod+Shift+Return= opens the wallpaper selector. The full binding set is in
-  =wrappedPrograms/niri/config.kdl=.
-- Noctalia manages wallpapers dynamically from =~/Pictures/Wallpapers=,
-  rotating randomly every 30 minutes (=settings.wallpaper.automation= in
-  =wrappedPrograms/noctalia/noctalia.nix=).
-- Noctalia settings generated by Nix live in the store. Changes made in the
-  Noctalia GUI are *not* written back to this repository and disappear after a
-  rebuild. Edit =wrappedPrograms/noctalia/noctalia.nix= instead, or inspect the
-  running configuration with:
-
-  #+begin_src sh
-  noctalia config export
-  #+end_src
-
-- tmux plugins are declared in =nixos/features/tmux.nix=. TPM is pinned in
-  =nixos/features/home.nix= and deployed to =~/.tmux/plugins/tpm=, so no manual
-  plugin checkout is needed.
-- The session locks after 15 minutes of inactivity through =swayidle=.
-- Screenshots use =screenshot= (wrapped in =wrappedPrograms/screenshot.nix=) and
-  are stored in =~/Pictures/Screenshots=. =Print= selects a region and opens it
-  in Satty: annotate it and press Enter to copy and save, =Ctrl+S= to save only,
-  or =Escape= to discard. =Ctrl+Print= does the same for the whole screen,
-  =Alt+Print= copies a region straight to the clipboard, and =Mod+Print= opens a
-  menu to choose between new captures and actions on the last screenshot.
-- The firewall is enabled, Wi-Fi and Ethernet use randomized MAC addresses, and
-  =systemd-resolved= uses DNSSEC with opportunistic DNS-over-TLS.
-- Extra feature modules include Firefox/LibreWolf/Mullvad Browser, Steam and
-  gamemode, OBS, Podman (Docker-compatible), Proton VPN, Syncthing, Telegram,
-  Slack, Thunderbird, RustDesk, Flatpak, and =pass=.
-
-* Emacs
-See [[file:emacs/README.org][emacs/README.org]] for layout, modules, and keybindings.
-
-Emacs runs as a =systemd --user= daemon (=emacs.service=, managed by hjem, starts
-with the session). Nixpkgs 26.05 provides Emacs 30.2 (cached); the wrapper ships
-vterm, pdf-tools, and tree-sitter grammars prebuilt.
-
-The Lisp config lives in =emacs/=. =~/.config/emacs= is a hjem symlink to it
-(out-of-store), so edits apply without any rebuild:
-
-#+begin_src sh
-$EDITOR emacs/init.el
-# reload in the running session, or just restart the daemon:
-systemctl --user restart emacs
-#+end_src
-
-Changes to the Lisp config never need a =nixos-rebuild=; changes to the package
-set in =nixos/features/emacs.nix= do.
-
-Notes:
-- Packages install themselves on first launch through =package.el= and
-  =use-package= (into =~/.local/share/emacs=, outside the store and this repo).
-  The first =systemctl --user start emacs= needs network access and may take a
-  while.
-- Emacs runtime state lives in XDG data/cache directories; session files that
-  land in the repo (=emacs/auto-save-list/=) are gitignored. Credentials live in
-  =~/.secrets/= (one file per service) and are registered as =auth-sources= by
-  =early-init.el=.
-- System dependencies (ripgrep, fd, LSP servers, hunspell, pandoc, and the rest)
-  are declared in =nixos/features/emacs.nix=.
 
 * Updating
 #+begin_src sh
 cd ~/.config-nixos
 nix flake update
-sudo nixos-rebuild switch --flake .#labyrinth
+sudo nixos-rebuild switch --flake .#<host>
 #+end_src
 
 Garbage collection runs weekly and keeps 14 days of history. =nh= is available as
 a convenience wrapper.
 
 * Migration path to btrfs + impermanence
-=nixos/hosts/labyrinth/disko.nix.example= contains an untested reference layout
-(btrfs on LUKS with =tmpfs= root and a =/persist= subvolume). It is deliberately
-not imported. =nixos/base/persistance.nix= and =nixos/extra/impermanence.nix= are
-also present but inactive. Activate them only as part of a planned reinstall.
+This repository currently uses ext4 on LUKS. A future migration to btrfs +
+impermanence is prepared but disabled:
+
+- =nixos/hosts/labyrinth/disko.nix.example=: untested reference layout (btrfs on
+  LUKS, =tmpfs= root, =/persist= subvolume).
+- =nixos/base/persistance.nix= and =nixos/extra/impermanence.nix=: inactive
+  modules for state tracking and ephemeral root.
+
+None of these are imported by the active host. Enable them only during a
+planned reinstall, after validating the disko layout and backups.

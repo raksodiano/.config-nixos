@@ -1,0 +1,40 @@
+#+TITLE: NixOS features
+
+Reusable NixOS modules. Each file defines =flake.nixosModules.<name>=.
+
+| Group   | Examples                   | Purpose                          |
+|---------+----------------------------+----------------------------------|
+| base    | general, home, nix         | User, shell, hjem, Nix settings  |
+| desktop | hyprland, gtk, wallpaper   | Desktop, themes, wallpaper       |
+| tools   | emacs, tmux, media, office | Editor, terminal mux, media, SQL |
+| system  | power, security, tailscale | Power, firewall, VPN, networking |
+
+* Desktop notes
+- =Mod+Return= opens alacritty; =Mod+E= opens emacsclient.
+- Noctalia manages wallpapers from =~/Pictures/Wallpapers=.
+- Noctalia GUI changes are not persisted; edit =wrappedPrograms/noctalia/noctalia.nix=.
+- tmux plugins are declared in =tmux.nix=; TPM pinned in =home.nix=.
+- Session locks after 15 minutes (=swayidle=).
+- Screenshots stored in =~/Pictures/Screenshots=.
+- Firewall enabled; randomized MAC; DNSSEC + opportunistic DoT.
+
+* Usage notes
+
+** Database clients (lazysql, harlequin)
+#+begin_src sh
+lazysql "postgres://user:pass@localhost:5432/dbname?sslmode=disable"
+harlequin "postgres://user:pass@localhost:5432/dbname"
+harlequin -a sqlite /ruta/a/base.db
+#+end_src
+
+** Podman TUI
+#+begin_src sh
+lazydocker
+#+end_src
+
+** SSH and security TUIs
+#+begin_src sh
+lazyssh
+lazytrivy
+gpg-tui
+#+end_src
