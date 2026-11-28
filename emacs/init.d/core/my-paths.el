@@ -44,11 +44,25 @@
       auto-save-list-file-prefix
       (expand-file-name "auto-save-list/.saves-" my/emacs-cache)
       tramp-persistency-file-name (expand-file-name "tramp" my/emacs-cache)
-      org-persist-directory (expand-file-name "org-persist" my/emacs-cache))
+      org-persist-directory (expand-file-name "org-persist" my/emacs-cache)
+      ;; Temp files created while visiting/editing (backups, auto-saves,
+      ;; lock files) must never land next to the visited file in the repo;
+      ;; redirect them all under the XDG cache.
+      backup-directory-alist `(("." . ,(expand-file-name "backups" my/emacs-cache)))
+      auto-save-file-name-transforms
+      (append auto-save-file-name-transforms
+              `((".*" ,(expand-file-name "auto-save/" my/emacs-cache) t)))
+      lock-file-name-transforms
+      `((".*" ,(expand-file-name "locks/" my/emacs-cache) t))
+      temporary-file-directory (expand-file-name "tmp" my/emacs-cache))
 
 (dolist (dir (list (expand-file-name "elpa" my/emacs-data)
                    (expand-file-name "eln-cache" my/emacs-cache)
-                   (expand-file-name "auto-save-list" my/emacs-cache)))
+                   (expand-file-name "auto-save-list" my/emacs-cache)
+                   (expand-file-name "backups" my/emacs-cache)
+                   (expand-file-name "auto-save" my/emacs-cache)
+                   (expand-file-name "locks" my/emacs-cache)
+                   (expand-file-name "tmp" my/emacs-cache)))
   (condition-case nil (make-directory dir t) (error nil)))
 
 (provide 'my-paths)
