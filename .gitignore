@@ -13,3 +13,4 @@ recentf
 packages/
 elpa/
 custom.el
+*.elc

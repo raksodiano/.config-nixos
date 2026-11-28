@@ -20,6 +20,9 @@
       experimental-features = ["nix-command" "flakes"];
       trusted-users = ["root" "raksodiano"];
       warn-dirty = false;
+      max-jobs = 7; # Keep 1 core free for interactive use.
+      cores = 0;
+      download-buffer-size = 268435456; # 256 MiB
     };
 
     nix.gc = {

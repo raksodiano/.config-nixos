@@ -5,7 +5,7 @@ Reusable NixOS modules. Each file defines =flake.nixosModules.<name>=.
 | Group   | Examples                   | Purpose                          |
 |---------+----------------------------+----------------------------------|
 | base    | general, home, nix         | User, shell, hjem, Nix settings  |
-| desktop | hyprland, gtk, wallpaper   | Desktop, themes, wallpaper       |
+| desktop | gtk, wallpaper             | Desktop, themes, wallpaper       |
 | tools   | emacs, tmux, media, office | Editor, terminal mux, media, SQL |
 | system  | power, security, tailscale | Power, firewall, VPN, networking |
 
