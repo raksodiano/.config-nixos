@@ -9,6 +9,8 @@
   (lambda ()
     ;; Directories first; -A keeps dotfiles sans `.'/`..'; -h human sizes.
     (setq dired-listing-switches "-Alh --group-directories-first")
+    ;; Auto-refresh dired buffers when the directory changes on disk.
+    (setq dired-auto-revert-buffer t)
     (add-hook 'dired-mode-hook #'dired-hide-details-mode)
     (define-key dired-mode-map (kbd "N") #'dired-create-empty-file)
     (define-key dired-mode-map (kbd "R") #'dired-do-rename)
