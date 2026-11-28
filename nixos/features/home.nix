@@ -11,13 +11,6 @@
         text = builtins.readFile ./starship.toml;
       };
 
-      xdg.config.files."brush/config.toml" = {
-        text = ''
-          [ui]
-          syntax-highlighting = true
-        '';
-      };
-
       xdg.config.files."opencode/cli.json" = {
         text = builtins.toJSON {
           "$schema" = "https://opencode.ai/v2/cli.json";

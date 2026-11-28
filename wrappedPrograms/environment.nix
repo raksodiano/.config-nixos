@@ -16,7 +16,7 @@
     # inside the shell without polluting the system profile.
     packages.environment = inputs.wrappers.lib.wrapPackage {
       inherit pkgs;
-      package = self'.packages.brush;
+      package = self'.packages.zsh;
       runtimeInputs = [
         # nix
         pkgs.nil
@@ -28,6 +28,7 @@
         pkgs.nh
 
         # core cli
+        pkgs.brush
         pkgs.file
         pkgs.zip
         pkgs.p7zip

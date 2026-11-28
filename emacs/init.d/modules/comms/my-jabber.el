@@ -51,7 +51,7 @@
   (my-leader
    '(("o j" . jabber-connect-all)))
   :config
-  (setq jabber-history-enabled t
+  (setq jabber-history-enabled nil
         jabber-use-global-history nil
         jabber-backlog-number 40
         jabber-backlog-days 30

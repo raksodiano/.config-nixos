@@ -26,7 +26,7 @@ nixos/hosts/labyrinth/     active host, hardware scan, and an inactive
                            btrfs/impermanence disko example
 
 wrappedPrograms/           wrapper-modules definitions (niri, noctalia, alacritty,
-                           brush, git, lf, wlr-which-key, environment)
+                           zsh, git, lf, wlr-which-key, environment)
 #+end_example
 
 * Conventions
@@ -57,7 +57,7 @@ All project documentation is in Org mode and English. Third-party files under
 | Disk     | existing LUKS2 + ext4 (no repartition)                             |
 | Boot     | systemd-boot, plymouth, systemd in initrd with TPM2 support        |
 | Desktop  | Niri + Noctalia; greetd + tuigreet                                 |
-| Shell    | brush (Nix wrapper) + starship                                     |
+| Shell    | zsh (Nix wrapper) + starship                                     |
 | Terminal | alacritty + tmux                                                   |
 | Editor   | Emacs 30.2 pgtk (vterm, pdf-tools, tree-sitter grammars), daemon   |
 | Printing | CUPS on localhost                                                  |
@@ -152,7 +152,7 @@ first boot with =systemd-cryptenroll=; keep the existing passphrase as a fallbac
 
 * Desktop notes
 - =Mod+Return= opens alacritty, =Mod+E= opens =emacsclient -c -a ''=,
-  =Mod+Shift+E= starts Emacs, =Mod+B= opens Firefox, =Mod+P= opens Profanity,
+  =Mod+Shift+E= starts Emacs, =Mod+B= opens Firefox,
   and =Mod+Shift+Return= opens the wallpaper selector. The full binding set is in
   =wrappedPrograms/niri/config.kdl=.
 - Noctalia manages wallpapers dynamically from =~/Pictures/Wallpapers=,
@@ -181,7 +181,7 @@ first boot with =systemd-cryptenroll=; keep the existing passphrase as a fallbac
   =systemd-resolved= uses DNSSEC with opportunistic DNS-over-TLS.
 - Extra feature modules include Firefox/LibreWolf/Mullvad Browser, Steam and
   gamemode, OBS, Podman (Docker-compatible), Proton VPN, Syncthing, Telegram,
-  Slack, Thunderbird, Profanity, RustDesk, Flatpak, and =pass=.
+  Slack, Thunderbird, RustDesk, Flatpak, and =pass=.
 
 * Emacs
 See [[file:emacs/README.org][emacs/README.org]] for layout, modules, and keybindings.

@@ -10,7 +10,6 @@ binds {
 
     Mod+Return hotkey-overlay-title="Open Terminal: Alacritty" { spawn "alacritty"; }
     Mod+B hotkey-overlay-title="Open Browser: firefox" { spawn "firefox"; }
-    Mod+P hotkey-overlay-title="Open Profanity (Alacritty)" { spawn-sh "alacritty -e profanity"; }
 
     Mod+Shift+E hotkey-overlay-title="Open Emacs" { spawn "emacs"; }
 
