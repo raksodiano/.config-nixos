@@ -44,6 +44,7 @@
       hl.env("XDG_SESSION_TYPE", "wayland")
       hl.env("QT_QPA_PLATFORM", "wayland")
       hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
+      hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
       hl.env("NIXOS_OZONE_WL", "1")
       hl.env("MOZ_ENABLE_WAYLAND", "1")
       hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
@@ -332,6 +333,16 @@
           telemetry = false;
           plugins = false;
         };
+        # Wallpaper cycling (equivalent to Noctalia's 30-minute random rotation).
+        wallpaperCyclingEnabled = true;
+        wallpaperCyclingRandom = true;
+        wallpaperCyclingRecursive = true;
+        wallpaperCyclingMode = "interval";
+        wallpaperCyclingInterval = 1800;
+        wallpaperCyclingFolderPath = "/home/${user}/Pictures/Wallpapers";
+        wallpaperPathDark = "${self.wallpaper}";
+        wallpaperPathLight = "${self.wallpaper}";
+
         weatherEnabled = false;
         lockScreenShowWeather = false;
       };
