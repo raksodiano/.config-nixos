@@ -123,58 +123,11 @@
       package = pkgsUnstable.opencode;
     };
 
-    # Freebuff is not in nixpkgs; run latest via npx at runtime.
-    freebuffWrapped = pkgs.symlinkJoin {
-      name = "freebuff";
-      paths = [];
-      nativeBuildInputs = [pkgs.makeWrapper];
-      postBuild = ''
-        mkdir -p $out/bin
-        makeWrapper ${pkgs.nodejs_22}/bin/npx $out/bin/freebuff \
-          --prefix PATH : ${lib.makeBinPath [pkgs.nodejs_22 pkgs.git pkgs.openssh]} \
-          --run ${lib.escapeShellArg runtimeEnv} \
-          --add-flags "--yes freebuff@latest"
-      '';
-      meta.mainProgram = "freebuff";
-    };
-
-    # Bifrost is not in nixpkgs; run latest via npx at runtime.
-    bifrostWrapped = pkgs.symlinkJoin {
-      name = "bifrost";
-      paths = [];
-      nativeBuildInputs = [pkgs.makeWrapper];
-      postBuild = ''
-        mkdir -p $out/bin
-        makeWrapper ${pkgs.nodejs_22}/bin/npx $out/bin/bifrost \
-          --prefix PATH : ${lib.makeBinPath [pkgs.nodejs_22 pkgs.git pkgs.openssh]} \
-          --run ${lib.escapeShellArg runtimeEnv} \
-          --add-flags "--yes @maximhq/bifrost@latest"
-      '';
-      meta.mainProgram = "bifrost";
-    };
-
-    # Qwen Code is not in nixpkgs; run latest via npx at runtime.
-    qwenCodeWrapped = pkgs.symlinkJoin {
-      name = "qwen-code";
-      paths = [];
-      nativeBuildInputs = [pkgs.makeWrapper];
-      postBuild = ''
-        mkdir -p $out/bin
-        makeWrapper ${pkgs.nodejs_22}/bin/npx $out/bin/qwen \
-          --prefix PATH : ${lib.makeBinPath [pkgs.nodejs_22 pkgs.git pkgs.openssh]} \
-          --run ${lib.escapeShellArg runtimeEnv} \
-          --add-flags "--yes @qwen-code/qwen-code@latest"
-      '';
-      meta.mainProgram = "qwen";
-    };
   in {
     packages.crush = crushWrapped;
     packages.aider-chat = aiderWrapped;
     packages.goose-cli = gooseWrapped;
     packages.pi-coding-agent = piWrapped;
     packages.opencode = opencodeWrapped;
-    packages.freebuff = freebuffWrapped;
-    packages.bifrost = bifrostWrapped;
-    packages.qwen-code = qwenCodeWrapped;
   };
 }

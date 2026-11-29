@@ -46,27 +46,12 @@
 
     security.sudo.wheelNeedsPassword = true;
 
-    systemd.user.services.bifrost = {
-      description = "Bifrost local LLM gateway";
-      # Disabled by default; start manually with:
-      #   systemctl --user start bifrost
-      wantedBy = [ ];
-      serviceConfig = {
-        ExecStart = "/home/raksodiano/.local/bin/bifrost-start";
-        Restart = "on-failure";
-        Environment = "PATH=/run/current-system/sw/bin:/usr/bin:/bin";
-      };
-    };
-
     environment.systemPackages = with pkgs; [
       git
       gnumake
       lazysql
       harlequin
       self.packages.${pkgs.stdenv.hostPlatform.system}.opencode
-      self.packages.${pkgs.stdenv.hostPlatform.system}.freebuff
-      self.packages.${pkgs.stdenv.hostPlatform.system}.bifrost
-      self.packages.${pkgs.stdenv.hostPlatform.system}.qwen-code
       self.packages.${pkgs.stdenv.hostPlatform.system}.crush
       self.packages.${pkgs.stdenv.hostPlatform.system}.aider-chat
       self.packages.${pkgs.stdenv.hostPlatform.system}.goose-cli
