@@ -11,6 +11,9 @@
     plugins = [];
 
     extraConfig = ''
+# Extended keys (Shift/Ctrl+Enter)
+set -g extended-keys on
+
 # Pin plugin install path
 set -g @tpm_plugins_path "$HOME/.tmux/plugins"
 
