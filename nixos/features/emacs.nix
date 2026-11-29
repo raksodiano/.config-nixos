@@ -72,8 +72,7 @@ in {
       pkgs.tree-sitter
       pkgs.unzip
       pkgs.mpv
-      # Use nodejs: deno/rusty-v8 is broken on the current nixpkgs pin.
-      (pkgs.yt-dlp.override { jsRuntime = pkgs.nodejs; })
+      pkgs.yt-dlp
       pkgs.hunspell
       pkgs.hunspellDicts.en_US
       pkgs.hunspellDicts.es_ES

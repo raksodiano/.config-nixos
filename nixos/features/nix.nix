@@ -77,6 +77,13 @@
 
     nixpkgs.config.allowUnfree = true;
 
+    # Work around deno/rusty-v8 build failure on the current nixpkgs pin.
+    nixpkgs.overlays = [
+      (_final: prev: {
+        yt-dlp = prev.yt-dlp.override { jsRuntime = prev.nodejs; };
+      })
+    ];
+
     environment.systemPackages = with pkgs; [
       # Nix tooling
       nil
