@@ -98,13 +98,19 @@
         (centaur-tabs-mode +1))))
   (add-hook 'find-file-hook #'my/centaur-tabs-maybe-enable)
   (add-hook 'after-save-hook #'my/centaur-tabs-maybe-enable)
+  ;; Jabber chats get no tab bar at all.
+  (defun my/chat-disable-tabs ()
+    "Hide the tab bar in Jabber chat buffers."
+    (when (derived-mode-p 'jabber-chat-mode)
+      (setq-local centaur-tabs-display-line-format nil)))
+  (add-hook 'jabber-chat-mode-hook #'my/chat-disable-tabs)
   (setq centaur-tabs-hide-predicate
         (lambda ()
           (let ((name (buffer-name)))
             (or (string-match-p "\\*dashboard\\*" name)
-                ;; Hide special buffers; keep Jabber chats.
-                (and (string-match-p "^\\*.*\\*$" name)
-                     (not (string-match-p "@" name)))))))
+                (derived-mode-p 'jabber-chat-mode)
+                ;; Hide special buffers.
+                (string-match-p "^\\*.*\\*$" name)))))
   ;; Match the empty area of the tab bar to the theme background so it
   ;; does not show up as a white/grey strip where there are no tabs.
   ;; (Use the gruvbox-dark-hard background explicitly: face-background is
