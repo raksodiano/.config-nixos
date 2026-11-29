@@ -34,7 +34,8 @@
       self.nixosModules.syncthing
       self.nixosModules.remote
       self.nixosModules.media
-      self.nixosModules.pentest
+      # Disabled: offensive tooling belongs on a dedicated lab host/VM.
+      # self.nixosModules.pentest
       self.nixosModules.gaming
       self.nixosModules.obs
 
