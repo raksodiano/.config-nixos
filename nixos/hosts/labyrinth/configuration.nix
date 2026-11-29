@@ -136,6 +136,13 @@
     # tpm2-tools / tpm2-tss for enrolling the LUKS key after the rebuild.
     security.tpm2.enable = true;
 
+    # Host-specific build tuning.
+    nix.settings = {
+      max-jobs = 2;
+      cores = 4;
+      download-buffer-size = 268435456; # 256 MiB
+    };
+
     # Noctalia uses power-profiles-daemon; keep TLP off explicitly.
     services.tlp.enable = false;
 
