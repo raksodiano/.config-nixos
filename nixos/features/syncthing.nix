@@ -20,6 +20,5 @@
       overrideFolders = false;
       overrideDevices = false;
     };
-
   };
 }

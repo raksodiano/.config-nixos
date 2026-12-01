@@ -1,5 +1,9 @@
 {
-  flake.nixosModules.gaming = {pkgs, lib, ...}: {
+  flake.nixosModules.gaming = {
+    pkgs,
+    lib,
+    ...
+  }: {
     hardware.graphics = {
       enable = lib.mkDefault true;
       enable32Bit = lib.mkDefault true;
@@ -32,16 +36,17 @@
       # los cores se fijan aquí. PSX/PS2 necesitan BIOS propia en
       # ~/.config/retroarch/system/ (no se distribuye).
       (retroarch.withCores (
-        cores: with cores; [
-          fceumm
-          bsnes
-          gambatte
-          mgba
-          swanstation
-          pcsx2
-          dolphin
-          beetle-ngp
-        ]
+        cores:
+          with cores; [
+            fceumm
+            bsnes
+            gambatte
+            mgba
+            swanstation
+            pcsx2
+            dolphin
+            beetle-ngp
+          ]
       ))
     ];
   };

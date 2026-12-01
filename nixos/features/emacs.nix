@@ -1,11 +1,27 @@
 # Emacs package set, daemon, Elisp symlink.
 # Elisp config lives in ./emacs (out-of-store hjem link): edit it freely.
-{ inputs, ... }:
-let
+{inputs, ...}: let
   grammars = [
-    "bash" "c" "cpp" "css" "dockerfile" "go" "html" "javascript"
-    "json" "kdl" "markdown" "markdown-inline" "nix" "python"
-    "rust" "toml" "tsx" "typescript" "vue" "yaml"
+    "bash"
+    "c"
+    "cpp"
+    "css"
+    "dockerfile"
+    "go"
+    "html"
+    "javascript"
+    "json"
+    "kdl"
+    "markdown"
+    "markdown-inline"
+    "nix"
+    "python"
+    "rust"
+    "toml"
+    "tsx"
+    "typescript"
+    "vue"
+    "yaml"
   ];
 
   # emacs-overlay supplies a daily MELPA/ELPA snapshot and newer Emacs builds.
@@ -17,7 +33,7 @@ let
     import inputs.nixpkgs {
       inherit system;
       config.allowUnfree = true;
-      overlays = [ inputs.emacs-overlay.overlays.default ];
+      overlays = [inputs.emacs-overlay.overlays.default];
     };
 
   # Aggregate every init.d module into one file so
@@ -30,11 +46,11 @@ let
         | ${pkgs.coreutils}/bin/tr -d '\f\r' > $out
     '';
 
-  mkEmacs = system:
-    let
-      pkgs = mkPkgs system;
-      emacsConfig = mkEmacsConfig pkgs;
-    in pkgs.emacsWithPackagesFromUsePackage {
+  mkEmacs = system: let
+    pkgs = mkPkgs system;
+    emacsConfig = mkEmacsConfig pkgs;
+  in
+    pkgs.emacsWithPackagesFromUsePackage {
       config = emacsConfig;
       alwaysEnsure = true;
       # 30.2 stable by default; switch to pkgs.emacs-unstable-pgtk for 31.1.90.
@@ -47,7 +63,7 @@ let
       ];
     };
 in {
-  perSystem = { system, ... }: {
+  perSystem = {system, ...}: {
     packages.emacs = mkEmacs system;
   };
 
@@ -60,7 +76,7 @@ in {
     user = config.preferences.user.name;
     emacs = mkEmacs pkgs.stdenv.hostPlatform.system;
   in {
-    nixpkgs.overlays = [ inputs.emacs-overlay.overlays.default ];
+    nixpkgs.overlays = [inputs.emacs-overlay.overlays.default];
 
     # Emacs 30.2 (cached) + every app the config calls.
     environment.systemPackages = [
@@ -112,7 +128,7 @@ in {
       pkgs.lldb
       pkgs.vscode-js-debug
       pkgs.vscode-extensions.xdebug.php-debug
-      (pkgs.php.withExtensions (_: [ pkgs.php.extensions.xdebug ]))
+      (pkgs.php.withExtensions (_: [pkgs.php.extensions.xdebug]))
     ];
 
     # gpg-agent for pass and the .gpg files of ~/.secrets (EPA).
@@ -128,7 +144,7 @@ in {
       # starts before niri and with a minimal PATH; set both.
       systemd.services.emacs = {
         description = "Emacs daemon";
-        wantedBy = [ "default.target" ];
+        wantedBy = ["default.target"];
         environment = {
           # Absolute PATH: systemd Environment= does not expand $HOME/$USER.
           # Include common user bins so CLI agents are discoverable by Emacs.

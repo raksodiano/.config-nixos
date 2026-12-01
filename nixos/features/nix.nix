@@ -30,7 +30,7 @@
 
     nix.optimise = {
       automatic = false;
-      dates = [ "03:00" ];
+      dates = ["03:00"];
     };
 
     # Run unpatched dynamic binaries (e.g. npm global/native addons).
@@ -77,7 +77,7 @@
     # Work around deno/rusty-v8 build failure on the current nixpkgs pin.
     nixpkgs.overlays = [
       (_final: prev: {
-        yt-dlp = prev.yt-dlp.override { jsRuntime = prev.nodejs; };
+        yt-dlp = prev.yt-dlp.override {jsRuntime = prev.nodejs;};
       })
     ];
 

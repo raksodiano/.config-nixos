@@ -122,7 +122,6 @@
       name = "opencode";
       package = pkgsUnstable.opencode;
     };
-
   in {
     packages.crush = crushWrapped;
     packages.aider-chat = aiderWrapped;

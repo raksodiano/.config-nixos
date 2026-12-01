@@ -223,9 +223,9 @@
       inherit pkgs;
       imports = [self.wrappersModules.niri];
       terminal = lib.getExe self'.packages.alacritty;
-       "config.kdl" = {
-         content = builtins.readFile ./niri/config.kdl;
-       };
+      "config.kdl" = {
+        content = builtins.readFile ./niri/config.kdl;
+      };
       env = {
         EDITOR = lib.getExe self'.packages.emacs;
       };

@@ -1,5 +1,7 @@
-{lib, themeNoHash}:
-let
+{
+  lib,
+  themeNoHash,
+}: let
   t = themeNoHash;
 
   # "rrggbb" -> "r;g;b" (decimal, for 24-bit SGR sequences)
@@ -13,7 +15,7 @@ let
   bold = hex: "01;38;2;${rgb hex}";
 
   byExt = style: map (e: "*.${e}=${style}");
-promptFmt = "\\033[1;${fg t.base0B}m%u@%h\\033[0m:\\033[1;${fg t.base0D}m%d\\033[0m\\033[1;${fg t.base07}m%f\\033[0m";
+  promptFmt = "\\033[1;${fg t.base0B}m%u@%h\\033[0m:\\033[1;${fg t.base0D}m%d\\033[0m\\033[1;${fg t.base07}m%f\\033[0m";
 
   lfColors = builtins.concatStringsSep ":" (
     [
@@ -37,17 +39,48 @@ promptFmt = "\\033[1;${fg t.base0B}m%u@%h\\033[0m:\\033[1;${fg t.base0D}m%d\\033
       "*.gitignore=${fg t.base0A}"
     ]
     ++ byExt (bold t.base09) [
-      "zip" "gz" "bz2" "xz" "zst" "rar" "7z" "tar" "tgz" "deb" "rpm" "jar" "iso"
+      "zip"
+      "gz"
+      "bz2"
+      "xz"
+      "zst"
+      "rar"
+      "7z"
+      "tar"
+      "tgz"
+      "deb"
+      "rpm"
+      "jar"
+      "iso"
     ]
     ++ byExt (fg t.base0E) [
-      "jpg" "jpeg" "png" "gif" "bmp" "svg" "webp" "tiff"
-      "mp4" "mkv" "webm" "mov" "avi"
+      "jpg"
+      "jpeg"
+      "png"
+      "gif"
+      "bmp"
+      "svg"
+      "webp"
+      "tiff"
+      "mp4"
+      "mkv"
+      "webm"
+      "mov"
+      "avi"
     ]
     ++ byExt (fg t.base0C) [
-      "mp3" "flac" "ogg" "opus" "wav" "m4a"
+      "mp3"
+      "flac"
+      "ogg"
+      "opus"
+      "wav"
+      "m4a"
     ]
     ++ byExt (fg t.base0A) [
-      "md" "org" "txt" "pdf"
+      "md"
+      "org"
+      "txt"
+      "pdf"
     ]
   );
 in {

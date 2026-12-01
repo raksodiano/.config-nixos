@@ -10,28 +10,33 @@
     # are copied from the source path because constructFiles content must be UTF-8.
     isBinary = name: builtins.match ".*\\.(png|jpg|jpeg|gif|ico|woff2?|ttf|otf)" name != null;
     pluginEntries = dir: prefix:
-      lib.concatLists (lib.mapAttrsToList (name: type:
-        if type == "directory"
-        then pluginEntries (dir + "/${name}") "${prefix}/${name}"
-        else if builtins.match ".*\\.webp" name != null
-        then []
-        else [{
-          name = "plugin-${lib.replaceStrings ["/" "."] ["-" "-"] "${prefix}/${name}"}";
-          value = {
-            output = "out";
-            relPath = "noctalia/plugins/${prefix}/${name}";
-          } // (
-            if isBinary name
-            then {
-              content = "";
-              passAsContent = true;
-              builder = "cp ${dir + "/${name}"} \"$2\"";
+      lib.concatLists (lib.mapAttrsToList (
+        name: type:
+          if type == "directory"
+          then pluginEntries (dir + "/${name}") "${prefix}/${name}"
+          else if builtins.match ".*\\.webp" name != null
+          then []
+          else [
+            {
+              name = "plugin-${lib.replaceStrings ["/" "."] ["-" "-"] "${prefix}/${name}"}";
+              value =
+                {
+                  output = "out";
+                  relPath = "noctalia/plugins/${prefix}/${name}";
+                }
+                // (
+                  if isBinary name
+                  then {
+                    content = "";
+                    passAsContent = true;
+                    builder = "cp ${dir + "/${name}"} \"$2\"";
+                  }
+                  else {
+                    content = builtins.readFile (dir + "/${name}");
+                  }
+                );
             }
-            else {
-              content = builtins.readFile (dir + "/${name}");
-            }
-          );
-        }]
+          ]
       ) (builtins.readDir dir));
 
     pluginFiles = lib.listToAttrs (
