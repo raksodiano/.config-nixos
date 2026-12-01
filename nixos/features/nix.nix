@@ -93,6 +93,11 @@
       nix-tree
       nix-diff
       nh
+      nix-output-monitor
+      nurl
+      nix-init
+      nix-update
+      nixpkgs-review
     ];
   };
 }
