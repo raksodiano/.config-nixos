@@ -49,6 +49,7 @@
     environment.systemPackages = with pkgs; [
       git
       gnumake
+      volta
       lazysql
       harlequin
       self.packages.${pkgs.stdenv.hostPlatform.system}.opencode
