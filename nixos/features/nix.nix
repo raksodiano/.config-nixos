@@ -86,9 +86,12 @@
       nil
       nixd
       statix
+      deadnix
       alejandra
       manix
       nix-inspect
+      nix-tree
+      nix-diff
       nh
     ];
   };
