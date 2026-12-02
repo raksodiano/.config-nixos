@@ -127,5 +127,9 @@
   (define-key global-map (kbd "C-c t") #'centaur-tabs-forward-tab)
   (define-key global-map (kbd "C-c T") #'centaur-tabs-backward-tab))
 
+;; Smooth pixel scrolling in graphical frames (Emacs 29+ / pgtk).
+(when (fboundp 'pixel-scroll-precision-mode)
+  (pixel-scroll-precision-mode 1))
+
 (provide 'my-ui)
 ;;; my-ui.el ends here

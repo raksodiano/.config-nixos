@@ -7,6 +7,8 @@
 
 (global-hl-line-mode 1)
 (global-auto-revert-mode 1)
+(setq global-auto-revert-non-file-buffers t
+      auto-revert-verbose nil)
 (column-number-mode 1)
 ;; smartparens handles pairs; keep electric-pair-mode off.
 (electric-pair-mode -1)
@@ -32,10 +34,17 @@
       process-adaptive-read-buffering nil)
 
 (setq select-enable-clipboard t
+      save-interprogram-paste-before-kill t
       ring-bell-function 'ignore
       inhibit-startup-screen t
       use-short-answers t
       make-backup-files nil)
+
+(require 'uniquify)
+(setq uniquify-buffer-name-style 'forward
+      help-window-select t
+      kill-do-not-save-duplicates t
+      switch-to-buffer-obey-display-actions t)
 
 (setq-default tab-width 2
               indent-tabs-mode nil

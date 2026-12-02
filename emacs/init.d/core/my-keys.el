@@ -297,7 +297,6 @@
     "SPC g d" "dispatch"
     "SPC o -" "go up"
     "SPC o f" "find-file"
-    "SPC o p" "project tree"
     "SPC o p" "project drawer"
     "SPC o D" "file manager"
     "SPC o d" "dired here"

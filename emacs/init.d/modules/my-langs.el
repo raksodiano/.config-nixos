@@ -48,7 +48,8 @@
   :custom
   (eglot-autoshutdown t)            ;; stop server with last buffer
   (eglot-events-buffer-size 0)      ;; no event log by default
-  (eglot-extend-to-xref t))         ;; xref uses eglot when active
+  (eglot-extend-to-xref t)          ;; xref uses eglot when active
+  (eglot-report-progress nil))      ;; less minibuffer noise
 
 ;; Popup de documentación al detener el cursor sobre símbolo.
 (use-package eldoc-box

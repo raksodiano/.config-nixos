@@ -11,6 +11,8 @@
     (setq dired-listing-switches "-Alh --group-directories-first")
     ;; Auto-refresh dired buffers when the directory changes on disk.
     (setq dired-auto-revert-buffer t)
+    ;; Move deletions to trash when available.
+    (setq delete-by-moving-to-trash t)
     (add-hook 'dired-mode-hook #'dired-hide-details-mode)
     (define-key dired-mode-map (kbd "N") #'dired-create-empty-file)
     (define-key dired-mode-map (kbd "R") #'dired-do-rename)
@@ -65,7 +67,8 @@
      ("d" "~/Downloads" "Downloads")))
   :config
   (dirvish-override-dired-mode)
-  (dirvish-side-follow-mode 1)
+  ;; Disabled: causes constant project switching in the side panel.
+  (dirvish-side-follow-mode -1)
   (define-key dired-mode-map (kbd "TAB") #'dirvish-subtree-toggle)
   (define-key dired-mode-map (kbd "<backtab>") #'dirvish-subtree-clear))
 

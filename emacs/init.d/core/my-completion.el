@@ -189,7 +189,11 @@
   (defun my/vertico--consult-recentf-a (&rest _args)
     (recentf-mode +1))
   (advice-add #'consult-recent-file :before #'my/vertico--consult-recentf-a)
-  (advice-add #'consult-buffer :before #'my/vertico--consult-recentf-a))
+  (advice-add #'consult-buffer :before #'my/vertico--consult-recentf-a)
+
+  ;; Use Consult UI for xref results.
+  (setq xref-show-xrefs-function #'consult-xref
+        xref-show-definitions-function #'consult-xref))
 
 (use-package consult-dir
   :ensure t
@@ -249,6 +253,9 @@
       (vertico-posframe-mode 1)))
   (add-hook 'vertico-mode-hook #'my/vertico-posframe-maybe-enable)
   (my/vertico-posframe-maybe-enable))
+
+;; Hide mode-irrelevant commands from M-x.
+(setq read-extended-command-predicate #'command-completion-default-include-p)
 
 ;; Candidate display transforms: directories highlighted
 (use-package vertico-multiform
