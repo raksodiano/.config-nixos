@@ -288,6 +288,7 @@
     "SPC s"   "search"
     "SPC w"   "windows"
     "SPC x"   "writing"
+    "SPC y"   "ai"
     "SPC z"   "fold"
     "SPC l"   "languages"
     "SPC m"   "markdown"

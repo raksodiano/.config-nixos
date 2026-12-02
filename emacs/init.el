@@ -35,6 +35,8 @@
                   "modules/my-dired"
                   "modules/term/my-vterm"
                   "modules/tools/my-agents"
+                  "modules/tools/my-gptel"
+                  "modules/tools/my-eca"
                   "modules/git/my-magit"
                   "modules/feeds/my-elfeed"
                   "modules/comms/my-jabber"
