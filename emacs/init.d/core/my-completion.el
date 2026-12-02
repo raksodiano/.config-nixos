@@ -362,5 +362,22 @@
   (popper-mode +1)
   (popper-echo-mode +1))
 
+;;; ### Context actions
+
+(use-package embark
+  :ensure t
+  :init
+  (setq prefix-help-command #'embark-prefix-help-command)
+  :bind
+  (("C-." . embark-act)
+   ("C-;" . embark-dwim)
+   ("C-h B" . embark-bindings)))
+
+(use-package embark-consult
+  :ensure t
+  :after (embark consult)
+  :hook
+  (embark-collect-mode . consult-preview-at-point-mode))
+
 (provide 'my-completion)
 ;;; my-completion.el ends here

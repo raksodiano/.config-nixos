@@ -147,6 +147,10 @@
   (org-download-method 'directory)
   (org-download-image-dir "images"))
 
+(use-package org-cliplink
+  :ensure t
+  :after org)
+
 ;; Extra Org Babel languages for runbooks and scripting.
 (with-eval-after-load 'org
   (org-babel-do-load-languages
