@@ -23,13 +23,17 @@
     services.usbguard = {
       enable = true;
       dbus.enable = true;
-      IPCAllowedUsers = ["root" "raksodiano"];
+      IPCAllowedUsers = ["root" config.preferences.user.name];
       presentDevicePolicy = "allow";
       presentControllerPolicy = "keep";
       implicitPolicyTarget = "block";
     };
 
-    environment.systemPackages = [pkgs.usbguard];
+    environment.systemPackages = with pkgs; [
+      usbguard
+      lynis
+      vulnix
+    ];
 
     boot.kernel.sysctl = {
       # Kernel information exposure restrictions

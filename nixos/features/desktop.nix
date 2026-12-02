@@ -51,6 +51,7 @@
       pkgs.grim
       pkgs.slurp
       pkgs.wl-clipboard
+      pkgs.wl-clip-persist
       pkgs.swappy
       pkgs.satty
       pkgs.fuzzel
@@ -63,6 +64,9 @@
       pkgs.swayidle
       pkgs.xdg-utils
       pkgs.glib.bin
+      pkgs.wdisplays
+      pkgs.wl-mirror
+      pkgs.sioyek
     ];
 
     fonts.packages = with pkgs; [

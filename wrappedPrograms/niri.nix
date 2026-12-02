@@ -209,6 +209,7 @@
 
         spawn-at-startup = [
           noctaliaExe
+          "${lib.getExe pkgs.wl-clip-persist} --clipboard regular"
         ];
       };
     };

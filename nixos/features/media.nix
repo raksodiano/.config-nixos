@@ -1,18 +1,24 @@
 {
-  flake.nixosModules.media = {pkgs, ...}: {
+  flake.nixosModules.media = {
+    pkgs,
+    config,
+    ...
+  }: let
+    user = config.preferences.user.name;
+  in {
     # MPD runs as the main user so it can read ~/Music without exposing the
     # home directory to a system user. rmpc is the TUI client.
     services.mpd = {
       enable = true;
-      user = "raksodiano";
+      inherit user;
       group = "users";
-      dataDir = "/home/raksodiano/.local/share/mpd";
+      dataDir = "/home/${user}/.local/share/mpd";
       startWhenNeeded = true;
 
       settings = {
-        music_directory = "/home/raksodiano/Music";
-        playlist_directory = "/home/raksodiano/.local/share/mpd/playlists";
-        db_file = "/home/raksodiano/.local/share/mpd/tag_cache";
+        music_directory = "/home/${user}/Music";
+        playlist_directory = "/home/${user}/.local/share/mpd/playlists";
+        db_file = "/home/${user}/.local/share/mpd/tag_cache";
         bind_to_address = "127.0.0.1";
         port = 6600;
 
@@ -29,9 +35,9 @@
     };
 
     systemd.tmpfiles.rules = [
-      "d /home/raksodiano/Music 0755 raksodiano users -"
-      "d /home/raksodiano/.local/share/mpd 0700 raksodiano users -"
-      "d /home/raksodiano/.local/share/mpd/playlists 0700 raksodiano users -"
+      "d /home/${user}/Music 0755 ${user} users -"
+      "d /home/${user}/.local/share/mpd 0700 ${user} users -"
+      "d /home/${user}/.local/share/mpd/playlists 0700 ${user} users -"
     ];
 
     systemd.user.services.mpd-mpris = {
