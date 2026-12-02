@@ -255,6 +255,12 @@
    ("w c" . delete-window)
    ("w u" . winner-undo)
    ("w U" . winner-redo)
+   ("z a" . treesit-fold-toggle)
+   ("z c" . treesit-fold-close)
+   ("z o" . treesit-fold-open)
+   ("z O" . treesit-fold-open-recursively)
+   ("z m" . treesit-fold-close-all)
+   ("z r" . treesit-fold-open-all)
    ("q q" . save-buffers-kill-terminal)
    ("q Q" . (lambda () (interactive) (kill-emacs)))))
 
@@ -278,6 +284,7 @@
     "SPC s"   "search"
     "SPC w"   "windows"
     "SPC x"   "writing"
+    "SPC z"   "fold"
     "SPC l"   "languages"
     "SPC m"   "markdown"
     "SPC y"   "agents"

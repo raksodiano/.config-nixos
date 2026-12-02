@@ -38,7 +38,8 @@
       ring-bell-function 'ignore
       inhibit-startup-screen t
       use-short-answers t
-      make-backup-files nil)
+      make-backup-files nil
+      next-error-message-highlight t)
 
 (require 'uniquify)
 (setq uniquify-buffer-name-style 'forward

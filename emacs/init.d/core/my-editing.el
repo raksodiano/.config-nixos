@@ -346,6 +346,14 @@ ARGS should format the file in place when FILE is appended."
       (set-face-attribute face nil :background (face-background 'default nil t)))))
 
 
+;;; ### Code folding
+
+(use-package treesit-fold
+  :ensure t
+  :hook (prog-mode . treesit-fold-mode)
+  :config
+  (global-treesit-fold-indicators-mode 1))
+
 ;;; ### vi-tilde-fringe (vim-style ~ past EOB)
 
 (use-package vi-tilde-fringe
