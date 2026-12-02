@@ -17,10 +17,6 @@
   (nerd-icons-scale-factor 0.95)
   (nerd-icons-default-adjust -0.2))
 
-;; all-the-icons still requested: install once with M-x all-the-icons-install-fonts.
-(use-package all-the-icons
-  :ensure t)
-
 ;; solaire-mode: needs a theme that provides solaire faces; installed not enabled.
 (use-package solaire-mode
   :ensure t

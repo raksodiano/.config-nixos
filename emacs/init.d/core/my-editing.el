@@ -353,9 +353,5 @@ ARGS should format the file in place when FILE is appended."
   :config
   (global-vi-tilde-fringe-mode 1))
 
-;;; ### Hide buffers of deleted windows
-
-(savehist-mode 1)
-
 (provide 'my-editing)
 ;;; my-editing.el ends here

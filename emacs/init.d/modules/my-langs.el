@@ -38,15 +38,24 @@
          (html-ts-mode . eglot-ensure)
          (css-ts-mode . eglot-ensure)
          (nix-mode . eglot-ensure)
-         (nix-ts-mode . eglot-ensure))
+         (nix-ts-mode . eglot-ensure)
+         (eglot-managed-mode . (lambda ()
+                                 (when (eglot-current-server)
+                                   (eglot-inlay-hints-mode 1)))))
   :init
   (setq eglot-confirm-server-edits '((eglot-rename . nil)
                                      (eglot-code-actions . t)))
   :custom
   (eglot-autoshutdown t)            ;; stop server with last buffer
   (eglot-events-buffer-size 0)      ;; no event log by default
-  (eglot-extend-to-xref t)          ;; xref uses eglot when active
-  (eglot-inlay-hints-mode t))
+  (eglot-extend-to-xref t))         ;; xref uses eglot when active
+
+;; Popup de documentación al detener el cursor sobre símbolo.
+(use-package eldoc-box
+  :ensure t
+  :hook (eglot-managed-mode . (lambda ()
+                                (when (eglot-current-server)
+                                  (eldoc-box-hover-mode 1)))))
 
 ;;; ### Leader bindings
 

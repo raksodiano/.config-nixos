@@ -8,7 +8,8 @@
 (global-hl-line-mode 1)
 (global-auto-revert-mode 1)
 (column-number-mode 1)
-(electric-pair-mode 1)
+;; smartparens handles pairs; keep electric-pair-mode off.
+(electric-pair-mode -1)
 (global-display-line-numbers-mode 1)
 (setq display-line-numbers-type 'relative)
 
