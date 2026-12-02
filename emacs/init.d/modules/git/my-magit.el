@@ -73,5 +73,17 @@
   :ensure t
   :after (org magit))
 
+;;; ### Merge conflicts
+
+(defun my/smerge-try-enable ()
+  "Enable smerge-mode when conflict markers are present."
+  (save-excursion
+    (goto-char (point-min))
+    (when (re-search-forward "^<<<<<<< " nil t)
+      (smerge-mode 1))))
+
+(add-hook 'find-file-hook #'my/smerge-try-enable t)
+(add-hook 'after-revert-hook #'my/smerge-try-enable t)
+
 (provide 'my-magit)
 ;;; my-magit.el ends here

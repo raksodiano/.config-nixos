@@ -39,7 +39,8 @@
       inhibit-startup-screen t
       use-short-answers t
       make-backup-files nil
-      next-error-message-highlight t)
+      next-error-message-highlight t
+      isearch-lazy-count t)
 
 (require 'uniquify)
 (setq uniquify-buffer-name-style 'forward

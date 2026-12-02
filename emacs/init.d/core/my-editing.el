@@ -357,6 +357,9 @@ ARGS should format the file in place when FILE is appended."
   :config
   (global-treesit-fold-indicators-mode 1))
 
+;;; ### Clickable URLs in code
+(add-hook 'prog-mode-hook #'goto-address-prog-mode)
+
 ;;; ### vi-tilde-fringe (vim-style ~ past EOB)
 
 (use-package vi-tilde-fringe
