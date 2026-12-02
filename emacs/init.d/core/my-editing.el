@@ -350,7 +350,10 @@ ARGS should format the file in place when FILE is appended."
 
 (use-package treesit-fold
   :ensure t
-  :hook (prog-mode . treesit-fold-mode)
+  :hook (prog-mode . (lambda ()
+                       (when (and (fboundp 'treesit-parser-list)
+                                  (treesit-parser-list))
+                         (treesit-fold-mode 1))))
   :config
   (global-treesit-fold-indicators-mode 1))
 
