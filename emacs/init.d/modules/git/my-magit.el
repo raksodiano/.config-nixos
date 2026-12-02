@@ -24,22 +24,28 @@
   :ensure t
   :after magit)
 
+(defun my/blamer-git-buffer-p ()
+  "Return non-nil when the current buffer visits a Git-tracked file."
+  (and buffer-file-name
+       (eq (vc-backend buffer-file-name) 'Git)))
+
 (defun my/blamer-magit-blame-sync ()
   "Disable blamer during `magit-blame-mode'; restore it afterwards."
   (if (bound-and-true-p magit-blame-mode)
       (when (bound-and-true-p blamer-mode)
         (blamer-mode -1))
-    (when (and (buffer-file-name)
+    (when (and (my/blamer-git-buffer-p)
                (derived-mode-p 'prog-mode 'text-mode))
       (blamer-mode 1))))
 
 (use-package blamer
   :ensure t
-  :hook (((prog-mode text-mode) . blamer-mode)
+  :hook ((prog-mode . (lambda () (when (my/blamer-git-buffer-p) (blamer-mode 1))))
+         (text-mode . (lambda () (when (my/blamer-git-buffer-p) (blamer-mode 1))))
          (magit-blame-mode . my/blamer-magit-blame-sync))
   :custom
-  (blamer-idle-time 0.4)
-  (blamer-min-offset 60)
+  (blamer-idle-time 2.0)
+  (blamer-min-offset 70)
   (blamer-max-commit-message-length 60)
   (blamer-prettify-time-p t)
   (blamer-author-formatter "  %s ")

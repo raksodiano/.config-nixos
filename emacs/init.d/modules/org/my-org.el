@@ -127,14 +127,7 @@
 
 (add-hook 'org-mode-hook #'visual-line-mode)
 
-;; Cleaner Org visuals and reveal markers at point.
-(use-package org-modern
-  :ensure t
-  :hook (org-mode . org-modern-mode)
-  :custom
-  (org-modern-star 'replace)
-  (org-modern-table nil))
-
+;; Reveal Org markers at point.
 (use-package org-appear
   :ensure t
   :hook (org-mode . org-appear-mode)

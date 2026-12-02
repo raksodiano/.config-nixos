@@ -66,6 +66,15 @@
   :config
   (nyan-mode 1))
 
+;; Dancing parrot on save.
+(use-package parrot
+  :ensure t
+  :hook (after-save . parrot-start-animation)
+  :custom
+  (parrot-type 'emacs)
+  :config
+  (parrot-mode 1))
+
 ;; Brief pulse after jumps and edits.
 (use-package pulsar
   :ensure t

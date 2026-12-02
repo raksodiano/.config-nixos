@@ -313,23 +313,37 @@ ARGS should format the file in place when FILE is appended."
   :ensure t
   :hook (prog-mode . rainbow-delimiters-mode))
 
+(defun my/diff-hl-enable-if-git ()
+  "Enable `diff-hl-mode' only in Git-backed buffers."
+  (when (and buffer-file-name
+             (eq (vc-backend buffer-file-name) 'Git))
+    (diff-hl-mode 1)))
+
+(defun my/diff-hl-dired-enable-if-git ()
+  "Enable `diff-hl-dired-mode' only in Git directories."
+  (when (locate-dominating-file default-directory ".git")
+    (diff-hl-dired-mode 1)))
+
 (use-package diff-hl
   :ensure t
-  :demand t
+  :defer t
   :hook
-  ((dired-mode . diff-hl-dired-mode)
+  ((prog-mode . my/diff-hl-enable-if-git)
+   (text-mode . my/diff-hl-enable-if-git)
+   (dired-mode . my/diff-hl-dired-enable-if-git)
    (magit-post-refresh . diff-hl-magit-post-refresh))
   :config
-  (global-diff-hl-mode 1)
-  ;; Use margin with default symbols instead of fringe lines.
-  (diff-hl-margin-mode 1)
+  ;; In GUI (pgtk) fringes are cheaper; use margin only in terminal frames.
+  (unless (display-graphic-p)
+    (diff-hl-margin-mode 1))
   (dolist (face '(diff-hl-margin-insert
                   diff-hl-margin-delete
                   diff-hl-margin-change
                   diff-hl-margin-reference-insert
                   diff-hl-margin-reference-delete
                   diff-hl-margin-reference-change))
-    (set-face-attribute face nil :background (face-background 'default nil t))))
+    (when (facep face)
+      (set-face-attribute face nil :background (face-background 'default nil t)))))
 
 
 ;;; ### vi-tilde-fringe (vim-style ~ past EOB)
