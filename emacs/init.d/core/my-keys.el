@@ -217,7 +217,6 @@
  '(("SPC" . consult-buffer)
    ("?"   . meow-cheatsheet)
    ("o -" . dired-jump)
-   ("o p" . project-dired)
    ("o f" . find-file)
    ("o r" . recentf-open-files)
    ("p p" . project-switch-project)

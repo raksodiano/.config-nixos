@@ -193,7 +193,10 @@
 
   ;; Use Consult UI for xref results.
   (setq xref-show-xrefs-function #'consult-xref
-        xref-show-definitions-function #'consult-xref))
+        xref-show-definitions-function #'consult-xref)
+
+  (when (executable-find "rg")
+    (setq xref-search-program 'ripgrep)))
 
 (use-package consult-dir
   :ensure t

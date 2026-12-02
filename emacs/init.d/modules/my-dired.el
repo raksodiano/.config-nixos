@@ -13,6 +13,8 @@
     (setq dired-auto-revert-buffer t)
     ;; Move deletions to trash when available.
     (setq delete-by-moving-to-trash t)
+    (setq dired-create-destination-dirs 'ask
+          dired-vc-rename-file t)
     (add-hook 'dired-mode-hook #'dired-hide-details-mode)
     (define-key dired-mode-map (kbd "N") #'dired-create-empty-file)
     (define-key dired-mode-map (kbd "R") #'dired-do-rename)
