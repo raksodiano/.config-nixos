@@ -57,8 +57,6 @@
       # Quiet boot; the LUKS prompt is drawn by plymouth.
       kernelParams = ["quiet"];
 
-      # systemd in initrd is required for the TPM2 unlock token.
-      initrd.systemd.enable = true;
       initrd.systemd.tpm2.enable = true;
 
       # The T480 has a 2280 NVMe drive.

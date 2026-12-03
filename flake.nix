@@ -2,7 +2,7 @@
   description = "Personal NixOS 26.05 configuration for labyrinth (ThinkPad T480)";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # Brave from nixos-unstable, independent of the pinned branch.
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
