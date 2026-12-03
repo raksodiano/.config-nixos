@@ -60,6 +60,7 @@
       rmpc
       mpd-mpris
       playerctl
+      cliamp # terminal music player inspired by Winamp
       calibre # ebook library and conversion
     ];
   };

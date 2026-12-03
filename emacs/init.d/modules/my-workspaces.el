@@ -30,7 +30,13 @@
         persp-set-last-persp-for-new-frames t
         persp-switch-to-added-buffer nil
         persp-kill-foreign-buffer-behaviour 'kill
-        persp-remove-buffers-from-nil-persp-behaviour nil)
+        persp-remove-buffers-from-nil-persp-behaviour nil
+        ;; Auto-clean auto-created workspaces; new frames get their own
+        ;; workspace so each frame maps to a perspective.
+        persp-autokill-persp-when-removed-last-buffer 'kill-auto
+        persp-init-new-frame-behaviour-override 'auto-temp
+        persp-emacsclient-init-frame-behaviour-override -1
+        persp-interactive-init-frame-behaviour-override -1)
   (customize-set-variable 'persp-keymap-prefix (kbd "C-c C-w"))
 
   (defun list-workspace-names ()
@@ -147,8 +153,19 @@
 
   ;;; Switching and lifecycle
 
+  (defun my/workspace-frame-for (name)
+    "Return a live frame showing workspace NAME, or nil."
+    (let ((persp (find-workspace name t)))
+      (when (perspective-p persp)
+        (cl-find-if (lambda (f)
+                      (and (frame-live-p f)
+                           (not (eq f (selected-frame)))))
+                    (persp-frames-with-persp persp)))))
+
   (defun switch-workspace (name &optional auto-create-p)
-    "Switch to workspace named NAME."
+    "Switch to workspace named NAME.
+If another frame already shows NAME, select that frame. Otherwise switch
+the current frame to NAME."
     (unless (workspace-exists-p name)
       (if auto-create-p
           (new name)
@@ -158,24 +175,45 @@
         (when (and (not (equal old-name persp-nil-name))
                    (workspace-exists-p old-name))
           (setq last-workspace old-name))
-        (persp-frame-switch name)))
-    (equal (current-workspace-name) name))
+        (let ((frame (my/workspace-frame-for name)))
+          (if frame
+              (progn
+                (select-frame-set-input-focus frame)
+                (persp-frame-switch name frame))
+            (persp-frame-switch name))))
+      (equal (current-workspace-name) name)))
 
   (defun new (&optional name clone-p)
-    "Create and switch to a new workspace named NAME."
+    "Create and switch to a new workspace named NAME.
+When a frame is already showing a workspace, open the new workspace in
+its own frame so each workspace has a dedicated frame."
     (interactive (list nil current-prefix-arg))
     (unless name (setq name (format "#%s" (next-workspace-id))))
     (when (workspace-exists-p name)
       (user-error "A workspace named '%s' already exists" name))
-    (if clone-p
-        (progn (persp-copy name 'no-switch)
-               (switch-workspace name))
-      (let ((persp (persp-add-new name)))
-        (switch-workspace name)
-        (delete-other-windows)
-        (let ((scratch (get-buffer-create "*scratch*")))
-          (switch-to-buffer scratch)
-          (persp-add-buffer scratch persp))))
+    (let* ((current (current-workspace-name))
+           (use-new-frame (and (not (equal current persp-nil-name))
+                               (workspace-exists-p current)
+                               (cl-some (lambda (f)
+                                          (frame-live-p f))
+                                        (persp-frame-list-without-daemon))))
+           (target-frame (if use-new-frame (make-frame) (selected-frame))))
+      (with-selected-frame target-frame
+        (if clone-p
+            (progn
+              (persp-copy name 'no-switch)
+              (persp-frame-switch name))
+          (let ((persp (persp-add-new name)))
+            (persp-frame-switch name)
+            (delete-other-windows)
+            (let ((scratch (get-buffer-create "*scratch*")))
+              (switch-to-buffer scratch)
+              (persp-add-buffer scratch persp))))
+        (when (and (not (equal current persp-nil-name))
+                   (workspace-exists-p current))
+          (setq last-workspace current)))
+      (when use-new-frame
+        (select-frame-set-input-focus target-frame)))
     (display)
     name)
 
@@ -183,6 +221,52 @@
     "Create and switch to a new workspace called NAME."
     (interactive "sWorkspace name: ")
     (new name))
+
+  (defun open-in-frame (&optional name)
+    "Open workspace NAME in its own frame.
+If NAME is omitted, prompt for an existing workspace. This ensures a
+one-frame-per-workspace workflow."
+    (interactive
+     (list (completing-read "Open workspace in frame: "
+                            (list-workspace-names))))
+    (let ((name (or name (current-workspace-name))))
+      (unless (workspace-exists-p name)
+        (user-error "%s is not an available workspace" name))
+      (let ((frame (my/workspace-frame-for name)))
+        (if frame
+            (progn
+              (select-frame-set-input-focus frame)
+              (persp-frame-switch name frame))
+          (let ((new-frame (make-frame)))
+            (select-frame-set-input-focus new-frame)
+            (persp-frame-switch name new-frame))))
+      (display)
+      name))
+
+  (defun open-all-in-frames ()
+    "Open a dedicated frame for every workspace that lacks one."
+    (interactive)
+    (dolist (name (list-workspace-names))
+      (unless (cl-some (lambda (f)
+                         (and (frame-live-p f)
+                              (equal (persp-name (persp-of-frame f)) name)))
+                       (persp-frame-list-without-daemon))
+        (let ((frame (make-frame)))
+          (with-selected-frame frame
+            (persp-frame-switch name frame)))))
+    (display)
+    (workspace-message "Opened frames for all workspaces" 'success))
+
+  (defun open-project-in-frame ()
+    "Open a project in its own workspace/frame."
+    (interactive)
+    (let* ((dir (project-prompt-project-dir))
+           (name (file-name-nondirectory (directory-file-name dir))))
+      (unless (workspace-exists-p name)
+        (new name))
+      (switch-workspace name)
+      (let ((default-directory dir))
+        (project-switch-project dir))))
 
   (defun rename (name new-name)
     "Rename workspace NAME to NEW-NAME."
@@ -207,7 +291,9 @@
       old))
 
   (defun kill (workspace &optional inhibit-kill-p)
-    "Kill WORKSPACE."
+    "Kill WORKSPACE.
+If the workspace had a dedicated frame, delete that frame unless it is
+the last live frame."
     (interactive
      (list (if current-prefix-arg
                (completing-read "Kill workspace: " (list-workspace-names))
@@ -217,6 +303,11 @@
            (current (current-workspace-name))
            (names (list-workspace-names))
            (was-current (equal name current))
+           (persp (find-workspace name t))
+           (frames (if (perspective-p persp)
+                       (cl-remove-if-not #'frame-live-p
+                                         (persp-frames-with-persp persp))
+                     nil))
            (dest (or (and (not (equal last-workspace name))
                           (workspace-exists-p last-workspace)
                           last-workspace)
@@ -233,6 +324,10 @@
         (setq last-workspace dest))
       (when was-current
         (switch-workspace dest t))
+      (dolist (f frames)
+        (when (and (frame-live-p f)
+                   (> (length (frame-list)) 1))
+          (delete-frame f)))
       (workspace-message (format "Deleted '%s' workspace" name)
                          'success)))
 
@@ -473,6 +568,9 @@
    ("TAB `"   . other)
    ("TAB n"   . new)
    ("TAB N"   . new-named)
+   ("TAB f"   . open-in-frame)
+   ("TAB F"   . open-all-in-frames)
+   ("TAB p"   . open-project-in-frame)
    ("TAB l"   . open)
    ("TAB s"   . save)
    ("TAB x"   . kill-session)
