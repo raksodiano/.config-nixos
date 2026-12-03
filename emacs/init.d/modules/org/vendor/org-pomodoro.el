@@ -1,4 +1,4 @@
-;;; org-my-pomodoro.el --- Pomodoro implementation for org-mode.
+;;; org-my-pomodoro.el --- Pomodoro implementation for org-mode. -*- lexical-binding: t; -*-
 
 ;; Author: Arthur Leonard Andersen <leoc.git@gmail.com>, Marcin Koziej <marcin at lolownia dot org>
 ;; URL: https://github.com/lolownia/org-pomodoro
