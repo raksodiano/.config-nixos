@@ -58,9 +58,6 @@
       kernelParams = ["quiet"];
 
       initrd.systemd.tpm2.enable = true;
-
-      # The T480 has a 2280 NVMe drive.
-      kernelModules = ["kvm-intel"];
     };
 
     networking = {
@@ -118,7 +115,6 @@
       };
 
       fstrim.enable = true;
-      udisks2.enable = true;
 
       printing = {
         enable = true;

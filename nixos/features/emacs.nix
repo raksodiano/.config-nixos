@@ -75,8 +75,6 @@ in {
     user = config.preferences.user.name;
     emacs = mkEmacs pkgs.stdenv.hostPlatform.system;
   in {
-    nixpkgs.overlays = [inputs.emacs-overlay.overlays.default];
-
     # Emacs 30.2 (cached) + every app the config calls.
     environment.systemPackages = [
       emacs
@@ -86,7 +84,6 @@ in {
       pkgs.emacs-lsp-booster
       pkgs.tree-sitter
       pkgs.unzip
-      pkgs.mpv
       pkgs.yt-dlp
       pkgs.hunspell
       pkgs.hunspellDicts.en_US
@@ -117,8 +114,6 @@ in {
       pkgs.marksman
       pkgs.yaml-language-server
       pkgs.vscode-langservers-extracted
-      pkgs.nil
-      pkgs.nixd
       pkgs.direnv
 
       # DAP adapters for dape.

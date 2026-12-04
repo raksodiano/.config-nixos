@@ -43,7 +43,6 @@
       pkgs.pcmanfm
       pkgs.capitaine-cursors
       pkgs.bibata-cursors
-      pkgs.pavucontrol
       pkgs.brightnessctl
       pkgs.imv
       pkgs.playerctl
@@ -123,6 +122,5 @@
 
     security.polkit.enable = true;
     services.gvfs.enable = true;
-    services.udisks2.enable = true;
   };
 }

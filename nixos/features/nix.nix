@@ -87,10 +87,12 @@
     nixpkgs.config.allowUnfree = true;
 
     # Work around deno/rusty-v8 build failure on the current nixpkgs pin.
+    # emacs-overlay supplies Emacs builds and a daily MELPA/ELPA snapshot.
     nixpkgs.overlays = [
       (_final: prev: {
         yt-dlp = prev.yt-dlp.override {jsRuntime = prev.nodejs;};
       })
+      inputs.emacs-overlay.overlays.default
     ];
 
     environment.systemPackages = with pkgs; [
