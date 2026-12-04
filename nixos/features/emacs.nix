@@ -53,7 +53,6 @@
     pkgs.emacsWithPackagesFromUsePackage {
       config = emacsConfig;
       alwaysEnsure = true;
-      # 30.2 stable by default; switch to pkgs.emacs-unstable-pgtk for 31.1.90.
       package = pkgs.emacs-pgtk;
       extraEmacsPackages = epkgs: [
         epkgs.vterm
