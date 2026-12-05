@@ -1,7 +1,6 @@
 {self, ...}: {
   flake.nixosModules.desktop = {
     pkgs,
-    config,
     ...
   }: let
     selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
@@ -12,26 +11,6 @@
       self.nixosModules.browser
       self.nixosModules.tmux
     ];
-
-    programs.niri = {
-      enable = true;
-      package = selfpkgs.niri;
-      useNautilus = false;
-    };
-
-    # Niri needs a display manager (or a manual `niri-session`). tuigreet is
-    # a small TUI greeter that also supports the PAM fingerprint module.
-    services.greetd = {
-      enable = true;
-      # tuigreet is a text greeter; keep boot messages off the VT.
-      useTextGreeter = true;
-      settings.default_session = {
-        # Use the upstream session helper from the wrapper, so systemd user
-        # units and the login environment are set up correctly.
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --asterisks --greeting \"labyrinth\" --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd ${selfpkgs.niri}/bin/niri-session";
-        user = "greeter";
-      };
-    };
 
     environment.systemPackages = [
       selfpkgs.alacritty
@@ -105,10 +84,15 @@
       LC_TIME = "en_GB.UTF-8";
     };
 
-    # EurKey for Wayland and for the virtual console.
+    # EurKEY layout for desktop and console.
+    # extraLayouts registers "eu" in XKB rules and sets XKB_CONFIG_ROOT.
     services.xserver.xkb = {
       layout = "eu";
       variant = "";
+      extraLayouts.eu = {
+        description = "EurKEY (US)";
+        languages = ["eng"];
+      };
     };
     console.useXkbConfig = true;
 

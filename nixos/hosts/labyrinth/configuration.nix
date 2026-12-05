@@ -21,6 +21,7 @@
       self.nixosModules.base
       self.nixosModules.general
       self.nixosModules.desktop
+      self.nixosModules.gnome
       self.nixosModules.vscodium
       self.nixosModules.emacs
 

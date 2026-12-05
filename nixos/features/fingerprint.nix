@@ -1,12 +1,15 @@
 {
-  flake.nixosModules.fingerprint = {pkgs, ...}: {
+  flake.nixosModules.fingerprint = {
+    pkgs,
+    lib,
+    ...
+  }: {
     services.fprintd.enable = true;
 
-    # pam_fprintd is added by default to every service when fprintd is
-    # enabled, but being explicit documents the intent.
-    security.pam.services.sudo.fprintAuth = true;
-    security.pam.services.login.fprintAuth = true;
-    security.pam.services.greetd.fprintAuth = true;
+    # Enable fingerprint auth, but let GDM override login when needed.
+    security.pam.services.sudo.fprintAuth = lib.mkDefault true;
+    security.pam.services.login.fprintAuth = lib.mkDefault true;
+    security.pam.services.greetd.fprintAuth = lib.mkDefault true;
 
     environment.systemPackages = [pkgs.fprintd];
   };
