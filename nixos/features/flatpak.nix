@@ -1,9 +1,5 @@
 {
-  flake.nixosModules.flatpak = {pkgs, ...}: {
+  flake.nixosModules.flatpak = {
     services.flatpak.enable = true;
-
-    environment.systemPackages = [
-      pkgs.flatpak
-    ];
   };
 }

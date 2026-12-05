@@ -13,7 +13,6 @@
     users.groups.docker = {};
 
     environment.systemPackages = with pkgs; [
-      podman
       podman-compose
       podlet
       lazydocker

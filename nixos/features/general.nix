@@ -45,7 +45,6 @@
     security.sudo.wheelNeedsPassword = true;
 
     environment.systemPackages = with pkgs; [
-      git
       gnumake
       volta
       lazysql

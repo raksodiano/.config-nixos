@@ -151,9 +151,5 @@
       gnomeExtensions.vitals
     ];
 
-    xdg.portal.extraPortals = [pkgs.xdg-desktop-portal-gtk];
-
-    security.polkit.enable = true;
-    services.gvfs.enable = true;
   };
 }

@@ -24,11 +24,8 @@
       dxvk
       openra
       openarena
-      godot
-      # Cores elegidos explícitamente: el Online Updater de RetroArch
-      # está deshabilitado en nixpkgs (--disable-update_cores), así que
-      # los cores se fijan aquí. PSX/PS2 necesitan BIOS propia en
-      # ~/.config/retroarch/system/ (no se distribuye).
+      # RetroArch cores are pinned here because the online updater is disabled.
+      # PSX/PS2 cores need BIOS files in ~/.config/retroarch/system/.
       (retroarch.withCores (
         cores:
           with cores; [

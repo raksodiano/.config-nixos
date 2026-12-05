@@ -8,7 +8,7 @@
       defaultSopsFile = ../../secrets/secrets.yaml;
       age.keyFile = "/home/${config.preferences.user.name}/.config/sops/age/keys.txt";
 
-      # Ejemplo:
+      # Example:
       # sops.secrets."example/api-key" = {
       #   owner = config.preferences.user.name;
       # };

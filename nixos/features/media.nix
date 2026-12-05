@@ -54,7 +54,6 @@
 
     environment.systemPackages = with pkgs; [
       mpv
-      mpd
       mpc
       rmpc
       mpd-mpris

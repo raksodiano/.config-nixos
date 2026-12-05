@@ -102,7 +102,6 @@
     };
 
     environment.systemPackages = with pkgs; [
-      firefox
       librewolfVerticalTabs
       mullvadBrowser
       (inputs.nixpkgs-unstable.legacyPackages.${stdenv.hostPlatform.system}.brave)

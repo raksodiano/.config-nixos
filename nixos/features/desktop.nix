@@ -24,7 +24,6 @@
       pkgs.bibata-cursors
       pkgs.brightnessctl
       pkgs.imv
-      pkgs.playerctl
       pkgs.gpu-screen-recorder
       pkgs.grim
       pkgs.slurp
