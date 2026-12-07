@@ -13,7 +13,7 @@
       inherit user;
       group = "users";
       dataDir = "/home/${user}/.local/share/mpd";
-      startWhenNeeded = true;
+      startWhenNeeded = false;
 
       settings = {
         music_directory = "/home/${user}/Music";
@@ -42,7 +42,6 @@
 
     systemd.user.services.mpd-mpris = {
       description = "MPRIS bridge for MPD";
-      wantedBy = ["default.target"];
       serviceConfig = {
         ExecStart = "${pkgs.mpd-mpris}/bin/mpd-mpris";
         Restart = "on-failure";
