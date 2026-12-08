@@ -6,7 +6,6 @@
 | =environment.nix= | zsh bundle | Primary login shell with runtimeInputs     |
 | =lf.nix=          | lf         | previewer, colors, keymaps                 |
 | =git.nix=         | git        | author/committer identity                  |
-| =niri.nix=        | niri       | compositor config and keybinds             |
 | =alacritty.nix=   | alacritty  | terminal config                            |
 | =screenshot.nix=  | screenshot | region/fullscreen capture                  |
 
@@ -32,12 +31,8 @@ All wrappers use flake-parts + wrappers. Config files live next to each module.
 * git.nix
 - Sets author/committer name and email.
 
-* niri.nix
-- Wrapper-modules based config.
-- Keybinds, layout, workspaces, startup.
-
 * alacritty.nix
 - Terminal settings and theme.
 
 * screenshot.nix
-- Wraps screenshot helper used by Niri bindings.
+- Wraps screenshot helper.

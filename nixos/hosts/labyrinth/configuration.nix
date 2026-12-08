@@ -20,7 +20,7 @@
 
       self.nixosModules.base
       self.nixosModules.general
-      self.nixosModules.desktop
+      self.nixosModules.kde
       self.nixosModules.vscodium
       self.nixosModules.emacs
 
@@ -137,7 +137,7 @@
       download-buffer-size = 268435456; # 256 MiB
     };
 
-    # Noctalia uses power-profiles-daemon; keep TLP off explicitly.
+    # KDE and power-profiles-daemon integrate well; keep TLP off explicitly.
     services.tlp.enable = false;
 
     zramSwap = {

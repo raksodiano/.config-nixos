@@ -9,7 +9,7 @@ Modular vanilla Emacs config, derived from the [[https://github.com/raksodiano/.
 a symlink: =~/.config/emacs= is a hjem link to this directory, so edits need no
 system rebuild.
 
-Emacs runs as a =systemd --user= daemon (=emacs.service=). Niri's =Mod+E= opens
+Emacs runs as a =systemd --user= daemon (=emacs.service=). Open it with
 =emacsclient -c -a ''=.
 
 * Layout

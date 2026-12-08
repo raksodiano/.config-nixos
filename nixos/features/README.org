@@ -10,11 +10,8 @@ Reusable NixOS modules. Each file defines =flake.nixosModules.<name>=.
 | system  | power, security, tailscale | Power, firewall, VPN, networking |
 
 * Desktop notes
-- =Mod+Return= opens alacritty; =Mod+E= opens emacsclient.
-- Noctalia manages wallpapers from =~/Pictures/Wallpapers=.
-- Noctalia GUI changes are not persisted; edit =wrappedPrograms/noctalia/noctalia.nix=.
+- KDE Plasma 6 provides the desktop session (Wayland) via SDDM.
 - tmux plugins are declared in =tmux.nix=; TPM pinned in =home.nix=.
-- Session locks after 15 minutes (=swayidle=).
 - Screenshots stored in =~/Pictures/Screenshots=.
 - Firewall enabled; randomized MAC; DNSSEC + opportunistic DoT.
 

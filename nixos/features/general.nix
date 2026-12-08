@@ -36,10 +36,8 @@
     # Keys are loaded on first use via AddKeysToAgent in ~/.ssh/config.
     programs.ssh.startAgent = true;
 
-    # programs.niri enables gnome-keyring by default, and gcr-ssh-agent
-    # (its SSH agent component) conflicts with programs.ssh.startAgent.
-    # Keep gnome-keyring for Secret Service / prompters, but use the
-    # plain ssh-agent as the single SSH agent.
+    # Keep gcr-ssh-agent off and use the plain ssh-agent as the single
+    # SSH agent (avoids conflicts when a desktop environment enables it).
     services.gnome.gcr-ssh-agent.enable = false;
 
     users.mutableUsers = true;

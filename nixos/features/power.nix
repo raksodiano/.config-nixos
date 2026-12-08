@@ -1,6 +1,6 @@
 {
   flake.nixosModules.power = {pkgs, ...}: {
-    # Noctalia's PowerProfile widget talks to power-profiles-daemon.
+    # Desktop power profiles (KDE PowerDevil / other widgets) use power-profiles-daemon.
     # TLP is intentionally not enabled: it conflicts with PPD.
     services.power-profiles-daemon.enable = true;
 
