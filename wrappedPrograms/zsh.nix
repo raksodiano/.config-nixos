@@ -34,9 +34,12 @@
         source ${pkgs.fzf}/share/fzf/completion.zsh
         source ${pkgs.fzf}/share/fzf/key-bindings.zsh
 
-        function lf {
-            cd "$(command lf -print-last-dir "$@")"
-        }
+        alias ll='eza -lh --icons --group-directories-first'
+        alias la='eza -lah --icons --group-directories-first'
+        alias lt='eza --tree --level=2 --icons'
+        alias ff='fastfetch'
+        alias vim='emacs -nw'
+        alias vi='emacs -nw'
 
         export EDITOR=emacs
         export VISUAL=emacs
