@@ -3,7 +3,7 @@
   self,
   ...
 }: {
-  flake.nixosConfigurations.labyrinth = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.labyrinth = inputs.nixpkgs-stable.lib.nixosSystem {
     modules = [
       self.nixosModules.hostLabyrinth
     ];
