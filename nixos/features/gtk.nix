@@ -1,7 +1,6 @@
 {
   flake.nixosModules.gtk = {
     pkgs,
-    lib,
     ...
   }: let
     cursor-theme-name = "capitaine-cursors";
@@ -28,26 +27,6 @@
       GTK_THEME = "Adwaita";
       XCURSOR_THEME = cursor-theme-name;
       XCURSOR_SIZE = toString cursor-theme-size;
-    };
-
-    programs.dconf = {
-      enable = lib.mkDefault true;
-      profiles = {
-        user = {
-          databases = [
-            {
-              lockAll = false;
-              settings = {
-                "org/gnome/desktop/interface" = {
-                  color-scheme = "prefer-dark";
-                  cursor-theme = cursor-theme-name;
-                  cursor-size = lib.gvariant.mkInt32 cursor-theme-size;
-                };
-              };
-            }
-          ];
-        };
-      };
     };
 
     environment.systemPackages = [

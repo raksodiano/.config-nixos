@@ -76,9 +76,17 @@
           "org/gnome/desktop/interface" = {
             enable-animations = false;
             text-scaling-factor = 1.0;
-            show-battery-percentage = true;
+            show-battery-percentage = lib.gvariant.mkBoolean true;
+            color-scheme = "prefer-dark";
+            gtk-theme = "Adwaita";
+            icon-theme = "Adwaita";
+            cursor-theme = "capitaine-cursors";
+            cursor-size = lib.gvariant.mkInt32 24;
           };
           "org/gnome/desktop/peripherals/mouse" = {
+            natural-scroll = false;
+          };
+          "org/gnome/desktop/peripherals/touchpad" = {
             natural-scroll = false;
           };
           "org/gnome/desktop/input-sources" = {
@@ -119,6 +127,7 @@
       gnomeExtensions.appindicator
       gnomeExtensions.quick-dns
       gnomeExtensions.vitals
+      pkgs.adwaita-icon-theme
     ];
 
   };
