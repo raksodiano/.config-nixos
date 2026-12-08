@@ -13,32 +13,21 @@
       self.nixosModules.tmux
     ];
 
-    programs.niri = {
+    services.xserver = {
       enable = true;
-      package = selfpkgs.niri;
-      useNautilus = false;
+      xkb = {
+        layout = "eu";
+        variant = "";
+      };
+      desktopManager.xfce.enable = true;
     };
 
-    # Niri needs a display manager (or a manual `niri-session`). tuigreet is
-    # a small TUI greeter that also supports the PAM fingerprint module.
-    services.greetd = {
-      enable = true;
-      # tuigreet is a text greeter; keep boot messages off the VT.
-      useTextGreeter = true;
-      settings.default_session = {
-        # Use the upstream session helper from the wrapper, so systemd user
-        # units and the login environment are set up correctly.
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --asterisks --greeting \"labyrinth\" --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd ${selfpkgs.niri}/bin/niri-session";
-        user = "greeter";
-      };
-    };
+    services.displayManager.lightdm.enable = true;
 
     environment.systemPackages = [
       selfpkgs.alacritty
-      selfpkgs.noctalia-shell
       selfpkgs.lf
       selfpkgs.git
-      selfpkgs.screenshot
 
       pkgs.pcmanfm
       pkgs.capitaine-cursors
@@ -46,25 +35,13 @@
       pkgs.brightnessctl
       pkgs.imv
       pkgs.playerctl
-      pkgs.gpu-screen-recorder
-      pkgs.grim
-      pkgs.slurp
-      pkgs.wl-clipboard
-      pkgs.wl-clip-persist
-      pkgs.swappy
-      pkgs.satty
-      pkgs.fuzzel
+      pkgs.pavucontrol
       pkgs.libnotify
-      pkgs.swaybg
-      pkgs.xwayland-satellite
+      pkgs.xdg-utils
+      pkgs.glib.bin
       pkgs.usbutils
       pkgs.pciutils
       pkgs.lm_sensors
-      pkgs.swayidle
-      pkgs.xdg-utils
-      pkgs.glib.bin
-      pkgs.wdisplays
-      pkgs.wl-mirror
       pkgs.sioyek
     ];
 
@@ -105,18 +82,8 @@
       LC_TIME = "en_GB.UTF-8";
     };
 
-    # EurKey for Wayland and for the virtual console.
-    services.xserver.xkb = {
-      layout = "eu";
-      variant = "";
-    };
+    # EurKey for the virtual console (X11 uses services.xserver.xkb above).
     console.useXkbConfig = true;
-
-    environment.sessionVariables = {
-      NIXOS_OZONE_WL = "1";
-      MOZ_ENABLE_WAYLAND = "1";
-      ELECTRON_OZONE_PLATFORM_HINT = "auto";
-    };
 
     xdg.portal.extraPortals = [pkgs.xdg-desktop-portal-gtk];
 

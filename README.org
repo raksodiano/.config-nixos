@@ -25,8 +25,8 @@ nixos/features/            reusable NixOS modules
 nixos/hosts/labyrinth/     active host, hardware scan, and an inactive
                            btrfs/impermanence disko example
 
-wrappedPrograms/           wrapper-modules definitions (niri, noctalia, alacritty,
-                           zsh, git, lf, wlr-which-key, environment)
+wrappedPrograms/           wrapper-modules definitions (alacritty, zsh, git, lf,
+                           noctalia, wlr-which-key, screenshot, environment)
 #+end_example
 
 * Conventions
