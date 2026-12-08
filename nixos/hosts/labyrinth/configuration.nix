@@ -109,10 +109,10 @@
     services = {
       libinput.enable = true;
 
-      # ThinkPad trackpad/trackpoint.
+      # Traditional touchpad and trackpoint settings.
       libinput.touchpad = {
-        tapping = true;
-        naturalScrolling = true;
+        tapping = false;
+        naturalScrolling = false;
       };
 
       fstrim.enable = true;
