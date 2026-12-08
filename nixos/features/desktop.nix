@@ -1,7 +1,6 @@
 {self, ...}: {
   flake.nixosModules.desktop = {
     pkgs,
-    config,
     ...
   }: let
     selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
@@ -13,32 +12,33 @@
       self.nixosModules.tmux
     ];
 
-    services.xserver = {
-      enable = true;
-      xkb = {
-        layout = "eu";
-        variant = "";
-      };
-      desktopManager.xfce.enable = true;
-      displayManager.lightdm.enable = true;
-    };
-
     environment.systemPackages = [
       selfpkgs.alacritty
       selfpkgs.git
+      selfpkgs.screenshot
 
       pkgs.capitaine-cursors
       pkgs.bibata-cursors
       pkgs.brightnessctl
       pkgs.imv
-      pkgs.playerctl
-      pkgs.pavucontrol
+      pkgs.gpu-screen-recorder
+      pkgs.grim
+      pkgs.slurp
+      pkgs.wl-clipboard
+      pkgs.wl-clip-persist
+      pkgs.swappy
+      pkgs.satty
+      pkgs.fuzzel
       pkgs.libnotify
-      pkgs.xdg-utils
-      pkgs.glib.bin
+      pkgs.swaybg
+      pkgs.xwayland-satellite
       pkgs.usbutils
       pkgs.pciutils
       pkgs.lm_sensors
+      pkgs.swayidle
+      pkgs.xdg-utils
+      pkgs.glib.bin
+      pkgs.wl-mirror
       pkgs.sioyek
     ];
 
@@ -79,8 +79,23 @@
       LC_TIME = "en_GB.UTF-8";
     };
 
-    # EurKey for the virtual console (X11 uses services.xserver.xkb above).
+    # EurKEY layout for desktop and console.
+    # extraLayouts registers "eu" in XKB rules and sets XKB_CONFIG_ROOT.
+    services.xserver.xkb = {
+      layout = "eu";
+      variant = "";
+      extraLayouts.eu = {
+        description = "EurKEY (US)";
+        languages = ["eng"];
+      };
+    };
     console.useXkbConfig = true;
+
+    environment.sessionVariables = {
+      NIXOS_OZONE_WL = "1";
+      MOZ_ENABLE_WAYLAND = "1";
+      ELECTRON_OZONE_PLATFORM_HINT = "auto";
+    };
 
     xdg.portal.extraPortals = [pkgs.xdg-desktop-portal-gtk];
 

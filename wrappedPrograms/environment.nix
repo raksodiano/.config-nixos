@@ -63,7 +63,6 @@
         # git / media
         pkgs.lazygit
         pkgs.mpc
-        pkgs.rmpc
 
         # ai coding agents (wrapped to read credentials from ~/.secrets at runtime)
         self'.packages.crush

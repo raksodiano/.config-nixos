@@ -9,7 +9,7 @@
     spkgs = inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   in {
     # MPD runs as the main user so it can read ~/Music without exposing the
-    # home directory to a system user. rmpc is the TUI client.
+    # home directory to a system user.
     # MPD disabled by default (not started/activated automatically).
     # Enable manually (services.mpd.enable = true) when you want the music daemon.
     services.mpd = {
@@ -59,7 +59,6 @@
     environment.systemPackages = [
       pkgs.mpv
       pkgs.mpc
-      pkgs.rmpc
       pkgs.mpd-mpris
       pkgs.playerctl
       pkgs.cliamp # terminal music player inspired by Winamp
