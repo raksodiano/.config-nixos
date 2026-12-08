@@ -18,43 +18,7 @@
       '';
     };
 
-    # Register the missing IBus engine for the EurKEY layout.
-    nixpkgs.overlays = [
-      (final: prev: {
-        ibus = prev.ibus.overrideAttrs (old: {
-          postInstall =
-            (old.postInstall or "")
-            + ''
-              install -Dm644 ${prev.writeText "ibus-eurkey.xml" ''
-                <?xml version="1.0" encoding="utf-8"?>
-                <component>
-                    <name>org.freedesktop.IBus.EurKEY</name>
-                    <description>EurKEY (US)</description>
-                    <exec>${prev.ibus}/libexec/ibus-engine-simple</exec>
-                    <version>1.0</version>
-                    <author>NixOS</author>
-                    <license>GPL</license>
-                    <homepage>https://eurkey.steffen.bruentjen.eu</homepage>
-                    <textdomain>ibus</textdomain>
-                    <engines>
-                        <engine>
-                            <name>xkb:eu::eng</name>
-                            <language>en</language>
-                            <license>GPL</license>
-                            <author>NixOS</author>
-                            <layout>eu</layout>
-                            <longname>EurKEY (US)</longname>
-                            <description>EurKEY (US)</description>
-                            <icon>ibus-keyboard</icon>
-                            <rank>50</rank>
-                        </engine>
-                    </engines>
-                </component>
-              ''} "$out/share/ibus/component/eurkey.xml"
-            '';
-        });
-      })
-    ];
+    # IBus EurKEY overlay removed: it changed GNOME closure and prevented cached binaries.
 
     # Set monitor scale to 100% for GDM and the user session.
     environment.etc."xdg/monitors.xml".text = ''
