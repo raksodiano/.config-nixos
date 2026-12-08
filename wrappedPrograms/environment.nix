@@ -72,7 +72,6 @@
         self'.packages.pi-coding-agent
 
         # wrapped
-        self'.packages.lf
         self'.packages.git
       ];
       env = {

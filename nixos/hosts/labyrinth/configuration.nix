@@ -70,8 +70,7 @@
       firewall.enable = true;
     };
 
-    # Default DNS from the ISP (DHCP). Can be changed manually
-    # (for example from the Noctalia DNS Switcher widget).
+    # Default DNS from the ISP (DHCP).
     services.resolved = {
       enable = true;
       settings.Resolve = {

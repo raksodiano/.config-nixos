@@ -25,10 +25,8 @@
 
     environment.systemPackages = [
       selfpkgs.alacritty
-      selfpkgs.lf
       selfpkgs.git
 
-      pkgs.pcmanfm
       pkgs.capitaine-cursors
       pkgs.bibata-cursors
       pkgs.brightnessctl

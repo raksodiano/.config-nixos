@@ -45,6 +45,8 @@
 
     security.sudo.wheelNeedsPassword = true;
 
+    documentation.nixos.enable = false;
+
     environment.systemPackages = with pkgs; [
       git
       gnumake
