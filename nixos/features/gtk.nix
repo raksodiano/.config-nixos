@@ -30,6 +30,10 @@
       etc = {
         "xdg/gtk-3.0/settings.ini".text = gtksettings;
         "xdg/gtk-4.0/settings.ini".text = gtksettings;
+        "xdg/icons/default/index.theme".text = ''
+          [Icon Theme]
+          Inherits=${cursor-theme-name}
+        '';
       };
     };
 
