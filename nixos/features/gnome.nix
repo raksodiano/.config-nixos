@@ -3,8 +3,32 @@
     pkgs,
     lib,
     config,
+    inputs,
     ...
   }: {
+    # Use GNOME packages from nixos-25.11 (stable).
+    nixpkgs.overlays = lib.mkAfter [
+      (final: prev: let
+        spkgs = inputs.nixpkgs-stable.legacyPackages.${prev.stdenv.hostPlatform.system};
+      in {
+        inherit
+          (spkgs)
+          gnome-shell
+          gnome-control-center
+          gnome-session
+          gnome-settings-daemon
+          gnome-keyring
+          gnome-terminal
+          gnome-text-editor
+          mutter
+          gdm
+          nautilus
+          evince
+          file-roller
+          seahorse
+          ;
+      })
+    ];
     imports = [
       self.nixosModules.gtk
       self.nixosModules.pipewire
@@ -19,7 +43,7 @@
     };
 
     # Register the missing IBus engine for the EurKEY layout.
-    nixpkgs.overlays = [
+    nixpkgs.overlays = lib.mkAfter [
       (final: prev: {
         ibus = prev.ibus.overrideAttrs (old: {
           postInstall =
