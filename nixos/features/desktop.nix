@@ -20,9 +20,8 @@
         variant = "";
       };
       desktopManager.xfce.enable = true;
+      displayManager.lightdm.enable = true;
     };
-
-    services.displayManager.lightdm.enable = true;
 
     environment.systemPackages = [
       selfpkgs.alacritty
