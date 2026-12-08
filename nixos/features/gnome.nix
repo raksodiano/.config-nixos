@@ -78,6 +78,9 @@
             text-scaling-factor = 1.0;
             show-battery-percentage = true;
           };
+          "org/gnome/desktop/peripherals/mouse" = {
+            natural-scroll = false;
+          };
           "org/gnome/desktop/input-sources" = {
             sources = with lib.gvariant; [
               (mkTuple ["xkb" "eu"])
@@ -87,9 +90,12 @@
             ];
             current = lib.gvariant.mkUint32 0;
           };
+          "org/gnome/nautilus/preferences" = {
+            default-sort-order = "type";
+          };
           "org/gnome/shell" = {
             enabled-extensions = [
-              "appindicatorsupport@gnome-shell-extensions.gcampax.github.com"
+              "appindicatorsupport@rgcjonas.gmail.com"
               "quick-dns@nolune"
               "Vitals@CoreCoding.com"
             ];
