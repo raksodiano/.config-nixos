@@ -9,7 +9,6 @@
     environment.systemPackages = [
       spkgs.telegram-desktop
       pkgs.slack
-      pkgs.thunderbird # mail/calendar
     ];
   };
 }
