@@ -15,10 +15,15 @@
     icon-theme-package = pkgs.gruvbox-plus-icons;
     icon-theme-name = "Gruvbox-Plus-Dark";
 
+    cursor-theme-name = "capitaine-cursors";
+    cursor-theme-size = 24;
+
     gtksettings = ''
       [Settings]
       gtk-icon-theme-name = ${icon-theme-name}
       gtk-theme-name = ${theme-name}
+      gtk-cursor-theme-name = ${cursor-theme-name}
+      gtk-cursor-theme-size = ${toString cursor-theme-size}
     '';
   in {
     environment = {
@@ -30,6 +35,8 @@
 
     environment.variables = {
       GTK_THEME = theme-name;
+      XCURSOR_THEME = cursor-theme-name;
+      XCURSOR_SIZE = toString cursor-theme-size;
     };
 
     programs.dconf = {
@@ -44,6 +51,8 @@
                   gtk-theme = theme-name;
                   icon-theme = icon-theme-name;
                   color-scheme = "prefer-dark";
+                  cursor-theme = cursor-theme-name;
+                  cursor-size = cursor-theme-size;
                 };
               };
             }
