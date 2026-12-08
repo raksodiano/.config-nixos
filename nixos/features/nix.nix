@@ -32,6 +32,17 @@
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       ];
+
+      # Keep enough free space so builds don't push the system into OOM/disk-full.
+      min-free = 1 * 1024 * 1024 * 1024; # 1 GiB
+      max-free = 5 * 1024 * 1024 * 1024; # 5 GiB
+    };
+
+    # Limit nix-daemon resource usage to reduce system-wide collapse during builds.
+    systemd.services.nix-daemon.serviceConfig = {
+      MemoryHigh = "70%";
+      MemoryMax = "85%";
+      MemorySwapMax = "50%";
     };
 
     nix.gc = {

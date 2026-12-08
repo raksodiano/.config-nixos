@@ -67,6 +67,12 @@
         # Allow only local loopback traffic.
         IPAddressDeny = "any";
         IPAddressAllow = ["127.0.0.1" "::1"];
+
+        # Prevent a large model/context from collapsing the system.
+        MemoryHigh = "6G";
+        MemoryMax = "8G";
+        MemorySwapMax = "2G";
+        OOMPolicy = "kill";
       };
     };
 

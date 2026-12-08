@@ -141,10 +141,28 @@
     # Noctalia uses power-profiles-daemon; keep TLP off explicitly.
     services.tlp.enable = false;
 
+    # Disk swap as safety net; zram stays preferred for compressed fast swap.
+    swapDevices = [
+      {
+        device = "/swapfile";
+        size = 16 * 1024; # 16 GiB
+        priority = 10;
+      }
+    ];
+
     zramSwap = {
       enable = true;
       algorithm = "zstd";
       memoryPercent = 25;
+      priority = 100;
+    };
+
+    # Kill memory-hogging processes early to keep the desktop responsive.
+    services.earlyoom = {
+      enable = true;
+      freeMemThreshold = 5;
+      freeSwapThreshold = 10;
+      enableNotifications = true;
     };
 
     system.stateVersion = "26.05";
