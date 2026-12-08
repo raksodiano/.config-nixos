@@ -8,8 +8,10 @@
   in {
     # MPD runs as the main user so it can read ~/Music without exposing the
     # home directory to a system user. rmpc is the TUI client.
+    # MPD disabled by default (not started/activated automatically).
+    # Enable manually (services.mpd.enable = true) when you want the music daemon.
     services.mpd = {
-      enable = true;
+      enable = false;
       inherit user;
       group = "users";
       dataDir = "/home/${user}/.local/share/mpd";
