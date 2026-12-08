@@ -52,7 +52,7 @@
                   icon-theme = icon-theme-name;
                   color-scheme = "prefer-dark";
                   cursor-theme = cursor-theme-name;
-                  cursor-size = cursor-theme-size;
+                  cursor-size = lib.gvariant.mkInt32 cursor-theme-size;
                 };
               };
             }
