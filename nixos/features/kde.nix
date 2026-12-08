@@ -22,11 +22,9 @@
 
     environment.systemPackages = [
       selfpkgs.alacritty
-      selfpkgs.lf
       selfpkgs.git
       selfpkgs.screenshot
 
-      pkgs.pcmanfm
       pkgs.brightnessctl
       pkgs.imv
       pkgs.playerctl

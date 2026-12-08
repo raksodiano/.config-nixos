@@ -41,10 +41,6 @@
         alias vim='emacs -nw'
         alias vi='emacs -nw'
 
-        function lf {
-            cd "$(command lf -print-last-dir "$@")"
-        }
-
         export EDITOR=emacs
         export VISUAL=emacs
 
