@@ -6,8 +6,21 @@
     inputs,
     ...
   }: {
-    # Use GNOME packages from nixos-25.11 (stable).
+    imports = [
+      self.nixosModules.gtk
+      self.nixosModules.pipewire
+    ];
+
+    services.desktopManager.gnome = {
+      enable = true;
+      extraGSettingsOverrides = ''
+        [org.gnome.desktop.input-sources]
+        sources=[('xkb', 'eu')]
+      '';
+    };
+
     nixpkgs.overlays = lib.mkAfter [
+      # Use GNOME packages from nixos-25.11 (stable).
       (final: prev: let
         spkgs = inputs.nixpkgs-stable.legacyPackages.${prev.stdenv.hostPlatform.system};
       in {
@@ -28,22 +41,8 @@
           seahorse
           ;
       })
-    ];
-    imports = [
-      self.nixosModules.gtk
-      self.nixosModules.pipewire
-    ];
 
-    services.desktopManager.gnome = {
-      enable = true;
-      extraGSettingsOverrides = ''
-        [org.gnome.desktop.input-sources]
-        sources=[('xkb', 'eu')]
-      '';
-    };
-
-    # Register the missing IBus engine for the EurKEY layout.
-    nixpkgs.overlays = lib.mkAfter [
+      # Register the missing IBus engine for the EurKEY layout.
       (final: prev: {
         ibus = prev.ibus.overrideAttrs (old: {
           postInstall =
