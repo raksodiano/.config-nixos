@@ -1,7 +1,13 @@
 {
-  flake.nixosModules.messaging = {pkgs, ...}: {
+  flake.nixosModules.messaging = {
+    pkgs,
+    inputs,
+    ...
+  }: let
+    spkgs = inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+  in {
     environment.systemPackages = [
-      pkgs.telegram-desktop
+      spkgs.telegram-desktop
       pkgs.slack
       pkgs.thunderbird # mail/calendar
     ];

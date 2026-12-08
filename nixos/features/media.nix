@@ -2,9 +2,11 @@
   flake.nixosModules.media = {
     pkgs,
     config,
+    inputs,
     ...
   }: let
     user = config.preferences.user.name;
+    spkgs = inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   in {
     # MPD runs as the main user so it can read ~/Music without exposing the
     # home directory to a system user. rmpc is the TUI client.
@@ -54,14 +56,14 @@
       };
     };
 
-    environment.systemPackages = with pkgs; [
-      mpv
-      mpc
-      rmpc
-      mpd-mpris
-      playerctl
-      cliamp # terminal music player inspired by Winamp
-      calibre # ebook library and conversion
+    environment.systemPackages = [
+      pkgs.mpv
+      pkgs.mpc
+      pkgs.rmpc
+      pkgs.mpd-mpris
+      pkgs.playerctl
+      pkgs.cliamp # terminal music player inspired by Winamp
+      spkgs.calibre # ebook library and conversion
     ];
   };
 }

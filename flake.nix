@@ -4,6 +4,9 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
+    # Stable channel for packages where binaries are preferred over local builds.
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.11";
+
     # Brave from nixos-unstable, independent of the pinned branch.
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
