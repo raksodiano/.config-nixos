@@ -17,28 +17,26 @@
 
     environment.systemPackages = with pkgs; [
       steam-run
-      lutris
-      heroic
+      # lutris
+      # heroic
       prismlauncher
       mangohud
       dxvk
       openra
       openarena
-      # RetroArch cores are pinned here because the online updater is disabled.
-      # PSX/PS2 cores need BIOS files in ~/.config/retroarch/system/.
-      (retroarch.withCores (
-        cores:
-          with cores; [
-            fceumm
-            bsnes
-            gambatte
-            mgba
-            swanstation
-            pcsx2
-            dolphin
-            beetle-ngp
-          ]
-      ))
+      # (retroarch.withCores (
+      #   cores:
+      #     with cores; [
+      #       fceumm
+      #       bsnes
+      #       gambatte
+      #       mgba
+      #       swanstation
+      #       pcsx2
+      #       dolphin
+      #       beetle-ngp
+      #     ]
+      # ))
     ];
   };
 }
