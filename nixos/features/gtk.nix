@@ -4,16 +4,8 @@
     lib,
     ...
   }: let
-    theme-name = "Gruvbox-Green-Dark-Medium";
-    theme-package = pkgs.gruvbox-gtk-theme.override {
-      colorVariants = ["dark"];
-      sizeVariants = ["standard"];
-      themeVariants = ["green"];
-      tweakVariants = ["medium" "macos"];
-    };
-
-    icon-theme-package = pkgs.gruvbox-plus-icons;
-    icon-theme-name = "Gruvbox-Plus-Dark";
+    theme-name = "Adwaita-dark";
+    icon-theme-name = "Adwaita";
 
     gtksettings = ''
       [Settings]
@@ -26,10 +18,6 @@
         "xdg/gtk-3.0/settings.ini".text = gtksettings;
         "xdg/gtk-4.0/settings.ini".text = gtksettings;
       };
-    };
-
-    environment.variables = {
-      GTK_THEME = theme-name;
     };
 
     programs.dconf = {
@@ -53,8 +41,9 @@
     };
 
     environment.systemPackages = [
-      theme-package
-      icon-theme-package
+      pkgs.adwaita-icon-theme
+      pkgs.hicolor-icon-theme
+      pkgs.gnome-themes-extra
 
       pkgs.gtk3
       pkgs.gtk4
