@@ -7,7 +7,7 @@
 | =lf.nix=          | lf         | previewer, colors, keymaps                 |
 | =git.nix=         | git        | author/committer identity                  |
 | =hyprland/=       | config     | Hyprland config (hyprland.conf)            |
-| =waybar/=         | waybar     | wrapped Waybar config + style              |
+| =dms-shell=       | dms        | DankMaterialShell (bar/shell)              |
 | =mako/=           | mako       | wrapped mako notification config           |
 | =alacritty.nix=   | alacritty  | terminal config                            |
 | =screenshot.nix=  | screenshot | region/fullscreen capture                  |
@@ -38,8 +38,9 @@ All wrappers use flake-parts + wrappers. Config files live next to each module.
 - Hyprland config adapted from codeDude's dotfiles (gruvbox-themed, EurKey layout).
 - The compositor is enabled through =programs.hyprland= in =nixos/features/desktop.nix=.
 
-* waybar / mako
-- Wrapped packages with local config files (Gruvbox palette) based on codeDude's dotfiles.
+* dms / mako
+- DMS (DankMaterialShell) provides the desktop shell/bar.
+- Mako provides notifications with a local Gruvbox config.
 
 * alacritty.nix
 - Terminal settings and theme.

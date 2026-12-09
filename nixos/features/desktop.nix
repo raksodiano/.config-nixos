@@ -19,6 +19,8 @@
         "/home/${config.preferences.user.name}/.config-nixos/wrappedPrograms/hyprland/hyprland.conf";
       ".config/hypr/hyprland.live.conf".source =
         "/home/${config.preferences.user.name}/.config-nixos/wrappedPrograms/hyprland/hyprland.live.conf";
+      ".config/hypr/hyprland.lua".source =
+        "/home/${config.preferences.user.name}/.config-nixos/wrappedPrograms/hyprland/hyprland.lua";
       ".config/hypr/hyprpaper.conf".source =
         "/home/${config.preferences.user.name}/.config-nixos/wrappedPrograms/hyprland/hyprpaper.conf";
     };
@@ -51,7 +53,7 @@
       selfpkgs.lf
       selfpkgs.git
       selfpkgs.screenshot
-      selfpkgs.waybar
+      pkgs.dms-shell
       selfpkgs.mako
 
       pkgs.kitty

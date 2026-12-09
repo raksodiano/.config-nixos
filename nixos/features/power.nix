@@ -1,6 +1,6 @@
 {
   flake.nixosModules.power = {pkgs, ...}: {
-    # Power profile widget (waybar) talks to power-profiles-daemon.
+    # Power profile widget (desktop shell) talks to power-profiles-daemon.
     # TLP is intentionally not enabled: it conflicts with PPD.
     services.power-profiles-daemon.enable = true;
 

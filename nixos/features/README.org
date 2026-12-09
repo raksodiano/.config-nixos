@@ -12,8 +12,8 @@ Reusable NixOS modules. Each file defines =flake.nixosModules.<name>=.
 * Desktop notes
 - =Mod+Return= opens alacritty; =Mod+E= opens emacsclient.
 - Hyprland uses =hyprpaper= for wallpaper (see =wrappedPrograms/hyprland.nix=).
-- Waybar + Mako provide the bar and notifications (configs in =wrappedPrograms/=).
-- UI changes should be made in the config files under =wrappedPrograms/waybar= and =wrappedPrograms/mako=.
+- DMS (DankMaterialShell) + Mako provide the shell/bar and notifications.
+- UI changes should be made in DMS settings and in =wrappedPrograms/mako=.
 - tmux plugins are declared in =tmux.nix=; TPM pinned in =home.nix=.
 - Session locks after 15 minutes (=swayidle=).
 - Screenshots stored in =~/Pictures/Screenshots=.
