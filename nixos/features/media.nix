@@ -7,7 +7,7 @@
     user = config.preferences.user.name;
   in {
     # MPD runs as the main user so it can read ~/Music without exposing the
-    # home directory to a system user. rmpc is the TUI client.
+    # home directory to a system user.
     services.mpd = {
       enable = true;
       inherit user;
@@ -56,7 +56,6 @@
       mpv
       mpd
       mpc
-      rmpc
       mpd-mpris
       playerctl
       cliamp # terminal music player inspired by Winamp

@@ -11,8 +11,6 @@ Reusable NixOS modules. Each file defines =flake.nixosModules.<name>=.
 
 * Desktop notes
 - =Mod+Return= opens alacritty; =Mod+E= opens emacsclient.
-- Noctalia manages wallpapers from =~/Pictures/Wallpapers=.
-- Noctalia GUI changes are not persisted; edit =wrappedPrograms/noctalia/noctalia.nix=.
 - tmux plugins are declared in =tmux.nix=; TPM pinned in =home.nix=.
 - Session locks after 15 minutes (=swayidle=).
 - Screenshots stored in =~/Pictures/Screenshots=.
