@@ -5,7 +5,7 @@
     ...
   }: let
     theme-name = "Adwaita-dark";
-    icon-theme-name = "Adwaita";
+    icon-theme-name = "Papirus-Dark";
 
     gtksettings = ''
       [Settings]
@@ -43,6 +43,8 @@
     environment.systemPackages = [
       pkgs.adwaita-icon-theme
       pkgs.hicolor-icon-theme
+      pkgs.tango-icon-theme
+      pkgs.papirus-icon-theme
       pkgs.gnome-themes-extra
 
       pkgs.gtk3

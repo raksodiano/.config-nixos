@@ -107,6 +107,16 @@
         '';
       };
 
+      xdg.config.files."xfce4/xfconf/xfce-perchannel-xml/xsettings.xml".text = ''
+        <?xml version="1.0" encoding="UTF-8"?>
+        <channel name="xsettings" version="1.0">
+          <property name="Net" type="empty">
+            <property name="ThemeName" type="string" value="Adwaita-dark"/>
+            <property name="IconThemeName" type="string" value="Papirus-Dark"/>
+          </property>
+        </channel>
+      '';
+
       files.".tmux/plugins/tpm" = {
         source = pkgs.fetchFromGitHub {
           owner = "tmux-plugins";
