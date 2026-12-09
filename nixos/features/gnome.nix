@@ -114,9 +114,12 @@
             show-battery-percentage = lib.gvariant.mkBoolean true;
             color-scheme = "prefer-dark";
             gtk-theme = "Adwaita";
-            icon-theme = "Adwaita";
+            icon-theme = "Papirus-Dark";
             cursor-theme = "capitaine-cursors";
             cursor-size = lib.gvariant.mkInt32 24;
+          };
+          "org/gnome/desktop/wm/preferences" = {
+            theme = "Adwaita";
           };
           "org/gnome/desktop/peripherals/mouse" = {
             natural-scroll = false;

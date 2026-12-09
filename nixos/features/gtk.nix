@@ -9,9 +9,10 @@
     gtksettings = ''
       [Settings]
       gtk-theme-name = Adwaita
-      gtk-icon-theme-name = Adwaita
+      gtk-icon-theme-name = Papirus-Dark
       gtk-cursor-theme-name = ${cursor-theme-name}
       gtk-cursor-theme-size = ${toString cursor-theme-size}
+      gtk-application-prefer-dark-theme = 1
     '';
   in {
     environment = {
@@ -21,18 +22,21 @@
       };
     };
 
-    xdg.icons.fallbackCursorThemes = [ cursor-theme-name ];
+    xdg.icons.fallbackCursorThemes = [cursor-theme-name];
 
     environment.variables = {
-      GTK_THEME = "Adwaita";
       XCURSOR_THEME = cursor-theme-name;
       XCURSOR_SIZE = toString cursor-theme-size;
     };
 
-    environment.systemPackages = [
-      pkgs.capitaine-cursors
-      pkgs.gtk3
-      pkgs.gtk4
+    environment.systemPackages = with pkgs; [
+      adwaita-icon-theme
+      papirus-icon-theme
+      gnome-themes-extra
+      hicolor-icon-theme
+      capitaine-cursors
+      gtk3
+      gtk4
     ];
   };
 }
