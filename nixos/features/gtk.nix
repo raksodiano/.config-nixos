@@ -4,21 +4,18 @@
     lib,
     ...
   }: let
-    theme-name = "Gruvbox-Green-Dark-Medium";
-    theme-package = pkgs.gruvbox-gtk-theme.override {
-      colorVariants = ["dark"];
-      sizeVariants = ["standard"];
-      themeVariants = ["green"];
-      tweakVariants = ["medium" "macos"];
-    };
-
-    icon-theme-package = pkgs.gruvbox-plus-icons;
-    icon-theme-name = "Gruvbox-Plus-Dark";
+    theme-name = "Breeze-Dark";
+    icon-theme-name = "breeze-dark";
+    cursor-theme-name = "breeze_cursors";
+    cursor-theme-size = 24;
 
     gtksettings = ''
       [Settings]
-      gtk-icon-theme-name = ${icon-theme-name}
-      gtk-theme-name = ${theme-name}
+      gtk-theme-name=${theme-name}
+      gtk-icon-theme-name=${icon-theme-name}
+      gtk-cursor-theme-name=${cursor-theme-name}
+      gtk-cursor-theme-size=${toString cursor-theme-size}
+      gtk-application-prefer-dark-theme=1
     '';
   in {
     environment = {
@@ -30,6 +27,8 @@
 
     environment.variables = {
       GTK_THEME = theme-name;
+      XCURSOR_THEME = cursor-theme-name;
+      XCURSOR_SIZE = toString cursor-theme-size;
     };
 
     programs.dconf = {
@@ -44,6 +43,8 @@
                   gtk-theme = theme-name;
                   icon-theme = icon-theme-name;
                   color-scheme = "prefer-dark";
+                  cursor-theme = cursor-theme-name;
+                  cursor-size = lib.gvariant.mkInt32 cursor-theme-size;
                 };
               };
             }
@@ -52,12 +53,12 @@
       };
     };
 
-    environment.systemPackages = [
-      theme-package
-      icon-theme-package
-
-      pkgs.gtk3
-      pkgs.gtk4
+    environment.systemPackages = with pkgs; [
+      kdePackages.breeze
+      kdePackages.breeze-gtk
+      kdePackages.breeze-icons
+      gtk3
+      gtk4
     ];
   };
 }

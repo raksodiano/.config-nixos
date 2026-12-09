@@ -19,6 +19,7 @@
     services.displayManager.sddm = {
       enable = true;
       wayland.enable = true;
+      theme = "breeze";
     };
 
     environment.systemPackages = [
@@ -99,20 +100,72 @@
         Use=true
       '';
 
-      "kdeglobals".text = ''
-        [General]
-        ColorScheme=BreezeDark
-
-        [KDE]
-        LookAndFeelPackage=org.kde.breezedark.desktop
-        AnimationDurationFactor=0
+      "kcminputrc".text = ''
+        [Keyboard]
+        NumLock=0
       '';
 
-      # Force 100% scale on the internal panel (Plasma 6 / KScreen).
-      "kscreenrc".text = ''
-        [General]
-        ScaleFactor=1
+      # Embed the full BreezeDark color scheme so Qt/KDE apps don't depend on
+      # name lookup (works around color-scheme resolution issues).
+      "kdeglobals".text =
+        builtins.readFile "${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors"
+        + ''
+
+          [Icons]
+          Theme=breeze-dark
+
+          [KDE]
+          LookAndFeelPackage=org.kde.breezedark.desktop
+          AnimationDurationFactor=0
+          widgetStyle=Breeze
+        '';
+
+      "plasmarc".text = ''
+        [Theme]
+        name=breeze-dark
       '';
+
+      "ksplashrc".text = ''
+        [KSplash]
+        Theme=org.kde.breezedark.desktop
+      '';
+
+      "gtk-3.0/settings.ini".text = ''
+        [Settings]
+        gtk-theme-name=Breeze-Dark
+        gtk-icon-theme-name=breeze-dark
+        gtk-cursor-theme-name=breeze_cursors
+        gtk-cursor-theme-size=24
+        gtk-application-prefer-dark-theme=1
+      '';
+
+      "gtk-4.0/settings.ini".text = ''
+        [Settings]
+        gtk-theme-name=Breeze-Dark
+        gtk-icon-theme-name=breeze-dark
+        gtk-cursor-theme-name=breeze_cursors
+        gtk-cursor-theme-size=24
+        gtk-application-prefer-dark-theme=1
+      '';
+    };
+
+    # Apply dark theme and 100% scale on login (Plasma may ignore static files
+    # when it already has a session state).
+    systemd.user.services.plasma-defaults = {
+      description = "Apply Plasma defaults (dark theme, 100% scale)";
+      wantedBy = ["graphical-session.target"];
+      after = ["graphical-session.target" "plasma-plasmashell.service"];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = pkgs.writeShellScript "plasma-defaults" ''
+          sleep 3
+          ${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-lookandfeel -a org.kde.breezedark.desktop || true
+          ${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-colorscheme BreezeDark || true
+          ${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-desktoptheme breeze-dark || true
+          ${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-cursortheme breeze_cursors || true
+          ${pkgs.kdePackages.libkscreen}/bin/kscreen-doctor output.eDP-1.scale.1 || true
+        '';
+      };
     };
 
     environment.sessionVariables = {
@@ -120,6 +173,14 @@
       MOZ_ENABLE_WAYLAND = "1";
       ELECTRON_OZONE_PLATFORM_HINT = "auto";
     };
+
+    qt = {
+      enable = true;
+      platformTheme = "kde";
+    };
+
+    # Needed so Qt/KDE platform theme can find BreezeDark color schemes.
+    environment.pathsToLink = ["/share/color-schemes"];
 
     security.polkit.enable = true;
     services.gvfs.enable = true;
