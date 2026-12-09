@@ -13,16 +13,18 @@
       self.nixosModules.tmux
     ];
 
-    # Install Hyprland config for the user (store-backed, reliable on rebuild/switch).
+    # Link Hyprland config to mutable repo files so fixes apply immediately.
     hjem.users.${config.preferences.user.name}.files = {
       ".config/hypr/hyprland.conf".source =
-        "${selfpkgs.hyprland-config}/share/hyprland/hyprland.conf";
+        "/home/${config.preferences.user.name}/.config-nixos/wrappedPrograms/hyprland/hyprland.conf";
+      ".config/hypr/hyprland.live.conf".source =
+        "/home/${config.preferences.user.name}/.config-nixos/wrappedPrograms/hyprland/hyprland.live.conf";
       ".config/hypr/hyprpaper.conf".source =
-        "${selfpkgs.hyprland-config}/share/hyprland/hyprpaper.conf";
+        "/home/${config.preferences.user.name}/.config-nixos/wrappedPrograms/hyprland/hyprpaper.conf";
     };
 
     # System fallback.
-    environment.etc."xdg/hypr/hyprland.conf".source = "${selfpkgs.hyprland-config}/share/hyprland/hyprland.conf";
+    environment.etc."xdg/hypr/hyprland.conf".source = ../../wrappedPrograms/hyprland/hyprland.conf;
 
     programs.hyprland = {
       enable = true;

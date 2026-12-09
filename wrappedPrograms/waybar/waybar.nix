@@ -1,7 +1,7 @@
-{lib, ...}: {
+{...}: {
   perSystem = {pkgs, ...}: let
-    configJson = ./config.jsonc;
-    styleCss = ./style.css;
+    configJson = "/home/raksodiano/.config-nixos/wrappedPrograms/waybar/config.jsonc";
+    styleCss = "/home/raksodiano/.config-nixos/wrappedPrograms/waybar/style.css";
   in {
     packages.waybar = pkgs.symlinkJoin {
       name = "waybar-wrapped";
