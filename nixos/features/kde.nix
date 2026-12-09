@@ -5,6 +5,7 @@
     ...
   }: let
     selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
+    user = config.preferences.user.name;
   in {
     imports = [
       self.nixosModules.gtk
@@ -79,12 +80,40 @@
       LC_TIME = "en_GB.UTF-8";
     };
 
-    # EurKey for Wayland and for the virtual console.
+    # EurKEY layout for desktop and console.
     services.xserver.xkb = {
       layout = "eu";
       variant = "";
+      extraLayouts.eu = {
+        description = "EurKEY (US)";
+        languages = ["eng"];
+      };
     };
     console.useXkbConfig = true;
+
+    # KDE/Plasma user defaults: EurKEY, dark theme, 100% display scale.
+    hjem.users.${user}.xdg.config.files = {
+      "kxkbrc".text = ''
+        [Layout]
+        LayoutList=eu
+        Use=true
+      '';
+
+      "kdeglobals".text = ''
+        [General]
+        ColorScheme=BreezeDark
+
+        [KDE]
+        LookAndFeelPackage=org.kde.breezedark.desktop
+        AnimationDurationFactor=0
+      '';
+
+      # Force 100% scale on the internal panel (Plasma 6 / KScreen).
+      "kscreenrc".text = ''
+        [General]
+        ScaleFactor=1
+      '';
+    };
 
     environment.sessionVariables = {
       NIXOS_OZONE_WL = "1";
