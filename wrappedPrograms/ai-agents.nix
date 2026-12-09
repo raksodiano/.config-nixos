@@ -4,7 +4,7 @@
   ...
 }: {
   perSystem = {pkgs, ...}: let
-    # Use nixpkgs-unstable for latest agent versions.
+    # Use nixpkgs unstable for latest versions.
     pkgsUnstable = import inputs.nixpkgs-unstable {
       system = pkgs.stdenv.hostPlatform.system;
       config.allowUnfree = true;
@@ -13,17 +13,16 @@
     litellmBaseUrlFile = "$HOME/.secrets/opencode-litellm.baseurl";
     litellmKeyFile = "$HOME/.secrets/opencode-litellm.key";
 
-    # Read secrets at runtime (never at Nix build time) so nothing secret lands
-    # in the Nix store or this repo.
+    # Read secrets at runtime (not at build time).
     runtimeEnv = ''
       export LITELLM_BASE_URL="$(cat ${litellmBaseUrlFile} 2>/dev/null || true)"
       export LITELLM_API_KEY="$(cat ${litellmKeyFile} 2>/dev/null || true)"
 
-      # OpenAI-compatible defaults (Aider, Crush/OpenAI-compat, many tools)
+      # OpenAI-compatible defaults.
       export OPENAI_API_BASE="''${OPENAI_API_BASE:-$LITELLM_BASE_URL}"
       export OPENAI_API_KEY="''${OPENAI_API_KEY:-$LITELLM_API_KEY}"
 
-      # Provider keys (tools that read standard env vars can pick them up)
+      # Provider API keys.
       export OPENROUTER_API_KEY="''${OPENROUTER_API_KEY:-$(cat "$HOME/.secrets/opencode-openrouter.key" 2>/dev/null || true)}"
       export GROQ_API_KEY="''${GROQ_API_KEY:-$(cat "$HOME/.secrets/opencode-groq.key" 2>/dev/null || true)}"
       export GEMINI_API_KEY="''${GEMINI_API_KEY:-$(cat "$HOME/.secrets/opencode-gemini.key" 2>/dev/null || true)}"
@@ -62,7 +61,7 @@
       mainProgram = "aider";
     };
 
-    # Generate Goose custom provider at runtime so baseURL/key stay out of repo.
+    # Generate Goose provider config at runtime.
     gooseWrapped = mkAgent {
       name = "goose";
       package = pkgsUnstable.goose-cli;
@@ -86,7 +85,7 @@
       '';
     };
 
-    # Generate Pi models.json at runtime so baseURL/key stay out of repo.
+    # Generate Pi config at runtime.
     piWrapped = mkAgent {
       name = "pi";
       package = pkgsUnstable.pi-coding-agent;

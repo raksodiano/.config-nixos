@@ -8,8 +8,7 @@
       };
     };
 
-    # dockerCompat creates a docker-compatible socket. The group is declared
-    # here because the main user is added to it in general.nix.
+    # Docker-compatible socket. Group is needed by general.nix.
     users.groups.docker = {};
 
     environment.systemPackages = with pkgs; [

@@ -1,11 +1,11 @@
 {
-  # Firefox hardened per PG, plus LibreWolf and Mullvad Browser.
+  # Hardened Firefox, plus LibreWolf and Mullvad Browser.
   flake.nixosModules.browser = {
     inputs,
     pkgs,
     ...
   }: let
-    # LibreWolf: same sidebar prefs via its own wrapper.
+    # LibreWolf with vertical tabs.
     librewolfVerticalTabs = pkgs.librewolf.override {
       extraPolicies = {
         Preferences = {
@@ -21,7 +21,7 @@
       };
     };
 
-    # Mullvad Browser: repackaged binary, inject prefs via autoconfig.
+    # Mullvad Browser with vertical tabs.
     mullvadBrowser = pkgs.mullvad-browser.override {
       extraPrefs = ''
         pref("sidebar.revamp", true);
@@ -71,7 +71,7 @@
             Value = false;
             Status = "locked";
           };
-          # Vertical tabs forced; locked wins over prior profile state.
+          # Force vertical tabs.
           "sidebar.revamp" = {
             Value = true;
             Status = "locked";
@@ -107,10 +107,10 @@
       (inputs.nixpkgs-unstable.legacyPackages.${stdenv.hostPlatform.system}.brave)
     ];
 
-    # Brave managed policies for work use.
-    # Check brave://policy after applying to confirm names are valid.
+    # Brave policies.
+    # Check brave://policy to confirm.
     environment.etc."brave/policies/managed/privacy.json".text = builtins.toJSON {
-      # Disable features not needed for work.
+      # Disable unused Brave features.
       BraveRewardsDisabled = true;
       BraveWalletDisabled = true;
       BraveVPNDisabled = 1;
@@ -120,7 +120,7 @@
       # Reduce telemetry.
       MetricsReportingEnabled = false;
 
-      # Enable standard safe browsing.
+      # Enable safe browsing.
       SafeBrowsingProtectionLevel = 1;
     };
   };

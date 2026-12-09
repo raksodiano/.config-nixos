@@ -6,7 +6,7 @@
   }: {
     services.fprintd.enable = true;
 
-    # Enable fingerprint auth, but let GDM override login when needed.
+    # Fingerprint auth (with GDM override).
     security.pam.services.sudo.fprintAuth = lib.mkDefault true;
     security.pam.services.login.fprintAuth = lib.mkDefault true;
     security.pam.services.greetd.fprintAuth = lib.mkDefault true;

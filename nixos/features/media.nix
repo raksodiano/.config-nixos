@@ -8,10 +8,9 @@
     user = config.preferences.user.name;
     spkgs = inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   in {
-    # MPD runs as the main user so it can read ~/Music without exposing the
-    # home directory to a system user.
-    # MPD disabled by default (not started/activated automatically).
-    # Enable manually (services.mpd.enable = true) when you want the music daemon.
+    # Run MPD as the main user for ~/Music access.
+    # MPD is disabled by default.
+    # Enable it manually when needed.
     services.mpd = {
       enable = false;
       inherit user;

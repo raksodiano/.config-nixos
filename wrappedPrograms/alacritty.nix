@@ -55,7 +55,7 @@
           };
 
           cursor = {
-            # kitty: cursor_text_color = "background"
+            # Cursor text color.
             text = "CellBackground";
             cursor = self.theme.base07;
           };
@@ -78,12 +78,12 @@
             blue = self.theme.base0D;
             magenta = self.theme.base0E;
             cyan = self.theme.base0C;
-            # kitty: color7 = base03
+            # Normal white.
             white = self.theme.base03;
           };
 
           bright = {
-            # kitty: color8 = base02
+            # Bright black.
             black = self.theme.base02;
             red = self.theme.base08;
             green = self.theme.base0B;
@@ -91,7 +91,7 @@
             blue = self.theme.base0D;
             magenta = self.theme.base0E;
             cyan = self.theme.base0C;
-            # kitty: color15 = base03
+            # Bright white.
             white = self.theme.base03;
           };
         };
@@ -107,7 +107,7 @@
           };
         };
 
-        # kitty: enable_audio_bell = "no"
+        # Disable bell.
         bell = {
           duration = 0;
           command = "None";

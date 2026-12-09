@@ -7,16 +7,16 @@
       configDir = "/home/raksodiano/.local/state/syncthing";
       dataDir = "/home/raksodiano/.local/state/syncthing";
 
-      # Keep default sync ports open for initial connectivity.
+      # Open default sync ports.
       openDefaultPorts = true;
 
-      # Bind GUI to localhost only.
+      # Bind GUI to localhost.
       guiAddress = "127.0.0.1:8384";
 
       # Disable usage reporting.
       settings.options.urAccepted = -1;
 
-      # Keep GUI/manual device and folder changes across rebuilds.
+      # Keep GUI device/folder changes.
       overrideFolders = false;
       overrideDevices = false;
     };

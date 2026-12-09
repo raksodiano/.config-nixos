@@ -2,13 +2,13 @@
   flake.nixosModules.flatpak = {pkgs, ...}: {
     services.flatpak.enable = true;
 
-    # Ensure Flathub is always available as a system remote.
+    # Add Flathub remote.
     system.activationScripts.flatpakFlathub.text = ''
       ${pkgs.flatpak}/bin/flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo
     '';
 
-    # Install/update RustDesk from Flathub during activation.
-    # Warn only if offline.
+    # Install/update RustDesk from Flathub.
+    # Warn if offline.
     system.activationScripts.rustdeskFlathub = {
       deps = ["flatpakFlathub"];
       text = ''

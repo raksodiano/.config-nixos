@@ -1,6 +1,5 @@
 {
-  # pass with pass-otp; store in ~/.password-store; passff host included.
-  # KeePassXC as a GUI password manager with browser integration.
+  # Password tools (pass, KeePassXC).
   flake.nixosModules.passwordStore = {pkgs, ...}: {
     environment.systemPackages = [
       (pkgs.pass.withExtensions (exts: [exts.pass-otp]))

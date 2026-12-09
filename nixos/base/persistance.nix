@@ -1,6 +1,6 @@
 {
   flake.nixosModules.persistance = {lib, ...}: {
-    # Placeholders for a future btrfs/impermanence migration; unused on ext4.
+    # Placeholder for a future btrfs/impermanence setup.
     options.persistance = {
       enable = lib.mkEnableOption "enable persistance";
 

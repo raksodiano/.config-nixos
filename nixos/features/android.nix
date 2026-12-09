@@ -1,6 +1,6 @@
 {
   flake.nixosModules.android = {pkgs, ...}: {
-    # ADB/fastboot access for device debugging, flashing, and bootloader tasks.
+    # Android debugging tools.
     environment.systemPackages = with pkgs; [
       android-tools
     ];

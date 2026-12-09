@@ -1,6 +1,5 @@
 {inputs, ...}: {
-  # Inactive by default. Import this module from a host only after migrating
-  # the disk to btrfs with a /persist subvolume.
+  # Inactive. Import only after btrfs migration.
   flake.nixosModules.extra_impermanence = {
     lib,
     config,

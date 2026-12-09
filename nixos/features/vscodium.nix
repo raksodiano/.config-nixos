@@ -7,7 +7,7 @@
       pkgs.vscodium
     ];
 
-    # Wayland support hint
+    # Wayland support.
     environment.sessionVariables = {
       OZONE_PLATFORM_HINT = "auto";
     };

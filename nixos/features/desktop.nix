@@ -15,30 +15,18 @@
     environment.systemPackages = [
       selfpkgs.alacritty
       selfpkgs.git
-      selfpkgs.screenshot
 
       pkgs.capitaine-cursors
       pkgs.bibata-cursors
-      pkgs.brightnessctl
       pkgs.imv
-      pkgs.gpu-screen-recorder
-      pkgs.grim
-      pkgs.slurp
       pkgs.wl-clipboard
       pkgs.wl-clip-persist
-      pkgs.swappy
-      pkgs.satty
-      pkgs.fuzzel
       pkgs.libnotify
-      pkgs.swaybg
-      pkgs.xwayland-satellite
       pkgs.usbutils
       pkgs.pciutils
       pkgs.lm_sensors
-      pkgs.swayidle
       pkgs.xdg-utils
       pkgs.glib.bin
-      pkgs.wl-mirror
       pkgs.sioyek
     ];
 
@@ -75,12 +63,12 @@
       LC_NUMERIC = "en_US.UTF-8";
       LC_PAPER = "en_US.UTF-8";
       LC_TELEPHONE = "en_US.UTF-8";
-      # 24-hour clock and Monday-first week, as in Great Britain.
+      # 24-hour clock, Monday-first week.
       LC_TIME = "en_GB.UTF-8";
     };
 
-    # EurKEY layout for desktop and console.
-    # extraLayouts registers "eu" in XKB rules and sets XKB_CONFIG_ROOT.
+    # EurKEY keyboard layout.
+    # Register EurKEY layout.
     services.xserver.xkb = {
       layout = "eu";
       variant = "";
@@ -96,8 +84,6 @@
       MOZ_ENABLE_WAYLAND = "1";
       ELECTRON_OZONE_PLATFORM_HINT = "auto";
     };
-
-    xdg.portal.extraPortals = [pkgs.xdg-desktop-portal-gtk];
 
     security.polkit.enable = true;
     services.gvfs.enable = true;

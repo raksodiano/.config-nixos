@@ -56,7 +56,7 @@
 
       plymouth.enable = true;
 
-      # Quiet boot; the LUKS prompt is drawn by plymouth.
+      # Quiet boot with Plymouth.
       kernelParams = ["quiet"];
 
       initrd.systemd.tpm2.enable = true;
@@ -71,7 +71,7 @@
       firewall.enable = true;
     };
 
-    # Default DNS from the ISP (DHCP).
+    # Use DHCP DNS.
     services.resolved = {
       enable = true;
       settings.Resolve = {
@@ -109,7 +109,7 @@
     services = {
       libinput.enable = true;
 
-      # Traditional touchpad and trackpoint settings.
+      # Touchpad/trackpoint settings.
       libinput.touchpad = {
         tapping = false;
         naturalScrolling = false;
@@ -127,20 +127,20 @@
       };
     };
 
-    # tpm2-tools / tpm2-tss for enrolling the LUKS key after the rebuild.
+    # TPM2 tools for LUKS enrollment.
     security.tpm2.enable = true;
 
-    # Host-specific build tuning.
+    # Build tuning.
     nix.settings = {
       max-jobs = 2;
       cores = 4;
       download-buffer-size = 268435456; # 256 MiB
     };
 
-    # Noctalia uses power-profiles-daemon; keep TLP off explicitly.
+    # Use power-profiles-daemon; keep TLP off.
     services.tlp.enable = false;
 
-    # Disk swap as safety net; zram stays preferred for compressed fast swap.
+    # Disk swap fallback (zram preferred).
     swapDevices = [
       {
         device = "/swapfile";
@@ -156,13 +156,9 @@
       priority = 100;
     };
 
-    # Kill memory-hogging processes early to keep the desktop responsive.
-    services.earlyoom = {
-      enable = true;
-      freeMemThreshold = 5;
-      freeSwapThreshold = 10;
-      enableNotifications = true;
-    };
+    # Use systemd-oomd for memory pressure.
+    services.earlyoom.enable = false;
+    systemd.oomd.enable = true;
 
     system.stateVersion = "26.05";
   };

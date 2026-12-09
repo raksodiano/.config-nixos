@@ -5,7 +5,7 @@
 
   options = {
     flake = inputs.flake-parts.lib.mkSubmoduleOptions {
-      # Custom wrapper modules declared in this repository.
+      # Local wrapper modules.
       wrappersModules = inputs.nixpkgs.lib.mkOption {
         default = {};
       };

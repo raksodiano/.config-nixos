@@ -7,9 +7,9 @@
     zshrc =
       pkgs.writeText "zshrc"
       ''
-        # Interactive shell configuration for zsh.
+        # Zsh config.
 
-        # Completion system.
+        # Completions.
         fpath=(${pkgs.zsh-completions}/share/zsh/site-functions $fpath)
         autoload -Uz compinit && compinit
 
@@ -17,7 +17,7 @@
         source ${pkgs.zsh-autosuggestions}/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
         source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-        # Prompt and navigation.
+        # Prompt/navigation.
         eval "$(${lib.getExe pkgs.starship} init zsh)"
         eval "$(${lib.getExe pkgs.zoxide} init zsh)"
 
@@ -30,7 +30,7 @@
         setopt HIST_IGNORE_DUPS
         setopt HIST_IGNORE_SPACE
 
-        # fzf integration.
+        # fzf.
         source ${pkgs.fzf}/share/fzf/completion.zsh
         source ${pkgs.fzf}/share/fzf/key-bindings.zsh
 

@@ -8,7 +8,7 @@
   in {
     hjem.users.${user} = {
       xdg.config.files."starship.toml" = {
-        text = builtins.readFile ./starship.toml;
+        text = builtins.readFile ../dotfiles/starship.toml;
       };
 
       xdg.config.files."opencode/cli.json" = {
@@ -21,13 +21,24 @@
         };
       };
 
-      # Provider definitions only. API keys are referenced with OpenCode's
-      # {file:...} substitution and live outside the repo, in ~/.secrets/.
+      # Provider config only; keys come from ~/.secrets.
       xdg.config.files."opencode/opencode.jsonc" = {
-        source = ./opencode.json;
+        source = ../dotfiles/opencode.json;
       };
 
-      # Crush config: reads credentials from ~/.secrets at runtime.
+      xdg.config.files."rmpc/config.ron" = {
+        source = ../dotfiles/rmpc/config.ron;
+      };
+
+      xdg.config.files."rmpc/themes/gruvbox.ron" = {
+        source = ../dotfiles/rmpc/themes/gruvbox.ron;
+      };
+
+      xdg.config.files."tridactyl/tridactylrc" = {
+        source = ../dotfiles/tridactylrc;
+      };
+
+      # Crush config; reads secrets at runtime.
       xdg.config.files."crush/crushrc" = {
         text = ''
           provider add litellm \
@@ -43,11 +54,10 @@
         '';
       };
 
-      # Keep SSH config out of Nix; manage ~/.ssh/config manually.
+      # Manage ~/.ssh/config manually.
 
       xdg.config.files."mimeapps.list" = {
-        # Firefox keeps its http handlers; images go to imv instead of
-        # whatever happens to be first in the system mimeinfo.cache.
+        # Route image MIME types to imv.
         text = ''
           [Default Applications]
           x-scheme-handler/http=firefox.desktop

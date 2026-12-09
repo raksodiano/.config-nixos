@@ -1,10 +1,10 @@
 {
   flake.nixosModules.power = {pkgs, ...}: {
-    # Noctalia's PowerProfile widget talks to power-profiles-daemon.
-    # TLP is intentionally not enabled: it conflicts with PPD.
+    # power-profiles-daemon for desktop integration.
+    # TLP conflicts with power-profiles-daemon.
     services.power-profiles-daemon.enable = true;
 
-    # Intel thermal daemon and the ThinkPad MSR throttling workaround.
+    # Intel thermal management.
     services.thermald.enable = true;
     services.throttled.enable = true;
 

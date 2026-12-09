@@ -26,18 +26,16 @@
       shell = self.packages.${pkgs.stdenv.hostPlatform.system}.environment;
     };
 
-    # The wrapped shell is not part of the default shell list, and login
-    # programs (chsh, getty) refuse to start shells that are not in here.
+    # Register the wrapped shell for login programs.
     environment.shells = [
       self.packages.${pkgs.stdenv.hostPlatform.system}.environment
     ];
 
-    # Start a per-session ssh-agent for the user and export SSH_AUTH_SOCK.
-    # Keys are loaded on first use via AddKeysToAgent in ~/.ssh/config.
+    # Start a per-user ssh-agent.
+    # Keys load on first use (AddKeysToAgent).
     programs.ssh.startAgent = true;
 
-    # GNOME Keyring can also provide an SSH agent component. Keep the plain
-    # ssh-agent as the single SSH agent.
+    # Use plain ssh-agent, not GNOME keyring SSH agent.
     services.gnome.gcr-ssh-agent.enable = false;
 
     users.mutableUsers = true;

@@ -1,15 +1,10 @@
-{self, ...}: {
+{
   flake.nixosModules.gnome = {
     pkgs,
     lib,
     config,
     ...
   }: {
-    imports = [
-      self.nixosModules.gtk
-      self.nixosModules.pipewire
-    ];
-
     services.desktopManager.gnome = {
       enable = true;
       extraGSettingsOverrides = ''
@@ -18,9 +13,47 @@
       '';
     };
 
-    # IBus EurKEY overlay removed: it changed GNOME closure and prevented cached binaries.
+    # Remove unused GNOME apps.
+    environment.gnome.excludePackages = with pkgs; [
+      gnome-tour
+      epiphany
+      gnome-software
+      yelp
+      gnome-music
+      totem
+      gnome-maps
+      gnome-weather
+      gnome-clocks
+      gnome-contacts
+      gnome-connections
+      simple-scan
+      snapshot
+      cheese
+      aisleriot
+      atomix
+      five-or-more
+      four-in-a-row
+      gnome-2048
+      gnome-chess
+      gnome-klotski
+      gnome-mahjongg
+      gnome-mines
+      gnome-nibbles
+      gnome-robots
+      gnome-sudoku
+      gnome-taquin
+      gnome-tetravex
+      hitori
+      iagno
+      lightsoff
+      quadrapassel
+      swell-foop
+      tali
+    ];
 
-    # Set monitor scale to 100% for GDM and the user session.
+    # No IBus EurKEY overlay (keeps GNOME cached).
+
+    # Set display scale to 100%.
     environment.etc."xdg/monitors.xml".text = ''
       <monitors version="2">
         <configuration>
@@ -54,8 +87,10 @@
       enable = true;
     };
 
-    # Disable background indexers and app factories.
-    systemd.user.services."tracker-store.service".enable = false;
+    # Use power-profiles-daemon with GNOME.
+    services.power-profiles-daemon.enable = true;
+
+    # Disable unused GNOME services.
     systemd.user.services."tracker-miner-fs.service".enable = false;
     systemd.user.services."tracker-miner-fs-3.service".enable = false;
     systemd.user.services."tracker-miner-rss.service".enable = false;
@@ -67,7 +102,7 @@
     systemd.user.services."goa-daemon.service".enable = false;
     systemd.user.services."gnome-software.service".enable = false;
 
-    # Basic desktop settings and extensions.
+    # Desktop settings and extensions.
     programs.dconf.enable = true;
     programs.dconf.profiles.user.databases = [
       {
@@ -124,11 +159,11 @@
       file-roller
       gnome-keyring
       seahorse
+      geary
       gnomeExtensions.appindicator
       gnomeExtensions.quick-dns
       gnomeExtensions.vitals
-      pkgs.adwaita-icon-theme
+      adwaita-icon-theme
     ];
-
   };
 }

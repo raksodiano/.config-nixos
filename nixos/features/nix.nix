@@ -3,7 +3,9 @@
     pkgs,
     config,
     ...
-  }: {
+  }: let
+    caches = builtins.fromJSON (builtins.readFile ../dotfiles/nix-caches.json);
+  in {
     imports = [
       inputs.nix-index-database.nixosModules.nix-index
     ];
@@ -24,23 +26,17 @@
       experimental-features = ["nix-command" "flakes"];
       trusted-users = ["root" config.preferences.user.name];
       warn-dirty = false;
-      # Prefer downloading prebuilt binaries from caches when available.
+      # Prefer binary caches.
       always-allow-substitutes = true;
-      substituters = [
-        "https://cache.nixos.org"
-        "https://nix-community.cachix.org"
-      ];
-      trusted-public-keys = [
-        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      ];
+      substituters = caches.substituters;
+      trusted-public-keys = caches.trusted-public-keys;
 
-      # Keep enough free space so builds don't push the system into OOM/disk-full.
+      # Keep free disk space during builds.
       min-free = 1 * 1024 * 1024 * 1024; # 1 GiB
       max-free = 5 * 1024 * 1024 * 1024; # 5 GiB
     };
 
-    # Limit nix-daemon resource usage to reduce system-wide collapse during builds.
+    # Limit nix-daemon resource use.
     systemd.services.nix-daemon.serviceConfig = {
       MemoryHigh = "70%";
       MemoryMax = "85%";
@@ -58,7 +54,7 @@
       dates = ["03:00"];
     };
 
-    # Run unpatched dynamic binaries (e.g. npm global/native addons).
+    # Run unpatched dynamic binaries.
     programs.nix-ld = {
       enable = true;
       libraries = with pkgs; [
@@ -99,8 +95,8 @@
 
     nixpkgs.config.allowUnfree = true;
 
-    # Work around deno/rusty-v8 build failure on the current nixpkgs pin.
-    # emacs-overlay supplies Emacs builds and a daily MELPA/ELPA snapshot.
+    # Work around a deno/rusty-v8 build issue.
+    # Emacs overlay for Emacs and package snapshots.
     nixpkgs.overlays = [
       (_final: prev: {
         yt-dlp = prev.yt-dlp.override {jsRuntime = prev.nodejs;};
@@ -109,7 +105,7 @@
     ];
 
     environment.systemPackages = with pkgs; [
-      # Nix tooling
+      # Nix tools.
       nil
       nixd
       statix

@@ -9,16 +9,15 @@
     self',
     ...
   }: {
-    # Terminal used by Niri and by the rest of the desktop.
+    # Default terminal.
     packages.terminal = self'.packages.alacritty;
 
-    # Primary login shell. Everything listed in runtimeInputs is available
-    # inside the shell without polluting the system profile.
+    # Main login shell with bundled CLI tools.
     packages.environment = inputs.wrappers.lib.wrapPackage {
       inherit pkgs;
       package = self'.packages.zsh;
       runtimeInputs = [
-        # nix
+        # Nix.
         pkgs.nil
         pkgs.nixd
         pkgs.statix
@@ -27,7 +26,7 @@
         pkgs.nix-inspect
         pkgs.nh
 
-        # core cli
+        # Core CLI.
         pkgs.brush
         pkgs.file
         pkgs.zip
@@ -42,7 +41,7 @@
         pkgs.yq-go
         pkgs.tree
 
-        # search / navigation
+        # Search/navigation.
         pkgs.fzf
         pkgs.zoxide
         pkgs.bash-completion
@@ -53,24 +52,24 @@
         pkgs.zathura
         pkgs.fastfetch
 
-        # system
+        # System tools.
         pkgs.htop
         pkgs.btop
         pkgs.imagemagick
         pkgs.imv
         pkgs.ffmpeg
 
-        # git / media
+        # Git/media.
         pkgs.lazygit
         pkgs.mpc
 
-        # ai coding agents (wrapped to read credentials from ~/.secrets at runtime)
+        # AI agents (read secrets at runtime).
         self'.packages.crush
         self'.packages.aider-chat
         self'.packages.goose-cli
         self'.packages.pi-coding-agent
 
-        # wrapped
+        # Wrapped tools.
         self'.packages.git
       ];
       env = {
