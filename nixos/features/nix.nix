@@ -24,6 +24,8 @@
       experimental-features = ["nix-command" "flakes"];
       trusted-users = ["root" config.preferences.user.name];
       warn-dirty = false;
+      # Prefer downloading prebuilt binaries from caches when available.
+      always-allow-substitutes = true;
       substituters = [
         "https://cache.nixos.org"
         "https://nix-community.cachix.org"
