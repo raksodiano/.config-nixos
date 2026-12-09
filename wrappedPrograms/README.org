@@ -7,7 +7,7 @@
 | =lf.nix=          | lf         | previewer, colors, keymaps                 |
 | =git.nix=         | git        | author/committer identity                  |
 | =hyprland/=       | config     | Hyprland config (hyprland.conf)            |
-| =dms-shell=       | dms        | DankMaterialShell (bar/shell)              |
+| =dux-shell=       | dms        | Dux/DankMaterialShell (bar/shell)          |
 | =mako/=           | mako       | wrapped mako notification config           |
 | =alacritty.nix=   | alacritty  | terminal config                            |
 | =screenshot.nix=  | screenshot | region/fullscreen capture                  |

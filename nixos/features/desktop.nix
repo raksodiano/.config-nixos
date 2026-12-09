@@ -53,7 +53,7 @@
       selfpkgs.lf
       selfpkgs.git
       selfpkgs.screenshot
-      pkgs.dms-shell
+      pkgs.dux-shell
       selfpkgs.mako
 
       pkgs.kitty
