@@ -142,7 +142,7 @@
     zramSwap = {
       enable = true;
       algorithm = "zstd";
-      memoryPercent = 25;
+      memoryPercent = 75;
     };
 
     system.stateVersion = "26.05";
