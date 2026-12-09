@@ -138,7 +138,9 @@ in {
       # Starts before the graphical session and with a minimal PATH; set both.
       systemd.services.emacs = {
         description = "Emacs daemon";
-        wantedBy = ["default.target"];
+        after = ["graphical-session.target"];
+        partOf = ["graphical-session.target"];
+        wantedBy = ["graphical-session.target"];
         environment = {
           # Absolute PATH: systemd Environment= does not expand $HOME/$USER.
           # Include common user bins so CLI agents are discoverable by Emacs.
