@@ -43,14 +43,6 @@
         '';
       };
 
-      xdg.config.files."rmpc/config.ron" = {
-        source = ./rmpc/config.ron;
-      };
-
-      xdg.config.files."rmpc/themes/gruvbox.ron" = {
-        source = ./rmpc/themes/gruvbox.ron;
-      };
-
       # Keep SSH config out of Nix; manage ~/.ssh/config manually.
 
       xdg.config.files."mimeapps.list" = {
