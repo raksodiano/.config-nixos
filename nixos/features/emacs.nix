@@ -138,7 +138,9 @@ in {
       # Start the daemon with an explicit PATH and a Wayland environment.
       systemd.services.emacs = {
         description = "Emacs daemon";
-        wantedBy = ["default.target"];
+        after = ["graphical-session.target"];
+        partOf = ["graphical-session.target"];
+        wantedBy = ["graphical-session.target"];
         environment = {
           # Absolute PATH: systemd Environment= does not expand $HOME/$USER.
           # Include common user bins so CLI agents are discoverable by Emacs.
