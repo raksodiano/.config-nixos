@@ -13,11 +13,16 @@
       self.nixosModules.tmux
     ];
 
-    # Link Hyprland config into the user's XDG config dir (out-of-store via hjem).
+    # Install Hyprland config for the user (store-backed, reliable on rebuild/switch).
     hjem.users.${config.preferences.user.name}.files = {
-      ".config/hypr/hyprland.conf".source = "${selfpkgs.hyprland-config}/share/hyprland/hyprland.conf";
-      ".config/hypr/hyprpaper.conf".source = "${selfpkgs.hyprland-config}/share/hyprland/hyprpaper.conf";
+      ".config/hypr/hyprland.conf".source =
+        "${selfpkgs.hyprland-config}/share/hyprland/hyprland.conf";
+      ".config/hypr/hyprpaper.conf".source =
+        "${selfpkgs.hyprland-config}/share/hyprland/hyprpaper.conf";
     };
+
+    # System fallback.
+    environment.etc."xdg/hypr/hyprland.conf".source = "${selfpkgs.hyprland-config}/share/hyprland/hyprland.conf";
 
     programs.hyprland = {
       enable = true;
