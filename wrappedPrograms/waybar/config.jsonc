@@ -1,185 +1,69 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 24,
-  "spacing": 5,
-  "margin": "10 5 10 5",
+  "height": 30,
+  "spacing": 6,
+  "margin": "8 8 0 8",
   "fixed-center": true,
   "reload_style_on_change": true,
   "modules-left": [
     "hyprland/workspaces",
-    "hyprland/submap",
-    "mpd",
-    "custom/media"
+    "hyprland/window"
   ],
   "modules-center": [
     "clock"
   ],
   "modules-right": [
-    "idle_inhibitor",
-    "temperature",
-    "cpu",
-    "memory",
-    "power-profiles-daemon",
-    "backlight",
     "pulseaudio",
     "network",
-    "tray",
-    "bluetooth",
+    "cpu",
+    "memory",
     "battery",
-    "custom/power"
+    "tray"
   ],
   "hyprland/workspaces": {
-    "format": "{name} {icon}",
+    "format": "{name}",
     "on-scroll-up": "hyprctl dispatch workspace e+1",
     "on-scroll-down": "hyprctl dispatch workspace e-1",
-    "format-icons": {
-      "urgent": "",
-      "focused": "",
-      "default": ""
-    }
+    "all-outputs": true
   },
-  "sway/mode": {
-    "format": "{}",
-    "format-icons": {
-      "default": "",
-      "resize": "󰩨"
-    }
-  },
-  "sway/scratchpad": {
-    "format": "{icon} {count}",
-    "show-empty": false,
-    "format-icons": [
-      "",
-      ""
-    ],
-    "tooltip": true,
-    "tooltip-format": "{app}: {title}"
-  },
-  "mpd": {
-    "format": "{title} ",
-    "format-disconnected": "Disconnected ",
-    "format-stopped": "Stopped 󰓛",
-    "unknown-tag": "unknown",
-    "interval": 5,
-    "state-icons": {
-      "paused": "",
-      "playing": ""
-    },
-    "tooltip-format": "Title: {title}\nArtist: {artist}\nAlbum: {album}\n({elapsedTime:%M:%S}/{totalTime:%M:%S})\nVolumen: {volume}%\n{stateIcon}",
-    "tooltip-format-disconnected": "MPD (disconnected)"
-  },
-  "idle_inhibitor": {
-    "format": "{icon}",
-    "format-icons": {
-      "activated": "",
-      "deactivated": ""
-    }
-  },
-  "tray": {
-    "icon-size": 14,
-    "spacing": 10
+  "hyprland/window": {
+    "max-length": 60,
+    "separate-outputs": true
   },
   "clock": {
-    "format": "{:%H:%M %A, %B %d}",
-    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-    "format-alt": "{:%d/%m/%Y}"
+    "format": "{:%H:%M  %a %d %b}",
+    "tooltip-format": "<big>{:%Y-%m-%d}</big>\n<tt>{calendar}</tt>"
   },
   "cpu": {
-    "format": "{usage}% ",
+    "format": "CPU {usage}%",
     "tooltip": true
   },
   "memory": {
-    "format": "{}% ",
-    "tooltip-format": "{}% "
-  },
-  "temperature": {
-    "critical-threshold": 80,
-    "format": "{temperatureC}°C {icon}",
-    "format-icons": [
-      "",
-      "",
-      ""
-    ]
-  },
-  "backlight": {
-    "format": "{icon}",
-    "tooltip-format": "{percent}% {icon}",
-    "format-icons": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ]
+    "format": "RAM {}%"
   },
   "battery": {
     "states": {
       "warning": 30,
       "critical": 15
     },
-    "format": "{capacity}% {icon}",
-    "format-full": "{capacity}% {icon}",
-    "format-charging": "{capacity}% ",
-    "format-plugged": "{capacity}% ",
-    "format-alt": "{time} {icon}",
-    "format-icons": [
-      "",
-      "",
-      "",
-      "",
-      ""
-    ]
-  },
-  "power-profiles-daemon": {
-    "format": "{icon}",
-    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-    "tooltip": true,
-    "format-icons": {
-      "default": "",
-      "performance": "",
-      "balanced": "",
-      "power-saver": ""
-    }
+    "format": "BAT {capacity}%",
+    "format-charging": "CHG {capacity}%",
+    "format-plugged": "AC {capacity}%"
   },
   "network": {
-    "format-wifi": "",
-    "format-ethernet": "󰈀",
-    "tooltip-format": "{essid} ({signalStrength}%) \n{ipaddr}/{cidr} 󱦂",
-    "format-linked": "{ifname} (No IP) ",
-    "format-disconnected": "󰖪",
-    "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    "format-wifi": "WiFi {signalStrength}%",
+    "format-ethernet": "ETH",
+    "format-disconnected": "NET off",
+    "tooltip-format": "{ifname}: {ipaddr}"
   },
   "pulseaudio": {
-    "format": "{icon}",
-    "tooltip-format": "{volume}% {icon}",
-    "format-bluetooth": "{volume}% {icon} {format_source}",
-    "format-bluetooth-muted": " {icon} {format_source}",
-    "format-muted": " {format_source}",
-    "format-source": "{volume}% ",
-    "format-source-muted": "",
-    "format-icons": {
-      "headphone": "",
-      "hands-free": "",
-      "headset": "",
-      "phone": "",
-      "portable": "",
-      "car": "",
-      "default": [
-        "",
-        "",
-        ""
-      ]
-    },
+    "format": "VOL {volume}%",
+    "format-muted": "VOL mute",
     "on-click": "pavucontrol"
   },
-  "custom/power": {
-    "format": "⏻ ",
-    "tooltip": false,
-    "on-click": "loginctl terminate-user $USER"
+  "tray": {
+    "icon-size": 14,
+    "spacing": 8
   }
 }

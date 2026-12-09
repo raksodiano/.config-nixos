@@ -1,146 +1,63 @@
 * {
-  font-size: 14px;
-  border-radius: 5px;
+  font-family: JetBrainsMono Nerd Font, FontAwesome, sans-serif;
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
 }
 
 window#waybar {
-  font-family: FontAwesome, monospace;
-  background-color: transparent;
-  border-bottom: 0px;
+  background: #282828;
   color: #ebdbb2;
-  transition-property: background-color;
-  transition-duration: .5s;
-}
-
-window#waybar.hidden {
-  opacity: 0.2;
-}
-
-window#waybar.empty #window {
-  background-color: transparent;
-}
-
-.modules-right {
-  margin: 10px 10px 0 0;
-}
-
-.modules-center {
-  margin: 10px 0 0 0;
-}
-
-.modules-left {
-  margin: 10px 0 0 10px;
-}
-
-button {
-  border: none;
-}
-
-#workspaces {
-  background-color: #282828;
+  border-bottom: 2px solid #3c3836;
 }
 
 #workspaces button {
-  padding: 0 5px;
-  background-color: transparent;
+  padding: 0 8px;
   color: #ebdbb2;
-  border-radius: 0;
-}
-
-#workspaces button:first-child {
-  border-radius: 5px 0 0 5px;
-}
-
-#workspaces button:last-child {
-  border-radius: 0 5px 5px 0;
-}
-
-#workspaces button:hover {
-  color: #d79921;
+  background: transparent;
 }
 
 #workspaces button.active {
-  background-color: #665c12;
+  background: #98971a;
+  color: #282828;
 }
 
 #workspaces button.urgent {
-  background-color: #b16286;
+  background: #cc241d;
+  color: #ebdbb2;
 }
 
-#idle_inhibitor,
-#temperature,
+#window,
+#clock,
 #pulseaudio,
 #network,
-#power-profiles-daemon,
 #cpu,
 #memory,
-#custom,
-#scratchpad,
-#mode,
-#window,
-#bluetooth,
-#clock,
 #battery,
-#backlight,
-#wireplumber,
-#custom-clipboard,
-#custom-power,
-#mpd,
-#custom-media,
 #tray {
   padding: 0 10px;
-  background-color: #282828;
+  margin: 4px 2px;
+  background: #3c3836;
   color: #ebdbb2;
 }
 
-#mode {
-  background-color: #689d6a;
+#clock {
+  background: #504945;
+  color: #fabd2f;
+}
+
+#battery.warning {
+  background: #d79921;
   color: #282828;
 }
 
-#battery.charging,
-#battery.plugged {
-  background-color: #98971a;
-  color: #282828;
-}
-
-@keyframes blink {
-  to {
-    background-color: #282828;
-    color: #ebdbb2;
-  }
-}
-
-#battery.critical:not(.charging) {
-  background-color: #cc241d;
+#battery.critical {
+  background: #cc241d;
   color: #ebdbb2;
-  animation-name: blink;
-  animation-duration: 0.5s;
-  animation-timing-function: steps(12);
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
 }
 
-label:focus {
-  background-color: #000000;
-}
-
-#wireplumber.muted {
-  background-color: #458588;
-}
-
-#tray>.passive {
-  -gtk-icon-effect: dim;
-}
-
-#tray>.needs-attention {
-  -gtk-icon-effect: highlight;
-}
-
-#tray menu {
-  font-family: sans-serif;
-}
-
-#scratchpad.empty {
-  background: transparent;
+#pulseaudio.muted {
+  background: #665c54;
+  color: #a89984;
 }
