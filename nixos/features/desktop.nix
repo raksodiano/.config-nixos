@@ -48,12 +48,32 @@
       };
     };
 
+    # DMS wallpaper rotation (every 30 min).
+    systemd.user.services.dms-wallpaper-rotate = {
+      description = "Rotate DMS wallpaper";
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.dux-shell}/bin/dms ipc call wallpaper next";
+      };
+    };
+
+    systemd.user.timers.dms-wallpaper-rotate = {
+      description = "Rotate DMS wallpaper every 30 minutes";
+      wantedBy = ["timers.target"];
+      timerConfig = {
+        OnBootSec = "2min";
+        OnUnitActiveSec = "30min";
+        Persistent = true;
+      };
+    };
+
     environment.systemPackages = [
       selfpkgs.alacritty
       selfpkgs.lf
       selfpkgs.git
       selfpkgs.screenshot
       pkgs.dux-shell
+      pkgs.quickshell
       selfpkgs.mako
 
       pkgs.kitty
