@@ -13,33 +13,45 @@
       self.nixosModules.tmux
     ];
 
-    programs.niri = {
-      enable = true;
-      package = selfpkgs.niri;
-      useNautilus = false;
+    # Link Hyprland config into the user's XDG config dir (out-of-store via hjem).
+    hjem.users.${config.preferences.user.name}.files = {
+      ".config/hypr/hyprland.conf".source = "${selfpkgs.hyprland-config}/share/hyprland/hyprland.conf";
+      ".config/hypr/hyprpaper.conf".source = "${selfpkgs.hyprland-config}/share/hyprland/hyprpaper.conf";
     };
 
-    # Niri needs a display manager (or a manual `niri-session`). tuigreet is
+    programs.hyprland = {
+      enable = true;
+      xwayland.enable = true;
+      withUWSM = false;
+    };
+
+    # Hyprland needs a display manager (or a manual session). tuigreet is
     # a small TUI greeter that also supports the PAM fingerprint module.
     services.greetd = {
       enable = true;
       # tuigreet is a text greeter; keep boot messages off the VT.
       useTextGreeter = true;
       settings.default_session = {
-        # Use the upstream session helper from the wrapper, so systemd user
-        # units and the login environment are set up correctly.
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --asterisks --greeting \"labyrinth\" --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd ${selfpkgs.niri}/bin/niri-session";
+        # Use the upstream Hyprland session wrapper so the login environment
+        # and systemd user session are set up correctly.
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --asterisks --greeting \"labyrinth\" --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd ${config.programs.hyprland.package}/bin/start-hyprland";
         user = "greeter";
       };
     };
 
     environment.systemPackages = [
       selfpkgs.alacritty
-      selfpkgs.noctalia-shell
       selfpkgs.lf
       selfpkgs.git
       selfpkgs.screenshot
+      selfpkgs.waybar
+      selfpkgs.mako
 
+      pkgs.kitty
+      pkgs.hyprpaper
+      pkgs.hyprshot
+      pkgs.fuzzel
+      pkgs.networkmanagerapplet
       pkgs.pcmanfm
       pkgs.capitaine-cursors
       pkgs.bibata-cursors
@@ -53,19 +65,14 @@
       pkgs.wl-clip-persist
       pkgs.swappy
       pkgs.satty
-      pkgs.fuzzel
       pkgs.libnotify
       pkgs.swaybg
-      pkgs.xwayland-satellite
-      pkgs.usbutils
-      pkgs.pciutils
-      pkgs.lm_sensors
-      pkgs.swayidle
       pkgs.xdg-utils
       pkgs.glib.bin
       pkgs.wdisplays
       pkgs.wl-mirror
       pkgs.sioyek
+      pkgs.pavucontrol
     ];
 
     fonts.packages = with pkgs; [
@@ -80,6 +87,7 @@
       noto-fonts
       noto-fonts-color-emoji
       liberation_ttf
+      font-awesome
     ];
 
     fonts.fontconfig.defaultFonts = {

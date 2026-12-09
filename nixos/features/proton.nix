@@ -1,5 +1,5 @@
 {
-  # Noctalia proton plugins need CLI >= 1.0.5; nixpkgs ships 1.0.1.
+  # Some desktop widgets/plugins expect proton CLI >= 1.0.5; nixpkgs ships 1.0.1.
   flake.nixosModules.proton = {pkgs, ...}: {
     environment.systemPackages = [
       pkgs.proton-vpn

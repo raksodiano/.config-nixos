@@ -6,7 +6,9 @@
 | =environment.nix= | zsh bundle | Primary login shell with runtimeInputs     |
 | =lf.nix=          | lf         | previewer, colors, keymaps                 |
 | =git.nix=         | git        | author/committer identity                  |
-| =niri.nix=        | niri       | compositor config and keybinds             |
+| =hyprland/=       | config     | Hyprland config (hyprland.conf)            |
+| =waybar/=         | waybar     | wrapped Waybar config + style              |
+| =mako/=           | mako       | wrapped mako notification config           |
 | =alacritty.nix=   | alacritty  | terminal config                            |
 | =screenshot.nix=  | screenshot | region/fullscreen capture                  |
 
@@ -32,12 +34,15 @@ All wrappers use flake-parts + wrappers. Config files live next to each module.
 * git.nix
 - Sets author/committer name and email.
 
-* niri.nix
-- Wrapper-modules based config.
-- Keybinds, layout, workspaces, startup.
+* hyprland
+- Hyprland config adapted from codeDude's dotfiles (gruvbox-themed, EurKey layout).
+- The compositor is enabled through =programs.hyprland= in =nixos/features/desktop.nix=.
+
+* waybar / mako
+- Wrapped packages with local config files (Gruvbox palette) based on codeDude's dotfiles.
 
 * alacritty.nix
 - Terminal settings and theme.
 
 * screenshot.nix
-- Wraps screenshot helper used by Niri bindings.
+- Wraps screenshot helper used by bindings.

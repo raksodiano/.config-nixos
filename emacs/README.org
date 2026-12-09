@@ -4,12 +4,11 @@
 #+STARTUP: overview
 
 * Overview
-Modular vanilla Emacs config, derived from the [[https://github.com/raksodiano/.dotfiles/tree/niri][raksodiano/.dotfiles]] config
-(branch =niri=, migrated from Doom Emacs). Nix only provides the package set and
+Modular vanilla Emacs config (migrated from Doom Emacs). Nix only provides the package set and
 a symlink: =~/.config/emacs= is a hjem link to this directory, so edits need no
 system rebuild.
 
-Emacs runs as a =systemd --user= daemon (=emacs.service=). Niri's =Mod+E= opens
+Emacs runs as a =systemd --user= daemon (=emacs.service=). The compositor's =Mod+E= opens
 =emacsclient -c -a ''=.
 
 * Layout

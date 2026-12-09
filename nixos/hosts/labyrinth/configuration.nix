@@ -70,8 +70,7 @@
       firewall.enable = true;
     };
 
-    # Default DNS from the ISP (DHCP). Can be changed manually
-    # (for example from the Noctalia DNS Switcher widget).
+    # Default DNS from the ISP (DHCP). Can be changed manually.
     services.resolved = {
       enable = true;
       settings.Resolve = {
@@ -137,7 +136,7 @@
       download-buffer-size = 268435456; # 256 MiB
     };
 
-    # Noctalia uses power-profiles-daemon; keep TLP off explicitly.
+    # power-profiles-daemon is used by the desktop; keep TLP off explicitly.
     services.tlp.enable = false;
 
     zramSwap = {

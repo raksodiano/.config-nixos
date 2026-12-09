@@ -135,7 +135,7 @@ in {
       # Out-of-store link to the repo checkout.
       files.".config/emacs".source = "/home/${user}/.config-nixos/emacs";
 
-      # starts before niri and with a minimal PATH; set both.
+      # starts before the compositor and with a minimal PATH; set both.
       systemd.services.emacs = {
         description = "Emacs daemon";
         wantedBy = ["default.target"];
@@ -158,7 +158,7 @@ in {
             ]
           ));
           WAYLAND_DISPLAY = "wayland-1";
-          XDG_CURRENT_DESKTOP = "niri";
+          XDG_CURRENT_DESKTOP = "Hyprland";
           XDG_SESSION_TYPE = "wayland";
           # Disable runtime :ensure installs; deps come from the Nix closure.
           MY_NIX_EMACS = "1";

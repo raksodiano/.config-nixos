@@ -9,7 +9,7 @@
     self',
     ...
   }: {
-    # Terminal used by Niri and by the rest of the desktop.
+    # Terminal used by the desktop and by the rest of the environment.
     packages.terminal = self'.packages.alacritty;
 
     # Primary login shell. Everything listed in runtimeInputs is available
