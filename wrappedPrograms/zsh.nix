@@ -44,7 +44,9 @@
         export EDITOR=emacs
         export VISUAL=emacs
 
-        export PATH="$PATH:$HOME/bin"
+        # Volta.
+        export VOLTA_HOME="$HOME/.volta"
+        export PATH="$VOLTA_HOME/bin:$PATH:$HOME/bin"
       '';
 
     zshConfDir = pkgs.runCommand "zsh-conf" {} ''
