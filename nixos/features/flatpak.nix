@@ -17,14 +17,19 @@
       };
     };
 
-    # Install/update RustDesk from Flathub.
-    # Warn if offline.
-    system.activationScripts.rustdeskFlathub = {
-      text = ''
-        if ! ${pkgs.flatpak}/bin/flatpak install --system -y --noninteractive --or-update flathub com.rustdesk.RustDesk; then
-          echo "warning: could not install/update RustDesk from Flathub" >&2
-        fi
-      '';
+    # Install/update RustDesk from Flathub automatically when network is available.
+    systemd.services.flatpak-install-rustdesk = {
+      description = "Install/update RustDesk Flatpak from Flathub";
+      wants = ["network-online.target" "flatpak-add-flathub.service"];
+      after = ["network-online.target" "flatpak-add-flathub.service"];
+      wantedBy = ["multi-user.target"];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.flatpak}/bin/flatpak install --system -y --noninteractive --or-update flathub com.rustdesk.RustDesk";
+        Restart = "on-failure";
+        RestartSec = "30s";
+        RemainAfterExit = true;
+      };
     };
 
     environment.systemPackages = [
