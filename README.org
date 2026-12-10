@@ -40,9 +40,18 @@ wrappedPrograms/           wrapper-modules definitions (alacritty, zsh, git,
 |----------------------------+------------------------------|
 | [[file:README.org][README.org]]                 | This file: repo guide        |
 | [[file:nixos/hosts/README.org][nixos/hosts/README.org]]     | Hosts index                  |
-| [[file:wrappedPrograms/README.org][wrappedPrograms/README.org]] | Wrapped programs index       |
+| [[file:nixos/base/README.org][nixos/base/README.org]]      | Shared base options          |
+| [[file:nixos/extra/README.org][nixos/extra/README.org]]     | Optional extras              |
 | [[file:nixos/features/README.org][nixos/features/README.org]]  | NixOS features index         |
+| [[file:wrappedPrograms/README.org][wrappedPrograms/README.org]] | Wrapped programs index       |
 | [[file:emacs/README.org][emacs/README.org]]           | Emacs layout, packages, keys |
 
 All project documentation is in Org mode and English.
 
+
+* Theme
+=theme.nix= exports a Gruvbox palette as flake outputs (=self.theme= and =self.themeNoHash=).
+
+- *Use*: centralized color values that modules/wrappers can reference instead of duplicating hex colors.
+- *Remnant*: it remains from an earlier, more theme-centered setup.
+- *Why it is still used*: wrapped programs (currently Alacritty) still consume =self.theme=, so it keeps a single source of truth for those colors.

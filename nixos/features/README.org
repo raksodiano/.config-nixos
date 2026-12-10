@@ -37,3 +37,13 @@ lazydocker
 lazyssh
 gpg-tui
 #+end_src
+
+** Nix tooling
+Nix development tools are provided by =nixos/features/nix.nix= (formatter, lint, LSP, and helpers such as =alejandra=, =statix=, =deadnix=, =nil=, =nixd=, =nh=).
+
+#+begin_src sh
+alejandra .
+statix check .
+deadnix .
+nix flake check
+#+end_src
