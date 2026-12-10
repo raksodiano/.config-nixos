@@ -4,6 +4,8 @@
 #+OPTIONS: toc:2 num:nil
 #+STARTUP: overview
 
+#+HTML: <div align="center"><img src="assets/dotfiles-logo.svg" alt="Dotfiles Logo" width="280" /></div>
+
 * Overview
 Personal NixOS flake built with flake-parts and recursive imports. It uses wrapper-modules for
 selected applications and hjem for user files. Host-specific package selection, desktop stack,
@@ -44,27 +46,3 @@ wrappedPrograms/           wrapper-modules definitions (alacritty, zsh, git,
 
 All project documentation is in Org mode and English.
 
-* Build and switch
-#+begin_src sh
-cd ~/.config-nixos
-
-# Evaluate and build without activating:
-nixos-rebuild build --flake .#<host>
-
-# Activate:
-sudo nixos-rebuild switch --flake .#<host>
-
-# <host> is a directory under nixos/hosts/.
-#+end_src
-
-Keep the previous generation in the boot menu until the new one has been verified.
-
-* Updating
-#+begin_src sh
-cd ~/.config-nixos
-nix flake update
-sudo nixos-rebuild switch --flake .#<host>
-#+end_src
-
-Garbage collection runs weekly and keeps 14 days of history. =nh= is available as
-a convenience wrapper.
