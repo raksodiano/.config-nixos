@@ -1,5 +1,5 @@
-# Emacs package set, daemon, Elisp symlink.
-# Elisp config lives in ./emacs (out-of-store hjem link): edit it freely.
+# Emacs package and daemon config.
+# Elisp config is linked from ./emacs.
 {inputs, ...}: let
   grammars = [
     "bash"
@@ -24,11 +24,7 @@
     "yaml"
   ];
 
-  # emacs-overlay supplies a daily MELPA/ELPA snapshot and newer Emacs builds.
-  # Applied over the pinned nixpkgs so the rest of the system stays on 26.05.
-  # The overlay's input is followed to nixpkgs (stable) for consistency; drop
-  # `inputs.nixpkgs.follows = "nixpkgs"` in flake.nix to get cache hits from
-  # nix-community.cachix.org (at the cost of an unstable base).
+  # Emacs overlay over pinned nixpkgs.
   mkPkgs = system:
     import inputs.nixpkgs {
       inherit system;
@@ -36,8 +32,7 @@
       overlays = [inputs.emacs-overlay.overlays.default];
     };
 
-  # Aggregate every init.d module into one file so
-  # emacsWithPackagesFromUsePackage can resolve the :ensure declarations.
+  # Combine init.d modules for package resolution.
   mkEmacsConfig = pkgs:
     pkgs.runCommand "emacs-config-aggregate.el" {} ''
       ${pkgs.findutils}/bin/find ${../../emacs/init.d} -type f -name '*.el' -print0 \
@@ -75,7 +70,7 @@ in {
     user = config.preferences.user.name;
     emacs = mkEmacs pkgs.stdenv.hostPlatform.system;
   in {
-    # Emacs 30.2 (cached) + every app the config calls.
+    # Emacs and related tools.
     environment.systemPackages = [
       emacs
       pkgs.ripgrep
@@ -100,7 +95,7 @@ in {
       pkgs.go
       pkgs.clang-tools
 
-      # Emacs integrations: secrets, export, formatting, LSP servers.
+      # Emacs integrations and language servers.
       pkgs.gnupg
       pkgs.pandoc
       pkgs.black
@@ -116,7 +111,7 @@ in {
       pkgs.vscode-langservers-extracted
       pkgs.direnv
 
-      # DAP adapters for dape.
+      # DAP adapters.
       pkgs.python3Packages.debugpy
       pkgs.delve
       pkgs.lldb
@@ -125,25 +120,25 @@ in {
       (pkgs.php.withExtensions (_: [pkgs.php.extensions.xdebug]))
     ];
 
-    # gpg-agent for pass and the .gpg files of ~/.secrets (EPA).
+    # gpg-agent for pass and encrypted secrets.
     programs.gnupg.agent = {
       enable = true;
       pinentryPackage = pkgs.pinentry-gnome3;
     };
 
     hjem.users.${user} = {
-      # Out-of-store link to the repo checkout.
+      # Link Emacs config from this repo.
       files.".config/emacs".source = "/home/${user}/.config-nixos/emacs";
 
-      # Starts before the graphical session and with a minimal PATH; set both.
+      # Start Emacs daemon with explicit PATH.
       systemd.services.emacs = {
         description = "Emacs daemon";
         after = ["graphical-session.target"];
         partOf = ["graphical-session.target"];
         wantedBy = ["graphical-session.target"];
         environment = {
-          # Absolute PATH: systemd Environment= does not expand $HOME/$USER.
-          # Include common user bins so CLI agents are discoverable by Emacs.
+          # Use absolute PATH (systemd does not expand $HOME/$USER).
+          # Include user bin paths for CLI tools.
           PATH = lib.mkForce (lib.concatStringsSep ":" (
             map (profile: "${profile}/bin") config.environment.profiles
             ++ [
@@ -160,9 +155,9 @@ in {
             ]
           ));
           WAYLAND_DISPLAY = "wayland-1";
-          XDG_CURRENT_DESKTOP = "KDE";
+          XDG_CURRENT_DESKTOP = "GNOME";
           XDG_SESSION_TYPE = "wayland";
-          # Disable runtime :ensure installs; deps come from the Nix closure.
+          # Disable runtime package installs; Nix provides deps.
           MY_NIX_EMACS = "1";
         };
         serviceConfig = {
