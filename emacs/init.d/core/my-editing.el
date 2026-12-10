@@ -64,10 +64,6 @@
   (undo-limit (* 64 1024 1024))
   (undo-strong-limit (* 128 1024 1024)))
 
-(with-eval-after-load 'meow
-  ;; `meow-undo' runs `meow--kbd-undo'; point it at undo-fu.
-  (setq meow--kbd-undo "C-/")
-  (define-key meow-normal-state-keymap (kbd "C-/") #'undo-fu-only-undo))
 
 (use-package undo-fu-session
   :ensure t
