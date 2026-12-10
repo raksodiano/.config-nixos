@@ -1,0 +1,15 @@
+#+TITLE: Base
+#+LANGUAGE: en
+#+OPTIONS: toc:nil num:nil
+#+STARTUP: overview
+
+Base NixOS modules that define shared options used by hosts and other modules.
+
+* Modules
+| File              | Module                           | Purpose                                                                                   |
+|-------------------+----------------------------------+-------------------------------------------------------------------------------------------|
+| =user.nix=        | =flake.nixosModules.base=        | Defines =preferences.user.name= (main system user).                                       |
+| =persistence.nix= | =flake.nixosModules.persistence= | Placeholder options for a future btrfs/impermanence setup (directories/files to persist). |
+
+* Notes
+- These modules declare options/placeholders; host- or feature-specific behavior is enabled elsewhere.
