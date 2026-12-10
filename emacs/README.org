@@ -1,14 +1,16 @@
 #+TITLE: Emacs configuration
+#+SUBTITLE: Personal Emacs setup
 #+LANGUAGE: en
 #+OPTIONS: toc:2 num:nil
 #+STARTUP: overview
 
 * Overview
-Modular vanilla Emacs config (migrated from Doom Emacs). Nix only provides the package set and
+Modular vanilla Emacs config, derived from the [[https://github.com/raksodiano/.dotfiles/tree/niri][raksodiano/.dotfiles]] config
+(branch =niri=, migrated from Doom Emacs). Nix only provides the package set and
 a symlink: =~/.config/emacs= is a hjem link to this directory, so edits need no
 system rebuild.
 
-Emacs runs as a =systemd --user= daemon (=emacs.service=). The compositor's =Mod+E= opens
+Emacs runs as a =systemd --user= daemon (=emacs.service=). Niri's =Mod+E= opens
 =emacsclient -c -a ''=.
 
 * Layout
@@ -67,21 +69,21 @@ dirvish, tabs, and the modeline.
 Leader keys: =SPC= in Meow normal/motion state, or =C-c m= globally. =M-SPC=
 opens the Meow keypad. =which-key= lists the available prefixes.
 
-| Key          | Command                    |
-|---+---|
-| =SPC SPC=    | =consult-buffer=           |
-| =SPC s s=    | =consult-ripgrep=          |
-| =SPC g g=    | =magit-status=             |
-| =SPC o e=    | =elfeed=                   |
-| =SPC o j=    | =jabber-connect-all=       |
-| =SPC o t=    | toggle vterm               |
-| =SPC x w=    | =writeroom-mode=           |
-| =SPC TAB n=  | new workspace              |
-| =SPC TAB .=  | switch workspace           |
-| =SPC q s=    | save session               |
-| =C-c g=      | =magit-status=             |
-| =C-c p p=    | =project-switch-project=   |
-| =C-t=        | new workspace              |
+| Key         | Command                  |
+|-------------+--------------------------|
+| =SPC SPC=   | =consult-buffer=         |
+| =SPC s s=   | =consult-ripgrep=        |
+| =SPC g g=   | =magit-status=           |
+| =SPC o e=   | =elfeed=                 |
+| =SPC o j=   | =jabber-connect-all=     |
+| =SPC o t=   | toggle vterm             |
+| =SPC x w=   | =writeroom-mode=         |
+| =SPC TAB n= | new workspace            |
+| =SPC TAB .= | switch workspace         |
+| =SPC q s=   | save session             |
+| =C-c g=     | =magit-status=           |
+| =C-c p p=   | =project-switch-project= |
+| =C-t=       | new workspace            |
 
 * Org
 Directories are created on demand: =~/Org= (agenda, notes, journal),
