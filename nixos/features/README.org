@@ -1,4 +1,8 @@
 #+TITLE: NixOS features
+#+SUBTITLE: Reusable NixOS modules
+#+LANGUAGE: en
+#+OPTIONS: toc:2 num:nil
+#+STARTUP: overview
 
 Reusable NixOS modules. Each file defines =flake.nixosModules.<name>=.
 

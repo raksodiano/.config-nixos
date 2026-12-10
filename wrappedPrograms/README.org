@@ -1,4 +1,8 @@
 #+TITLE: Wrapped programs
+#+SUBTITLE: Wrapped package definitions
+#+LANGUAGE: en
+#+OPTIONS: toc:2 num:nil
+#+STARTUP: overview
 
 | File              | Package     | Notes                                                     |
 |-------------------+-------------+-----------------------------------------------------------|

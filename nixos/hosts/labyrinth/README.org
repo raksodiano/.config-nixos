@@ -1,0 +1,66 @@
+#+TITLE: labyrinth
+#+SUBTITLE: Lenovo ThinkPad T480 host
+#+LANGUAGE: en
+#+OPTIONS: toc:2 num:nil
+#+STARTUP: overview
+
+Host configuration for a Lenovo ThinkPad T480.
+
+* Overview
+- Hostname: =labyrinth=
+- Platform: =x86_64-linux=
+- NixOS module: =flake.nixosModules.hostLabyrinth=
+- Flake output: =nixosConfigurations.labyrinth=
+
+* Hardware
+- Base hardware profile: =inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t480=
+- CPU microcode updates enabled for Intel.
+- Intel graphics enabled (including 32-bit support) with =intel-media-driver=.
+- Bluetooth enabled (powered on boot, not discoverable).
+- Fingerprint support enabled via =nixos/features/fingerprint.nix=.
+- Trackpad/libinput enabled (tapping disabled, natural scrolling disabled).
+
+* Storage and boot
+- Disk layout (current): existing LUKS2 + ext4 (no repartition).
+- Root: =/dev/mapper/luks-52d75fd7-0a4f-49b1-9386-60b19cbbe0f5= (ext4, =noatime=).
+- LUKS device: =/dev/disk/by-uuid/52d75fd7-0a4f-49b1-9386-60b19cbbe0f5= (TRIM allowed; TPM2 auto unlock with passphrase fallback).
+- Boot/ESP: =/dev/disk/by-uuid/5F2A-420C= (vfat, mounted at =/boot=).
+- Bootloader: systemd-boot (5 generations kept), EFI variables enabled.
+- Initrd: systemd initrd with TPM2 enabled.
+- Boot UX: Plymouth enabled, quiet kernel param.
+
+* Networking
+- NetworkManager enabled.
+- Wi-Fi/Ethernet MAC addresses randomized.
+- Firewall enabled.
+- =systemd-resolved= enabled (DNSSEC allow-downgrade, opportunistic DoT).
+
+* Desktop and services
+- Desktop session: GNOME + GDM (Wayland).
+- Audio/input/desktop stack comes from imported feature modules (e.g. =desktop=, =pipewire=).
+- Printing: CUPS enabled on localhost only (=startWhenNeeded=).
+- fstrim enabled.
+
+* Memory and performance
+- zram swap enabled (zstd, 75% memory, priority 100).
+- Disk swapfile fallback: =/swapfile= (16 GiB, priority 10).
+- systemd-oomd enabled; earlyoom disabled.
+- TLP disabled (power-profiles-daemon path).
+- Nix build tuning: =max-jobs = 2=, =cores = 4=.
+
+* Imported modules
+The host imports shared base/desktop/tool/system feature modules, including:
+=base=, =general=, =desktop=, =gnome=, =vscodium=, =emacs=, =power=, =fingerprint=,
+=security=, =passwordStore=, =encryption=, =messaging=, =proton=, =syncthing=, =remote=,
+=media=, =gaming=, =obs=, =flatpak=, =podman=, =llama-cpp=, =localsend=, =appimage=,
+=android=, =office=.
+
+* Files
+- =configuration.nix=: host module, services, boot/network/hardware policy.
+- =hardware-configuration.nix=: scanned hardware/filesystems/LUKS configuration.
+- =disko.nix.example=: inactive reference layout for a future btrfs + impermanence reinstall.
+
+* Build
+#+begin_src sh
+sudo nixos-rebuild switch --flake .#labyrinth
+#+end_src

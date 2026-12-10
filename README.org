@@ -35,12 +35,13 @@ wrappedPrograms/           wrapper-modules definitions (alacritty, zsh, git,
 - Emacs load order lives in =emacs/init.el=, not in filenames.
 
 * Documentation
-| File                       | Contents                       |
-|----------------------------+--------------------------------|
-| [[file:README.org][README.org]]                 | This file: repo and host guide |
-| [[file:wrappedPrograms/README.org][wrappedPrograms/README.org]] | Wrapped programs index         |
-| [[file:nixos/features/README.org][nixos/features/README.org]]  | NixOS features index           |
-| [[file:emacs/README.org][emacs/README.org]]           | Emacs layout, packages, keys   |
+| File                             | Contents                       |
+|----------------------------------+--------------------------------|
+| [[file:README.org][README.org]]                       | This file: repo and host guide |
+| [[file:nixos/hosts/labyrinth/README.org][nixos/hosts/labyrinth/README.org]] | Labyrinth host documentation   |
+| [[file:wrappedPrograms/README.org][wrappedPrograms/README.org]]       | Wrapped programs index         |
+| [[file:nixos/features/README.org][nixos/features/README.org]]        | NixOS features index           |
+| [[file:emacs/README.org][emacs/README.org]]                 | Emacs layout, packages, keys   |
 
 All project documentation is in Org mode and English.
 

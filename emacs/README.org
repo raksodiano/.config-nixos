@@ -1,4 +1,5 @@
 #+TITLE: Emacs configuration
+#+SUBTITLE: Personal Emacs setup
 #+LANGUAGE: en
 #+OPTIONS: toc:2 num:nil
 #+STARTUP: overview
