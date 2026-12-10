@@ -1,0 +1,17 @@
+#+TITLE: Extra
+#+LANGUAGE: en
+#+OPTIONS: toc:nil num:nil
+#+STARTUP: overview
+
+Optional NixOS modules. Import them only when the host needs them.
+
+* Modules
+| File               | Module                                  | Purpose                                                                                                         |
+|--------------------+-----------------------------------------+-----------------------------------------------------------------------------------------------------------------|
+| =hjem.nix=         | =flake.nixosModules.extra_hjem=         | Enables hjem for the main user and sets =clobberByDefault=.                                                     |
+| =impermanence.nix= | =flake.nixosModules.extra_impermanence= | Impermanence wiring for an ephemeral root + =/persist= layout (used with the persistence options).              |
+| =sops.nix=         | =flake.nixosModules.extra_sops=         | sops-nix integration (default secrets file/key path); secrets/values are host-specific and not documented here. |
+
+* Notes
+- =sops.nix= expects an age key at =/home/<user>/.config/sops/age/keys.txt= and a default secrets file at =secrets/secrets.yaml= (relative to the repo). Define actual secrets per host/use case.
+- =impermanence.nix= is intended for a planned btrfs/impermanence migration; do not enable it on hosts that were not prepared for it.

@@ -1,23 +1,22 @@
 #+TITLE: NixOS features
+#+SUBTITLE: Reusable NixOS modules
+#+LANGUAGE: en
+#+OPTIONS: toc:2 num:nil
+#+STARTUP: overview
 
 Reusable NixOS modules. Each file defines =flake.nixosModules.<name>=.
 
 | Group   | Examples                   | Purpose                          |
 |---------+----------------------------+----------------------------------|
 | base    | general, home, nix         | User, shell, hjem, Nix settings  |
-| desktop | gtk, wallpaper             | Desktop, themes, wallpaper       |
-| tools   | emacs, tmux, media, office | Editor, terminal mux, media, SQL |
+| desktop | gnome, gtk, desktop        | Desktop environment and theming  |
+| tools   | emacs, tmux, media, office | Editor, terminal mux, apps       |
 | system  | power, security, tailscale | Power, firewall, VPN, networking |
 
-* Desktop notes
-- =Mod+Return= opens alacritty; =Mod+E= opens emacsclient.
-- Hyprland uses =hyprpaper= for wallpaper (see =wrappedPrograms/hyprland.nix=).
-- DMS (DankMaterialShell) + Mako provide the shell/bar and notifications.
-- UI changes should be made in DMS settings and in =wrappedPrograms/mako=.
-- tmux plugins are declared in =tmux.nix=; TPM pinned in =home.nix=.
-- Session locks after 15 minutes (=swayidle=).
-- Screenshots stored in =~/Pictures/Screenshots=.
-- Firewall enabled; randomized MAC; DNSSEC + opportunistic DoT.
+* Notes
+- GNOME + GDM provide the desktop session (Wayland).
+- tmux plugins are declared in =nixos/features/tmux.nix=; TPM is pinned in =nixos/features/home.nix=.
+- The firewall is enabled; Wi-Fi/Ethernet MAC addresses are randomized; DNS uses DNSSEC (allow-downgrade) with opportunistic DoT.
 
 * Usage notes
 
@@ -25,7 +24,7 @@ Reusable NixOS modules. Each file defines =flake.nixosModules.<name>=.
 #+begin_src sh
 lazysql "postgres://user:pass@localhost:5432/dbname?sslmode=disable"
 harlequin "postgres://user:pass@localhost:5432/dbname"
-harlequin -a sqlite /ruta/a/base.db
+harlequin -a sqlite /path/to/db.sqlite
 #+end_src
 
 ** Podman TUI
@@ -33,9 +32,18 @@ harlequin -a sqlite /ruta/a/base.db
 lazydocker
 #+end_src
 
-** SSH and security TUIs
+** SSH and GPG TUIs
 #+begin_src sh
 lazyssh
-lazytrivy
 gpg-tui
+#+end_src
+
+** Nix tooling
+Nix development tools are provided by =nixos/features/nix.nix= (formatter, lint, LSP, and helpers such as =alejandra=, =statix=, =deadnix=, =nil=, =nixd=, =nh=).
+
+#+begin_src sh
+alejandra .
+statix check .
+deadnix .
+nix flake check
 #+end_src
