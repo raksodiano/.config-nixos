@@ -1,13 +1,13 @@
 #+TITLE: Personal NixOS flake
-#+SUBTITLE: Initial setup for NixOS 26.05
+#+SUBTITLE: Flake-based NixOS configuration
 #+LANGUAGE: en
 #+OPTIONS: toc:2 num:nil
 #+STARTUP: overview
 
 * Overview
-Personal NixOS 26.05 flake. The architecture follows [[https://github.com/vimjoyer/nixconf][vimjoyer/nixconf]]: flake-parts with recursive imports,
-wrapper-modules for most applications, and hjem for user files. Package selection, desktop stack,
-and hardware configuration are specific to this machine.
+Personal NixOS flake built with flake-parts and recursive imports. It uses wrapper-modules for
+selected applications and hjem for user files. Host-specific package selection, desktop stack,
+and hardware configuration live under =nixos/hosts/<name>/=.
 
 * Layout
 #+begin_example
@@ -21,8 +21,7 @@ emacs/                     mutable Emacs config; ~/.config/emacs is a hjem
 nixos/base/                options shared by hosts (user, persistence placeholders)
 nixos/extra/               optional extras (hjem, impermanence)
 nixos/features/            reusable NixOS modules
-nixos/hosts/labyrinth/     active host, hardware scan, and an inactive
-                           btrfs/impermanence disko example
+nixos/hosts/<name>/        one directory per host (configuration, hardware, host README)
 
 wrappedPrograms/           wrapper-modules definitions (alacritty, zsh, git,
                            ai-agents, environment)
@@ -35,34 +34,15 @@ wrappedPrograms/           wrapper-modules definitions (alacritty, zsh, git,
 - Emacs load order lives in =emacs/init.el=, not in filenames.
 
 * Documentation
-| File                             | Contents                       |
-|----------------------------------+--------------------------------|
-| [[file:README.org][README.org]]                       | This file: repo and host guide |
-| [[file:nixos/hosts/labyrinth/README.org][nixos/hosts/labyrinth/README.org]] | Labyrinth host documentation   |
-| [[file:wrappedPrograms/README.org][wrappedPrograms/README.org]]       | Wrapped programs index         |
-| [[file:nixos/features/README.org][nixos/features/README.org]]        | NixOS features index           |
-| [[file:emacs/README.org][emacs/README.org]]                 | Emacs layout, packages, keys   |
+| File                       | Contents                     |
+|----------------------------+------------------------------|
+| [[file:README.org][README.org]]                 | This file: repo guide        |
+| [[file:nixos/hosts/README.org][nixos/hosts/README.org]]     | Hosts index                  |
+| [[file:wrappedPrograms/README.org][wrappedPrograms/README.org]] | Wrapped programs index       |
+| [[file:nixos/features/README.org][nixos/features/README.org]]  | NixOS features index         |
+| [[file:emacs/README.org][emacs/README.org]]           | Emacs layout, packages, keys |
 
 All project documentation is in Org mode and English.
-
-* Host facts
-| Item     | Value                                                       |
-|----------+-------------------------------------------------------------|
-| Hostname | =labyrinth=                                                 |
-| User     | =raksodiano=                                                |
-| Timezone | =America/Bogota=                                            |
-| Locale   | =en_US.UTF-8=; =LC_TIME=en_GB.UTF-8= (24 h, Monday first)   |
-| Keyboard | EurKey (=eu=)                                               |
-| Disk     | Existing LUKS2 + ext4 (no repartition)                      |
-| Boot     | systemd-boot, Plymouth, systemd in initrd with TPM2 support |
-| Desktop  | GNOME + GDM (Wayland)                                       |
-| Shell    | zsh (Nix wrapper) + starship                                |
-| Terminal | Alacritty + tmux                                            |
-| Editor   | Emacs (pgtk) with vterm, pdf-tools, and tree-sitter; daemon |
-| Printing | CUPS on localhost                                           |
-
-The existing LUKS passphrase is preserved because =users.mutableUsers = true= and
-the password lives in =/etc/shadow=. No secrets are stored in this repository.
 
 * Build and switch
 #+begin_src sh
@@ -74,34 +54,10 @@ nixos-rebuild build --flake .#<host>
 # Activate:
 sudo nixos-rebuild switch --flake .#<host>
 
-# <host> is a directory under nixos/hosts/ (e.g. labyrinth).
+# <host> is a directory under nixos/hosts/.
 #+end_src
 
 Keep the previous generation in the boot menu until the new one has been verified.
-If the password is ever lost or needs to be changed:
-
-#+begin_src sh
-passwd
-#+end_src
-
-* Post-install steps
-** Fingerprint (Synaptics on the T480)
-#+begin_src sh
-fprintd-enroll
-# then test it
-fprintd-verify
-#+end_src
-
-=fprintd= is enabled for =sudo=, =login=, and =greetd=.
-
-** Flatpak
-#+begin_src sh
-flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-#+end_src
-
-** TPM2 LUKS unlock (optional)
-The initrd already enables systemd and TPM2. Enroll the token manually after the
-first boot with =systemd-cryptenroll=; keep the existing passphrase as a fallback.
 
 * Updating
 #+begin_src sh
@@ -112,15 +68,3 @@ sudo nixos-rebuild switch --flake .#<host>
 
 Garbage collection runs weekly and keeps 14 days of history. =nh= is available as
 a convenience wrapper.
-
-* Migration path to btrfs + impermanence
-This repository currently uses ext4 on LUKS. A future migration to btrfs +
-impermanence is prepared but disabled:
-
-- =nixos/hosts/labyrinth/disko.nix.example=: untested reference layout (btrfs on
-  LUKS, =tmpfs= root, =/persist= subvolume).
-- =nixos/base/persistence.nix= and =nixos/extra/impermanence.nix=: inactive
-  modules for state tracking and ephemeral root.
-
-None of these are imported by the active host. Enable them only during a
-planned reinstall, after validating the disko layout and backups.

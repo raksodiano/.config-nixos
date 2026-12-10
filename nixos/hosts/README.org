@@ -1,0 +1,22 @@
+#+TITLE: Hosts
+#+LANGUAGE: en
+#+OPTIONS: toc:nil num:nil
+#+STARTUP: overview
+
+Host-specific configurations live in one directory per host under =nixos/hosts/<name>/=.
+
+* Existing hosts
+| Documentation                    | Notes                                 |
+|----------------------------------+---------------------------------------|
+| [[file:labyrinth/README.org][nixos/hosts/labyrinth/README.org]] | Lenovo ThinkPad T480 (=x86_64-linux=) |
+
+* Adding a host
+Create =nixos/hosts/<name>/= with at least:
+- =configuration.nix= (host module and =nixosConfigurations.<name>= output)
+- =hardware-configuration.nix=
+- =README.org= (host-specific facts and setup steps)
+
+Then build with:
+#+begin_src sh
+sudo nixos-rebuild switch --flake .#<name>
+#+end_src
