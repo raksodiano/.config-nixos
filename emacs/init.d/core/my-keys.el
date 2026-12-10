@@ -1,5 +1,5 @@
 ;;; my-keys.el -*- lexical-binding: t; -*-
-;;; my-keys.el --- Modal editing with Meow & leader keys  -*- lexical-binding: t; -*-
+;;; my-keys.el --- Modal editing with Evil & leader keys  -*- lexical-binding: t; -*-
 
 ;;; Code:
 
@@ -11,39 +11,34 @@
       use-package-always-update-on-changelog nil
       use-package-always-pin nil)
 
-;;; ### Meow
+;;; ### Evil
 
-(use-package meow
+(use-package evil
   :ensure t
+  :init
+  (setq evil-want-integration t
+        evil-want-keybinding nil
+        evil-want-C-i-jump nil
+        evil-undo-system 'undo-fu)
   :config
-  (setq meow-cheatsheet-layout meow-cheatsheet-layout-qwerty)
-
-  (apply #'meow-define-keys
-         'motion
-         '(("j" . meow-next)
-    ("k" . meow-prev)
-    ("l" . meow-right)
-    ("h" . meow-left)
-    ("w" . my/doom-forward-word)
-    ("e" . forward-word)
-    ("b" . my/doom-backward-word)
-    ("W" . my/doom-forward-WORD)
-    ("E" . my/doom-forward-WORD-end)
-    ("B" . my/doom-backward-WORD)
-    ("0" . move-beginning-of-line)
-    ("^" . my/doom-first-nonblank)
-    ("$" . move-end-of-line)
-    ("gg" . beginning-of-buffer)
-    ("G" . end-of-buffer)
-    ("{" . backward-paragraph)
-    ("}" . forward-paragraph)
-    ("[" . beginning-of-defun)
-    ("]" . end-of-defun)
-    ("%" . my/doom-match-paren)
-    ("/" . isearch-forward)
-    ("*" . my/doom-search-symbol-forward)
-    ("#" . my/doom-search-symbol-backward)
-    ("C-v" . rectangle-mark-mode)))
+  ;; Initial state per major mode (mirrors previous Meow setup).
+  (dolist (entry '((vterm-mode . insert)
+                   (term-mode . insert)
+                   (eshell-mode . insert)
+                   (comint-mode . insert)
+                   (special-mode . motion)
+                   (magit-mode . motion)
+                   (dired-mode . motion)
+                   (wdired-mode . normal)
+                   (elfeed-search-mode . motion)
+                   (elfeed-show-mode . motion)
+                   (pdf-view-mode . motion)
+                   (nov-mode . motion)
+                   (org-agenda-mode . motion)
+                   ;; Read-only dashboard: motion keeps local keys.
+                   (dashboard-mode . motion)
+                   (my/projects-mode . motion)))
+    (evil-set-initial-state (car entry) (cdr entry)))
 
   (defvar my/doom-g-map (make-sparse-keymap)
     "Keymap for the Doom-style g prefix.")
@@ -63,6 +58,13 @@
   (define-key my/doom-z-map "z" #'my/doom-centered-middle)
   (define-key my/doom-z-map "t" #'my/doom-set-window-top)
   (define-key my/doom-z-map "b" #'my/doom-set-window-bottom)
+  ;; Folding (treesit-fold).
+  (define-key my/doom-z-map "a" #'treesit-fold-toggle)
+  (define-key my/doom-z-map "c" #'treesit-fold-close)
+  (define-key my/doom-z-map "o" #'treesit-fold-open)
+  (define-key my/doom-z-map "O" #'treesit-fold-open-recursively)
+  (define-key my/doom-z-map "m" #'treesit-fold-close-all)
+  (define-key my/doom-z-map "r" #'treesit-fold-open-all)
 
   (defvar my/doom-m-map (make-sparse-keymap)
     "Keymap for named marks.")
@@ -78,125 +80,127 @@
                    (interactive)
                    (point-to-register ,(+ 65 i)))))
 
-  (apply #'meow-normal-define-key
-         '(("h" . meow-left)
-     ("j" . meow-next)
-     ("k" . meow-prev)
-     ("l" . meow-right)
+  ;; Motion state bindings.
+  (evil-define-key 'motion 'global
+    (kbd "j") #'evil-next-line
+    (kbd "k") #'evil-previous-line
+    (kbd "l") #'evil-forward-char
+    (kbd "h") #'evil-backward-char
+    (kbd "w") #'my/doom-forward-word
+    (kbd "e") #'forward-word
+    (kbd "b") #'my/doom-backward-word
+    (kbd "W") #'my/doom-forward-WORD
+    (kbd "E") #'my/doom-forward-WORD-end
+    (kbd "B") #'my/doom-backward-WORD
+    (kbd "0") #'move-beginning-of-line
+    (kbd "^") #'my/doom-first-nonblank
+    (kbd "$") #'move-end-of-line
+    (kbd "g") my/doom-g-map
+    (kbd "G") #'end-of-buffer
+    (kbd "{") #'backward-paragraph
+    (kbd "}") #'forward-paragraph
+    (kbd "[") #'beginning-of-defun
+    (kbd "]") #'end-of-defun
+    (kbd "%") #'my/doom-match-paren
+    (kbd "/") #'isearch-forward
+    (kbd "*") #'my/doom-search-symbol-forward
+    (kbd "#") #'my/doom-search-symbol-backward
+    (kbd "C-v") #'rectangle-mark-mode)
 
-     ("0" . move-beginning-of-line)
-     ("^" . my/doom-first-nonblank)
-     ("$" . move-end-of-line)
-     ("gg" . beginning-of-buffer)
-     ("G" . end-of-buffer)
+  ;; Normal state bindings (custom Doom-style layer).
+  (evil-define-key 'normal 'global
+    (kbd "h") #'evil-backward-char
+    (kbd "j") #'evil-next-line
+    (kbd "k") #'evil-previous-line
+    (kbd "l") #'evil-forward-char
 
-     ("1" . meow-digit-argument)
-     ("2" . meow-digit-argument)
-     ("3" . meow-digit-argument)
-     ("4" . meow-digit-argument)
-     ("5" . meow-digit-argument)
-     ("6" . meow-digit-argument)
-     ("7" . meow-digit-argument)
-     ("8" . meow-digit-argument)
-     ("9" . meow-digit-argument)
-     ("-" . negative-argument)
+    (kbd "0") #'move-beginning-of-line
+    (kbd "^") #'my/doom-first-nonblank
+    (kbd "$") #'move-end-of-line
+    (kbd "G") #'end-of-buffer
 
-     ("a" . meow-append)
-     ("A" . my/doom-append-line)
-     ("c" . my/doom-operator-change)
-     ("d" . my/doom-operator-delete)
-     ("D" . kill-line)
-     ("e" . forward-word)
-     ("E" . my/doom-forward-WORD-end)
-     ("f" . my/doom-find-forward)
-     ("F" . my/doom-find-backward)
-     ("G" . end-of-buffer)
-     ("i" . meow-insert)
-     ("I" . my/doom-insert-line)
-     ("j" . meow-next)
-     ("J" . join-line)
-     ("k" . meow-prev)
-     ("K" . help-at-point)
-     ("l" . meow-right)
-     ("n" . isearch-repeat-forward)
-     ("N" . isearch-repeat-backward)
-     ("o" . my/doom-open-below)
-     ("O" . my/doom-open-above)
-     ("p" . my/doom-paste-after)
-     ("P" . meow-yank)
-     ("q" . keyboard-macro-start-or-end-recording)
-     ("@" . call-last-kbd-macro)
-     ("r" . my/doom-replace-char)
-     ("R" . overwrite-mode)
-     ("s" . my/doom-substitute)
-     ("t" . my/doom-till-forward)
-     ("T" . my/doom-till-backward)
-     (";" . my/doom-repeat-find)
-     ("," . my/doom-repeat-find-reverse)
-     ("." . repeat)
+    (kbd "1") #'digit-argument
+    (kbd "2") #'digit-argument
+    (kbd "3") #'digit-argument
+    (kbd "4") #'digit-argument
+    (kbd "5") #'digit-argument
+    (kbd "6") #'digit-argument
+    (kbd "7") #'digit-argument
+    (kbd "8") #'digit-argument
+    (kbd "9") #'digit-argument
+    (kbd "-") #'negative-argument
 
-     ("u" . undo-fu-only-undo)
-     ("U" . meow-undo-in-selection)
-     ("v" . meow-right-expand)
-     ("V" . meow-line-expand)
-     ("C-v" . rectangle-mark-mode)
-     ("w" . my/doom-forward-word)
-     ("W" . my/doom-forward-WORD)
-     ("x" . delete-char)
-     ("X" . delete-backward-char)
-     ("y" . my/doom-operator-copy)
-     ("Y" . my/doom-yank-to-eol)
-     ("[" . beginning-of-defun)
-     ("]" . end-of-defun)
-     ("{" . backward-paragraph)
-     ("}" . forward-paragraph)
-     ("%" . my/doom-match-paren)
-     ("*" . my/doom-search-symbol-forward)
-     ("#" . my/doom-search-symbol-backward)
-     ("'" . my/doom-jump-mark)
-     ("`" . my/doom-jump-mark)
-     ("<escape>" . meow-keyboard-quit)))
-  (define-key meow-normal-state-keymap (kbd "g") my/doom-g-map)
-  (define-key meow-normal-state-keymap (kbd "z") my/doom-z-map)
-  (define-key meow-normal-state-keymap (kbd "m") my/doom-m-map)
+    (kbd "a") #'evil-append
+    (kbd "A") #'my/doom-append-line
+    (kbd "b") #'my/doom-backward-word
+    (kbd "B") #'my/doom-backward-WORD
+    (kbd "c") #'my/doom-operator-change
+    (kbd "d") #'my/doom-operator-delete
+    (kbd "D") #'kill-line
+    (kbd "e") #'forward-word
+    (kbd "E") #'my/doom-forward-WORD-end
+    (kbd "f") #'my/doom-find-forward
+    (kbd "F") #'my/doom-find-backward
+    (kbd "i") #'evil-insert
+    (kbd "I") #'my/doom-insert-line
+    (kbd "J") #'join-line
+    (kbd "K") #'help-at-point
+    (kbd "n") #'isearch-repeat-forward
+    (kbd "N") #'isearch-repeat-backward
+    (kbd "o") #'my/doom-open-below
+    (kbd "O") #'my/doom-open-above
+    (kbd "p") #'my/doom-paste-after
+    (kbd "P") #'evil-paste-before
+    (kbd "q") #'kmacro-start-macro-or-insert-counter
+    (kbd "@") #'kmacro-end-or-call-macro
+    (kbd "r") #'my/doom-replace-char
+    (kbd "R") #'overwrite-mode
+    (kbd "s") #'my/doom-substitute
+    (kbd "t") #'my/doom-till-forward
+    (kbd "T") #'my/doom-till-backward
+    (kbd ";") #'my/doom-repeat-find
+    (kbd ",") #'my/doom-repeat-find-reverse
+    (kbd ".") #'repeat
 
-  ;; Special state per major mode: motion (read-only) or insert (terminal/edits).
-  (setq meow-mode-state-list
-        '((vterm-mode . insert)
-          (term-mode . insert)
-          (eshell-mode . insert)
-          (comint-mode . insert)
-          (special-mode . motion)
-          (magit-mode . motion)
-          (dired-mode . motion)
-          (wdired-mode . normal)
-          (elfeed-search-mode . motion)
-          (elfeed-show-mode . motion)
-          (pdf-view-mode . motion)
-          (nov-mode . motion)
-          (org-agenda-mode . motion)
-          ;; Read-only buffer: motion keeps the dashboard's local keys
-          ;; (insert made the whole session start in insert state).
-          (dashboard-mode . motion)
-          (my/projects-mode . motion)))
+    (kbd "u") #'undo-fu-only-undo
+    (kbd "C-r") #'undo-fu-only-redo
+    (kbd "v") #'evil-visual-char
+    (kbd "V") #'evil-visual-line
+    (kbd "C-v") #'rectangle-mark-mode
+    (kbd "w") #'my/doom-forward-word
+    (kbd "W") #'my/doom-forward-WORD
+    (kbd "x") #'delete-char
+    (kbd "X") #'delete-backward-char
+    (kbd "y") #'my/doom-operator-copy
+    (kbd "Y") #'my/doom-yank-to-eol
+    (kbd "[") #'beginning-of-defun
+    (kbd "]") #'end-of-defun
+    (kbd "{") #'backward-paragraph
+    (kbd "}") #'forward-paragraph
+    (kbd "%") #'my/doom-match-paren
+    (kbd "*") #'my/doom-search-symbol-forward
+    (kbd "#") #'my/doom-search-symbol-backward
+    (kbd "'") #'my/doom-jump-mark
+    (kbd "`") #'my/doom-jump-mark
+    (kbd "g") my/doom-g-map
+    (kbd "z") my/doom-z-map
+    (kbd "m") my/doom-m-map)
 
-  (meow-global-mode 1)
+  (evil-mode 1)
 
   (global-set-key (kbd "C-=") #'text-scale-increase)
   (global-set-key (kbd "C--") #'text-scale-decrease))
 
 ;;; ### Leader (SPC)
 
-;; SPC opens `my-leader-map' in Meow normal/motion states; M-SPC is the keypad.
-(with-eval-after-load 'meow
-  (define-key meow-normal-state-keymap (kbd "SPC") my-leader-map)
-  (define-key meow-motion-state-keymap (kbd "SPC") my-leader-map)
-  (define-key meow-normal-state-keymap (kbd "M-SPC") #'meow-keypad)
-  (define-key meow-motion-state-keymap (kbd "M-SPC") #'meow-keypad)
-  (define-key meow-normal-state-keymap (kbd "C-r") #'undo-fu-only-redo)
+;; SPC opens `my-leader-map' in Evil normal/motion states.
+(with-eval-after-load 'evil
+  (evil-define-key '(normal motion visual) 'global
+    (kbd "SPC") my-leader-map)
   ;; Doom's workspace keys.
-  (define-key meow-normal-state-keymap (kbd "C-t") #'new)
-  (define-key meow-normal-state-keymap (kbd "C-S-t") #'display))
+  (evil-define-key 'normal 'global
+    (kbd "C-t") #'new
+    (kbd "C-S-t") #'display))
 
 ;; Winner: window layout undo/redo (SPC w u / SPC w U).
 (winner-mode 1)
@@ -215,7 +219,6 @@
 
 (my-leader
  '(("SPC" . consult-buffer)
-   ("?"   . meow-cheatsheet)
    ("o -" . dired-jump)
    ("o f" . find-file)
    ("o r" . recentf-open-files)
