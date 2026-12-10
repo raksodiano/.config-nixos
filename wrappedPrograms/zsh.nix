@@ -17,10 +17,8 @@
         source ${pkgs.zsh-autosuggestions}/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
         source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-        # Prompt/navigation.
+        # Prompt.
         eval "$(${lib.getExe pkgs.starship} init zsh)"
-        eval "$(${lib.getExe pkgs.zoxide} init zsh)"
-
         # History.
         HISTFILE="$HOME/.zsh_history"
         HISTSIZE=10000
@@ -33,13 +31,6 @@
         # fzf.
         source ${pkgs.fzf}/share/fzf/completion.zsh
         source ${pkgs.fzf}/share/fzf/key-bindings.zsh
-
-        alias ll='eza -lh --icons --group-directories-first'
-        alias la='eza -lah --icons --group-directories-first'
-        alias lt='eza --tree --level=2 --icons'
-        alias ff='fastfetch'
-        alias vim='emacs -nw'
-        alias vi='emacs -nw'
 
         export EDITOR=emacs
         export VISUAL=emacs

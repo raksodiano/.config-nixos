@@ -2,8 +2,7 @@
 
 | File              | Package    | Notes                                      |
 |-------------------+------------+--------------------------------------------|
-| =zsh.nix=         | zsh        | starship, zoxide, fzf, aliases; brush kept |
-| =environment.nix= | zsh bundle | Primary login shell with runtimeInputs     |
+| =zsh.nix=         | zsh        | starship, fzf, aliases; brush kept || =environment.nix= | zsh bundle | Primary login shell with runtimeInputs     |
 | =lf.nix=          | lf         | previewer, colors, keymaps                 |
 | =git.nix=         | git        | author/committer identity                  |
 | =niri.nix=        | niri       | compositor config and keybinds             |
@@ -15,8 +14,7 @@ All wrappers use flake-parts + wrappers. Config files live next to each module.
 * zsh.nix
 - Base: =pkgs.zsh=.
 - Loads =zsh-completions=, autosuggestions, syntax highlighting.
-- Starship prompt and zoxide navigation.
-- History, fzf integration, aliases, =lf= helper.
+- Starship prompt.- History, fzf integration, aliases, =lf= helper.
 - =ZDOTDIR= points to generated =.zshrc=.
 
 * environment.nix
