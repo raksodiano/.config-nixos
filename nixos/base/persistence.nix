@@ -1,8 +1,8 @@
 {
-  flake.nixosModules.persistance = {lib, ...}: {
+  flake.nixosModules.persistence = {lib, ...}: {
     # Placeholder for a future btrfs/impermanence setup.
-    options.persistance = {
-      enable = lib.mkEnableOption "enable persistance";
+    options.persistence = {
+      enable = lib.mkEnableOption "Enable persistence";
 
       nukeRoot.enable = lib.mkEnableOption "Destroy /root on every boot";
 

@@ -9,7 +9,7 @@
 #   3. Import `inputs.disko.nixosModules.disko` and
 #      `self.diskoConfigurations.hostLabyrinth` from configuration.nix.
 #   4. Import `self.nixosModules.extra_impermanence` and set
-#      `persistance.enable = true;`.
+#      `persistence.enable = true;`.
 {
   flake.diskoConfigurations.hostLabyrinth = {
     disko.devices = {

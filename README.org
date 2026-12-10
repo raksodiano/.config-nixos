@@ -1,13 +1,12 @@
-#+TITLE: labyrinth
-#+SUBTITLE: Personal NixOS 26.05 flake
+#+TITLE: Personal NixOS flake
+#+SUBTITLE: Initial setup for NixOS 26.05
 #+LANGUAGE: en
 #+OPTIONS: toc:2 num:nil
 #+STARTUP: overview
 
 * Overview
-Personal NixOS 26.05 flake for a ThinkPad T480 (=labyrinth=). The architecture
-follows [[https://github.com/vimjoyer/nixconf][vimjoyer/nixconf]]: flake-parts with recursive imports, wrapper-modules
-for most applications, and hjem for user files. Package selection, desktop stack,
+Personal NixOS 26.05 flake. The architecture follows [[https://github.com/vimjoyer/nixconf][vimjoyer/nixconf]]: flake-parts with recursive imports,
+wrapper-modules for most applications, and hjem for user files. Package selection, desktop stack,
 and hardware configuration are specific to this machine.
 
 * Layout
@@ -25,8 +24,8 @@ nixos/features/            reusable NixOS modules
 nixos/hosts/labyrinth/     active host, hardware scan, and an inactive
                            btrfs/impermanence disko example
 
-wrappedPrograms/           wrapper-modules definitions (niri, noctalia, alacritty,
-                           zsh, git, lf, wlr-which-key, environment)
+wrappedPrograms/           wrapper-modules definitions (alacritty, zsh, git,
+                           ai-agents, environment)
 #+end_example
 
 * Conventions
@@ -43,24 +42,23 @@ wrappedPrograms/           wrapper-modules definitions (niri, noctalia, alacritt
 | [[file:nixos/features/README.org][nixos/features/README.org]]  | NixOS features index           |
 | [[file:emacs/README.org][emacs/README.org]]           | Emacs layout, packages, keys   |
 
-All project documentation is in Org mode and English. Third-party files under
-=wrappedPrograms/noctalia/plugins/= keep their upstream READMEs.
+All project documentation is in Org mode and English.
 
 * Host facts
-| Item     | Value                                                            |
-|----------+------------------------------------------------------------------|
-| Hostname | =labyrinth=                                                      |
-| User     | =raksodiano=                                                     |
-| Timezone | =America/Bogota=                                                 |
-| Locale   | =en_US.UTF-8=; =LC_TIME=en_GB.UTF-8= (24 h, Monday first)        |
-| Keyboard | EurKey (=eu=)                                                    |
-| Disk     | existing LUKS2 + ext4 (no repartition)                           |
-| Boot     | systemd-boot, plymouth, systemd in initrd with TPM2 support      |
-| Desktop  | Niri + Noctalia; greetd + tuigreet                               |
-| Shell    | zsh (Nix wrapper) + starship                                     |
-| Terminal | alacritty + tmux                                                 |
-| Editor   | Emacs 30.2 pgtk (vterm, pdf-tools, tree-sitter grammars), daemon |
-| Printing | CUPS on localhost                                                |
+| Item     | Value                                                       |
+|----------+-------------------------------------------------------------|
+| Hostname | =labyrinth=                                                 |
+| User     | =raksodiano=                                                |
+| Timezone | =America/Bogota=                                            |
+| Locale   | =en_US.UTF-8=; =LC_TIME=en_GB.UTF-8= (24 h, Monday first)   |
+| Keyboard | EurKey (=eu=)                                               |
+| Disk     | Existing LUKS2 + ext4 (no repartition)                      |
+| Boot     | systemd-boot, Plymouth, systemd in initrd with TPM2 support |
+| Desktop  | GNOME + GDM (Wayland)                                       |
+| Shell    | zsh (Nix wrapper) + starship                                |
+| Terminal | Alacritty + tmux                                            |
+| Editor   | Emacs (pgtk) with vterm, pdf-tools, and tree-sitter; daemon |
+| Printing | CUPS on localhost                                           |
 
 The existing LUKS passphrase is preserved because =users.mutableUsers = true= and
 the password lives in =/etc/shadow=. No secrets are stored in this repository.
@@ -120,7 +118,7 @@ impermanence is prepared but disabled:
 
 - =nixos/hosts/labyrinth/disko.nix.example=: untested reference layout (btrfs on
   LUKS, =tmpfs= root, =/persist= subvolume).
-- =nixos/base/persistance.nix= and =nixos/extra/impermanence.nix=: inactive
+- =nixos/base/persistence.nix= and =nixos/extra/impermanence.nix=: inactive
   modules for state tracking and ephemeral root.
 
 None of these are imported by the active host. Enable them only during a

@@ -1,41 +1,33 @@
 #+TITLE: Wrapped programs
 
-| File              | Package    | Notes                                      |
-|-------------------+------------+--------------------------------------------|
-| =zsh.nix=         | zsh        | starship, fzf, aliases; brush kept || =environment.nix= | zsh bundle | Primary login shell with runtimeInputs     |
-| =lf.nix=          | lf         | previewer, colors, keymaps                 |
-| =git.nix=         | git        | author/committer identity                  |
-| =niri.nix=        | niri       | compositor config and keybinds             |
-| =alacritty.nix=   | alacritty  | terminal config                            |
-| =screenshot.nix=  | screenshot | region/fullscreen capture                  |
+| File              | Package     | Notes                                                     |
+|-------------------+-------------+-----------------------------------------------------------|
+| =zsh.nix=         | zsh         | zsh config (completions, plugins, starship, fzf, history) |
+| =environment.nix= | environment | Primary login shell (wrapped zsh + runtime tools)         |
+| =alacritty.nix=   | alacritty   | Terminal configuration                                    |
+| =git.nix=         | git         | Author/committer identity                                 |
+| =ai-agents.nix=   | ai agents   | Wrapped AI CLIs with runtime secrets from =~/.secrets=    |
 
-All wrappers use flake-parts + wrappers. Config files live next to each module.
+Config files live next to each module when needed.
 
 * zsh.nix
 - Base: =pkgs.zsh=.
-- Loads =zsh-completions=, autosuggestions, syntax highlighting.
-- Starship prompt.- History, fzf integration, aliases, =lf= helper.
-- =ZDOTDIR= points to generated =.zshrc=.
+- Loads =zsh-completions=, autosuggestions, and syntax highlighting.
+- Starship prompt.
+- History and fzf integration.
+- =ZDOTDIR= points to a generated =.zshrc=.
 
 * environment.nix
 - Wraps =self'.packages.zsh=.
-- Adds core CLI, dev tools, and wrapped apps to =runtimeInputs=.
+- Adds core CLI/dev tools and wrapped apps to =runtimeInputs=.
 - Sets =EDITOR=, =PAGER=, =NH_FLAKE=, etc.
-
-* lf.nix
-- Config in =lfrc=.
-- Previewer with bat/tar/unzip.
-- Keymaps and directory shortcuts.
-
-* git.nix
-- Sets author/committer name and email.
-
-* niri.nix
-- Wrapper-modules based config.
-- Keybinds, layout, workspaces, startup.
 
 * alacritty.nix
 - Terminal settings and theme.
 
-* screenshot.nix
-- Wraps screenshot helper used by Niri bindings.
+* git.nix
+- Sets author/committer name and email.
+
+* ai-agents.nix
+- Wraps AI agent CLIs (e.g. opencode, crush, aider, goose, pi).
+- Reads API keys/secrets at runtime from =~/.secrets=.

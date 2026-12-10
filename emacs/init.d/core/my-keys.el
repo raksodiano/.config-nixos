@@ -18,6 +18,7 @@
   :init
   (setq evil-want-integration t
         evil-want-keybinding nil
+        evil-want-C-i-jump nil
         evil-undo-system 'undo-fu)
   :config
   ;; Initial state per major mode (mirrors previous Meow setup).
@@ -57,6 +58,13 @@
   (define-key my/doom-z-map "z" #'my/doom-centered-middle)
   (define-key my/doom-z-map "t" #'my/doom-set-window-top)
   (define-key my/doom-z-map "b" #'my/doom-set-window-bottom)
+  ;; Folding (treesit-fold).
+  (define-key my/doom-z-map "a" #'treesit-fold-toggle)
+  (define-key my/doom-z-map "c" #'treesit-fold-close)
+  (define-key my/doom-z-map "o" #'treesit-fold-open)
+  (define-key my/doom-z-map "O" #'treesit-fold-open-recursively)
+  (define-key my/doom-z-map "m" #'treesit-fold-close-all)
+  (define-key my/doom-z-map "r" #'treesit-fold-open-all)
 
   (defvar my/doom-m-map (make-sparse-keymap)
     "Keymap for named marks.")
