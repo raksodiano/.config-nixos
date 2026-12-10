@@ -26,6 +26,14 @@
     (define-key dired-mode-map (kbd "<backspace>") #'dired-up-directory)
     (setq dired-dwim-target #'dired-dwim-target-recent)))
 
+;; Evil motion state overrides global motion keys in Dired.
+(with-eval-after-load 'evil
+  (evil-define-key 'motion dired-mode-map
+    (kbd "RET") #'dired-find-file
+    (kbd "<return>") #'dired-find-file
+    (kbd "f") #'dired-find-file
+    (kbd "^") #'dired-up-directory))
+
 ;; Dirvish manages the drawer; suppress line numbers for it too.
 (defun my/dired-disable-line-numbers ()
   "Keep line numbers out of Dired and Dirvish buffers."

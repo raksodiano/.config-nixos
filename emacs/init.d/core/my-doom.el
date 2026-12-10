@@ -1,9 +1,9 @@
-;;; my-doom.el --- Doom/Evil ergonomics on Meow -*- lexical-binding: t; -*-
+;;; my-doom.el --- Doom-style helpers for Evil -*- lexical-binding: t; -*-
 
 ;;; Commentary:
-;; Meow-compatible commands that approximate Doom Emacs/Evil bindings.
-;; This module does not implement `evil' nor tries to be source compatible
-;; with it.  It intentionally keeps the Meow selection model.
+;; Custom motions/operators that complement Evil with Doom-like behavior.
+;; Evil provides modal editing; this module keeps the existing custom
+;; commands used by `my-keys.el'.
 
 ;;; Code:
 
@@ -75,9 +75,7 @@
 
 (defun my/doom-paste-after ()
   (interactive)
-  (when (< (point) (point-max))
-    (forward-char))
-  (meow-yank))
+  (evil-paste-after 1))
 
 (defun my/doom-first-nonblank ()
   "Move to the first non-whitespace character of the line."
@@ -95,7 +93,7 @@
   (interactive)
   (end-of-line)
   (newline-and-indent)
-  (meow-insert))
+  (evil-insert-state 1))
 
 (defun my/doom-open-above ()
   (interactive)
@@ -103,26 +101,26 @@
   (newline)
   (previous-line)
   (indent-according-to-mode)
-  (meow-insert))
+  (evil-insert-state 1))
 
 (defun my/doom-append-line ()
   (interactive)
   (end-of-line)
-  (meow-insert))
+  (evil-insert-state 1))
 
 (defun my/doom-insert-line ()
   (interactive)
   (back-to-indentation)
-  (meow-insert))
+  (evil-insert-state 1))
 
 (defun my/doom-substitute ()
   (interactive)
   (if (use-region-p)
       (progn
-        (meow-kill)
-        (meow-insert))
+        (kill-region (region-beginning) (region-end))
+        (evil-insert-state 1))
     (delete-char 1)
-    (meow-insert)))
+    (evil-insert-state 1)))
 
 (defun my/doom-join-line-no-space ()
   (interactive)
@@ -362,7 +360,7 @@
     ('copy (copy-region-as-kill (car bounds) (cdr bounds)))
     ('change
      (kill-region (car bounds) (cdr bounds))
-     (meow-insert))
+     (evil-insert-state 1))
     ('downcase (downcase-region (car bounds) (cdr bounds)))
     ('upcase (upcase-region (car bounds) (cdr bounds)))
     ('toggle-case (my/doom--map-chars #'my/doom--toggle-char (car bounds) (cdr bounds)))))
