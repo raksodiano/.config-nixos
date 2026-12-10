@@ -17,7 +17,6 @@
     environment.gnome.excludePackages = with pkgs; [
       gnome-tour
       epiphany
-      gnome-software
       yelp
       gnome-music
       totem
@@ -100,7 +99,6 @@
     systemd.user.services."evolution-source-registry.service".enable = false;
     systemd.user.services."goa-identity.service".enable = false;
     systemd.user.services."goa-daemon.service".enable = false;
-    systemd.user.services."gnome-software.service".enable = false;
 
     # Desktop settings and extensions.
     programs.dconf.enable = true;
