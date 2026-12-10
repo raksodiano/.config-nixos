@@ -3,8 +3,11 @@
     services.flatpak.enable = true;
 
     # Add Flathub remote.
+    # Warn if offline.
     system.activationScripts.flatpakFlathub.text = ''
-      ${pkgs.flatpak}/bin/flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+      if ! ${pkgs.flatpak}/bin/flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo; then
+        echo "warning: could not add Flathub remote" >&2
+      fi
     '';
 
     # Install/update RustDesk from Flathub.
