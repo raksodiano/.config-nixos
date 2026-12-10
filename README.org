@@ -48,7 +48,6 @@ wrappedPrograms/           wrapper-modules definitions (alacritty, zsh, git,
 
 All project documentation is in Org mode and English.
 
-
 * Theme
 =theme.nix= exports a Gruvbox palette as flake outputs (=self.theme= and =self.themeNoHash=).
 
