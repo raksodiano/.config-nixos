@@ -9,12 +9,12 @@ Reusable NixOS modules. Each file defines =flake.nixosModules.<name>=.
 | Group   | Examples                   | Purpose                          |
 |---------+----------------------------+----------------------------------|
 | base    | general, home, nix         | User, shell, hjem, Nix settings  |
-| desktop | gnome, gtk, desktop        | Desktop environment and theming  |
+| desktop | kde, gtk                   | Desktop environment and theming  |
 | tools   | emacs, tmux, media, office | Editor, terminal mux, apps       |
 | system  | power, security, tailscale | Power, firewall, VPN, networking |
 
 * Notes
-- GNOME + GDM provide the desktop session (Wayland).
+- KDE Plasma 6 + SDDM provide the desktop session (Wayland).
 - tmux plugins are declared in =nixos/features/tmux.nix=; TPM is pinned in =nixos/features/home.nix=.
 - The firewall is enabled; Wi-Fi/Ethernet MAC addresses are randomized; DNS uses DNSSEC (allow-downgrade) with opportunistic DoT.
 
