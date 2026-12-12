@@ -35,6 +35,7 @@
         pkgs.curl
         pkgs.psmisc
         pkgs.less
+        pkgs.nano
         pkgs.rsync
         pkgs.openssh
         pkgs.jq
@@ -73,8 +74,6 @@
         self'.packages.git
       ];
       env = {
-        EDITOR = "emacs";
-        VISUAL = "emacs";
         PAGER = "less -R";
         NH_FLAKE = "/home/raksodiano/.config-nixos";
         BAT_THEME = "gruvbox-dark";

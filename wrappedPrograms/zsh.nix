@@ -32,9 +32,6 @@
         source ${pkgs.fzf}/share/fzf/completion.zsh
         source ${pkgs.fzf}/share/fzf/key-bindings.zsh
 
-        export EDITOR=emacs
-        export VISUAL=emacs
-
         # Volta.
         export VOLTA_HOME="$HOME/.volta"
         export PATH="$VOLTA_HOME/bin:$PATH:$HOME/bin"

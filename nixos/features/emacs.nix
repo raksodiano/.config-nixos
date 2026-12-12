@@ -29,7 +29,37 @@
     import inputs.nixpkgs {
       inherit system;
       config.allowUnfree = true;
-      overlays = [inputs.emacs-overlay.overlays.default];
+      overlays = [
+        inputs.emacs-overlay.overlays.default
+        (final: prev: {
+          emacsPackagesFor = emacs:
+            (prev.emacsPackagesFor emacs).overrideScope (efinal: eprev: {
+              # Build jabber's native OMEMO module so it is Nix-managed and GC-safe.
+              jabber = eprev.jabber.overrideAttrs (old: {
+                nativeBuildInputs = (old.nativeBuildInputs or []) [final.pkg-config];
+                buildInputs = (old.buildInputs or []) [final.mbedtls];
+                postBuild =
+                  (old.postBuild or "")
+                  + ''
+                    if [ -d src ]; then
+                      make -C src
+                    fi
+                  '';
+                postInstall =
+                  (old.postInstall or "")
+                  + ''
+                    module=src/jabber-omemo-core.so
+                    if [ -f "$module" ]; then
+                      lispdir="$(find "$out/share/emacs/site-lisp" -type f -name 'jabber-omemo.el' -printf '%h\n' -quit)"
+                      if [ -n "$lispdir" ]; then
+                        install -m755 "$module" "$lispdir/"
+                      fi
+                    fi
+                  '';
+              });
+            });
+        })
+      ];
     };
 
   # Combine init.d modules for package resolution.
@@ -50,6 +80,7 @@
       alwaysEnsure = true;
       package = pkgs.emacs-pgtk;
       extraEmacsPackages = epkgs: [
+        epkgs.jabber
         epkgs.vterm
         epkgs.pdf-tools
         (epkgs.treesit-grammars.with-grammars

@@ -8,6 +8,7 @@
         GIT_AUTHOR_EMAIL = "raksodiano@email.com";
         GIT_COMMITTER_NAME = GIT_AUTHOR_NAME;
         GIT_COMMITTER_EMAIL = GIT_AUTHOR_EMAIL;
+        GIT_EDITOR = "nano";
       };
     };
   };
