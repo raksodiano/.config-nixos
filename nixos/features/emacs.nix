@@ -159,6 +159,8 @@ in {
           XDG_SESSION_TYPE = "wayland";
           # Disable runtime package installs; Nix provides deps.
           MY_NIX_EMACS = "1";
+          # Needed by native modules loaded from ~/.local/share/emacs (e.g. jabber-omemo).
+          LD_LIBRARY_PATH = lib.makeLibraryPath [pkgs.mbedtls];
         };
         serviceConfig = {
           Type = "simple";

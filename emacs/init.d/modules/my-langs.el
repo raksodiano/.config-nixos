@@ -3,6 +3,14 @@
 
 ;;; Code:
 
+;; Prefer built-in eglot (Emacs 31). The external ELPA copy is pulled as a
+;; dependency (e.g. consult-eglot) and conflicts via obsolete defvaraliases.
+(setq load-path
+      (let (out)
+        (dolist (p load-path (nreverse out))
+          (unless (string-match-p "/elpa/eglot-[0-9]" p)
+            (push p out)))))
+
 (use-package envrc
   :ensure t
   :hook (after-init . envrc-global-mode))
