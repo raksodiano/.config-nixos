@@ -1,8 +1,5 @@
 {
-  flake.nixosModules.gaming = {
-    pkgs,
-    ...
-  }: {
+  flake.nixosModules.gaming = {pkgs, ...}: {
     programs = {
       gamemode.enable = true;
       gamescope.enable = true;

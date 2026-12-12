@@ -1,0 +1,26 @@
+#+TITLE: labyrinth
+#+SUBTITLE: Lenovo ThinkPad T480 host
+#+LANGUAGE: en
+#+OPTIONS: toc:2 num:nil
+#+STARTUP: overview
+
+Host configuration for a Lenovo ThinkPad T480 (NixOS, flake-based).
+
+* Overview
+- Hostname: =labyrinth=
+- Platform: =x86_64-linux=
+- Flake output: =nixosConfigurations.labyrinth=
+
+* Desktop
+- Base desktop config: =nixos/features/desktop.nix=
+- Niri session (compositor + greetd/tuigreet + Wayland tools): =nixos/features/niri.nix=
+
+* Notes
+- Hardware base: =nixos-hardware= ThinkPad T480 profile (see =configuration.nix=).
+- Disk layout and LUKS details: see =configuration.nix= and =hardware-configuration.nix=.
+- Build: =sudo nixos-rebuild switch --flake .#labyrinth=
+
+* Files
+- =configuration.nix=: host module and system settings.
+- =hardware-configuration.nix=: generated hardware/filesystem config.
+- =disko.nix.example=: optional reference layout (not active).

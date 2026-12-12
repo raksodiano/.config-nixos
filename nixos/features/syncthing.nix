@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.syncthing = {pkgs, ...}: {
+  flake.nixosModules.syncthing = _: {
     services.syncthing = {
       enable = true;
       user = "raksodiano";

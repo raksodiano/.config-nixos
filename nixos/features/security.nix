@@ -3,7 +3,6 @@
   flake.nixosModules.security = {
     config,
     pkgs,
-    lib,
     ...
   }: {
     security.apparmor = {

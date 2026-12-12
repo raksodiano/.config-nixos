@@ -1,20 +1,23 @@
 #+TITLE: Wrapped programs
 
-| File              | Package    | Notes                                      |
-|-------------------+------------+--------------------------------------------|
-| =zsh.nix=         | zsh        | starship, zoxide, fzf, aliases; brush kept |
-| =environment.nix= | zsh bundle | Primary login shell with runtimeInputs     |
-| =lf.nix=          | lf         | previewer, colors, keymaps                 |
-| =git.nix=         | git        | author/committer identity                  |
-| =niri.nix=        | niri       | compositor config and keybinds             |
-| =alacritty.nix=   | alacritty  | terminal config                            |
-| =screenshot.nix=  | screenshot | region/fullscreen capture                  |
+| File              | Package      | Notes                                      |
+|-------------------+--------------+--------------------------------------------|
+| =zsh.nix=         | zsh          | starship, zoxide, fzf, aliases; brush kept |
+| =environment.nix= | zsh bundle   | Primary login shell with runtimeInputs     |
+| =lf.nix=          | lf           | File manager wrapper, previewer, colors    |
+| =git.nix=         | git          | author/committer identity                  |
+| =niri.nix=        | niri         | Compositor config and keybinds             |
+| =noctalia/=       | noctalia-shell | Shell/bar config and plugins             |
+| =alacritty.nix=   | alacritty    | Terminal config                            |
+| =screenshot.nix=  | screenshot   | Region/fullscreen capture helper           |
+| =wlr-which-key/=  | which-key    | Wayland keybinding helper/menu             |
+| =ai-agents.nix=   | ai agents    | Wrapped agent CLIs with runtime secrets    |
 
-All wrappers use flake-parts + wrappers. Config files live next to each module.
+All wrappers use flake-parts + wrapper-modules. Config files live next to each module.
 
 * zsh.nix
 - Base: =pkgs.zsh=.
-- Loads =zsh-completions=, autosuggestions, syntax highlighting.
+- Loads completions, autosuggestions, syntax highlighting.
 - Starship prompt and zoxide navigation.
 - History, fzf integration, aliases, =lf= helper.
 - =ZDOTDIR= points to generated =.zshrc=.
@@ -25,19 +28,30 @@ All wrappers use flake-parts + wrappers. Config files live next to each module.
 - Sets =EDITOR=, =PAGER=, =NH_FLAKE=, etc.
 
 * lf.nix
-- Config in =lfrc=.
-- Previewer with bat/tar/unzip.
+- =lfrc= plus preview script and colors.
+- Previewer with bat/tar/unzip helpers.
 - Keymaps and directory shortcuts.
 
 * git.nix
 - Sets author/committer name and email.
 
 * niri.nix
-- Wrapper-modules based config.
+- Wrapper-modules based Niri config.
 - Keybinds, layout, workspaces, startup.
+
+* noctalia/
+- Noctalia shell wrapper and config.
+- Includes local plugin assets (e.g. dns-switcher).
 
 * alacritty.nix
 - Terminal settings and theme.
 
 * screenshot.nix
-- Wraps screenshot helper used by Niri bindings.
+- Wraps the screenshot helper used by Niri bindings.
+
+* wlr-which-key/
+- Wrapper for =wlr-which-key= menus/config used by the Niri setup.
+
+* ai-agents.nix
+- Wraps agent CLIs (unstable channel) with runtime env loading from =~/.secrets=.
+- Keeps secrets out of the Nix store/repo.

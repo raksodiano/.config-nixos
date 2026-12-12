@@ -9,12 +9,14 @@ Reusable NixOS modules. Each file defines =flake.nixosModules.<name>=.
 | Group   | Examples                   | Purpose                          |
 |---------+----------------------------+----------------------------------|
 | base    | general, home, nix         | User, shell, hjem, Nix settings  |
-| desktop | desktop, gtk               | Desktop environment and theming  |
+| desktop | desktop, niri, gtk         | Desktop session and theming      |
 | tools   | emacs, tmux, media, office | Editor, terminal mux, apps       |
 | system  | power, security, tailscale | Power, firewall, VPN, networking |
 
 * Notes
-- Niri provides the desktop session (Wayland) via =nixos/features/desktop.nix=.
+- =desktop.nix= provides the shared desktop base (fonts, locale, keyboard, base packages).
+- =niri.nix= provides the Niri session (compositor, greetd/tuigreet, Wayland tools/portal).
+- User dotfiles/config snippets live under =nixos/dotfiles/= (e.g. starship, rmpc, opencode, tmux) and are consumed by modules like =home.nix= and =tmux.nix=.
 - tmux plugins are declared in =nixos/features/tmux.nix=; TPM is pinned in =nixos/features/home.nix=.
 - The firewall is enabled; Wi-Fi/Ethernet MAC addresses are randomized; DNS uses DNSSEC (allow-downgrade) with opportunistic DoT.
 

@@ -1,9 +1,4 @@
-{
-  lib,
-  inputs,
-  self,
-  ...
-}: {
+{inputs, ...}: {
   perSystem = {
     pkgs,
     self',

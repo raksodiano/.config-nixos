@@ -123,10 +123,12 @@
       package = pkgsUnstable.opencode;
     };
   in {
-    packages.crush = crushWrapped;
-    packages.aider-chat = aiderWrapped;
-    packages.goose-cli = gooseWrapped;
-    packages.pi-coding-agent = piWrapped;
-    packages.opencode = opencodeWrapped;
+    packages = {
+      crush = crushWrapped;
+      aider-chat = aiderWrapped;
+      goose-cli = gooseWrapped;
+      pi-coding-agent = piWrapped;
+      opencode = opencodeWrapped;
+    };
   };
 }
