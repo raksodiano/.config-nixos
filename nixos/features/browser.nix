@@ -105,7 +105,7 @@
       firefox
       librewolfVerticalTabs
       mullvadBrowser
-      (inputs.nixpkgs-unstable.legacyPackages.${stdenv.hostPlatform.system}.brave)
+      inputs.nixpkgs-unstable.legacyPackages.${stdenv.hostPlatform.system}.brave
     ];
 
     # Brave managed policies for work use.

@@ -10,11 +10,7 @@
     specialArgs = {inherit inputs;};
   };
 
-  flake.nixosModules.hostLabyrinth = {
-    pkgs,
-    lib,
-    ...
-  }: {
+  flake.nixosModules.hostLabyrinth = {pkgs, ...}: {
     imports = [
       inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t480
 
@@ -49,9 +45,13 @@
     ];
 
     boot = {
-      loader.systemd-boot.enable = true;
-      loader.systemd-boot.configurationLimit = 5;
-      loader.efi.canTouchEfiVariables = true;
+      loader = {
+        systemd-boot = {
+          enable = true;
+          configurationLimit = 5;
+        };
+        efi.canTouchEfiVariables = true;
+      };
 
       plymouth.enable = true;
 
@@ -63,20 +63,50 @@
 
     networking = {
       hostName = "labyrinth";
-      networkmanager.enable = true;
-      networkmanager.wifi.macAddress = "random";
-      networkmanager.wifi.scanRandMacAddress = true;
-      networkmanager.ethernet.macAddress = "random";
+      networkmanager = {
+        enable = true;
+        wifi = {
+          macAddress = "random";
+          scanRandMacAddress = true;
+        };
+        ethernet.macAddress = "random";
+      };
       firewall.enable = true;
     };
 
     # Default DNS from the ISP (DHCP). Can be changed manually.
-    services.resolved = {
-      enable = true;
-      settings.Resolve = {
-        DNSSEC = "allow-downgrade";
-        DNSOverTLS = "opportunistic";
+    services = {
+      resolved = {
+        enable = true;
+        settings.Resolve = {
+          DNSSEC = "allow-downgrade";
+          DNSOverTLS = "opportunistic";
+        };
       };
+
+      libinput = {
+        enable = true;
+
+        # ThinkPad trackpad/trackpoint.
+        touchpad = {
+          tapping = true;
+          naturalScrolling = true;
+        };
+      };
+
+      fstrim.enable = true;
+
+      printing = {
+        enable = true;
+        listenAddresses = ["localhost:631"];
+        browsing = false;
+        defaultShared = false;
+        allowFrom = ["localhost"];
+        startWhenNeeded = true;
+      };
+
+      # power-profiles-daemon is used by the desktop; keep TLP off explicitly.
+      tlp.enable = false;
     };
 
     hardware = {
@@ -105,27 +135,6 @@
       };
     };
 
-    services = {
-      libinput.enable = true;
-
-      # ThinkPad trackpad/trackpoint.
-      libinput.touchpad = {
-        tapping = true;
-        naturalScrolling = true;
-      };
-
-      fstrim.enable = true;
-
-      printing = {
-        enable = true;
-        listenAddresses = ["localhost:631"];
-        browsing = false;
-        defaultShared = false;
-        allowFrom = ["localhost"];
-        startWhenNeeded = true;
-      };
-    };
-
     # tpm2-tools / tpm2-tss for enrolling the LUKS key after the rebuild.
     security.tpm2.enable = true;
 
@@ -135,9 +144,6 @@
       cores = 4;
       download-buffer-size = 268435456; # 256 MiB
     };
-
-    # power-profiles-daemon is used by the desktop; keep TLP off explicitly.
-    services.tlp.enable = false;
 
     zramSwap = {
       enable = true;
