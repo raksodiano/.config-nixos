@@ -1,8 +1,5 @@
 {
-  flake.nixosModules.gtk = {
-    pkgs,
-    ...
-  }: let
+  flake.nixosModules.gtk = {pkgs, ...}: let
     cursor-theme-name = "capitaine-cursors";
     cursor-theme-size = 24;
 

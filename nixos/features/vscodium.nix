@@ -1,8 +1,5 @@
 {self, ...}: {
-  flake.nixosModules.vscodium = {
-    pkgs,
-    ...
-  }: {
+  flake.nixosModules.vscodium = {pkgs, ...}: {
     environment.systemPackages = [
       pkgs.vscodium
     ];

@@ -36,8 +36,8 @@
             (prev.emacsPackagesFor emacs).overrideScope (efinal: eprev: {
               # Build jabber's native OMEMO module so it is Nix-managed and GC-safe.
               jabber = eprev.jabber.overrideAttrs (old: {
-                nativeBuildInputs = (old.nativeBuildInputs or []) [final.pkg-config];
-                buildInputs = (old.buildInputs or []) [final.mbedtls];
+                nativeBuildInputs = (old.nativeBuildInputs or []) ++ [final.pkg-config];
+                buildInputs = (old.buildInputs or []) ++ [final.mbedtls];
                 postBuild =
                   (old.postBuild or "")
                   + ''

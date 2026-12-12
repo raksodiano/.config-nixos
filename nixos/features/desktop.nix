@@ -1,8 +1,5 @@
 {self, ...}: {
-  flake.nixosModules.desktop = {
-    pkgs,
-    ...
-  }: let
+  flake.nixosModules.desktop = {pkgs, ...}: let
     selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
   in {
     imports = [
